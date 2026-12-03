@@ -302,7 +302,6 @@ body:has(.pop.on) .float,body:has(.pop.on) .help{visibility:hidden}
 <section class="pro" id="pro"><div class="wrap">
   <div class="head"><div><h2>Événementiel & professionnels</h2><p>Concours, galas, conférences, after works, lieux et entreprises : chaque événement est unique, le tarif aussi.</p></div></div>
   <div class="strip" id="strip">
-    <figure class="w"><img src="images/villa.jpg" alt="Villa avec piscine photographiée pour un professionnel" loading="lazy"><figcaption>Lieux & hébergements</figcaption></figure>
     <figure><img src="images/miss.jpg" alt="Lauréates d’un concours de beauté sur scène" loading="lazy"><figcaption>Concours & galas</figcaption></figure>
     <figure><img src="images/aea2.jpg" alt="Deux femmes posant devant un photocall" loading="lazy"><figcaption>Conférences & photocall</figcaption></figure>
     <figure><img src="images/scene.jpg" alt="Candidate en costume de carnaval sur scène" loading="lazy"><figcaption>Concours de beauté</figcaption></figure>
@@ -315,19 +314,6 @@ body:has(.pop.on) .float,body:has(.pop.on) .help{visibility:hidden}
     <div class="side">
       <p>Dis-nous en quelques mots ce que tu prépares : on te répond avec un devis sur mesure sous 48 h.</p>
       <div><button class="btn gold" type="button" data-open="pro">Demander un devis</button></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="immo" id="immo" style="padding-top:0"><div class="wrap">
-  <div class="head"><div><h2>Immobilier</h2><p>Villas, maisons, appartements, hôtels et gîtes : des photos qui donnent envie de réserver ou de visiter.</p></div></div>
-  <div class="immo-g">
-    <div class="immo-ph"><img src="images/villa.jpg" alt="Villa avec piscine photographiée pour un professionnel" loading="lazy"></div>
-    <div class="side">
-      <p class="price">Dès 170 €<small>sur devis</small></p>
-      <ul><li>Locations saisonnières</li><li>Maisons & appartements à vendre</li><li>Hôtels & gîtes</li><li>Locaux professionnels</li></ul>
-      <p>Dis-nous quel bien tu veux mettre en valeur : on te répond avec un devis sur mesure sous 48 h.</p>
-      <div><button class="btn gold" type="button" data-open="immo">Demander un devis</button></div>
     </div>
   </div>
 </div></section>
@@ -401,8 +387,8 @@ const PRESTATIONS = [
   {id:"demande", nom:"Demande en mariage", photo:"images/demande.jpg", formules:[["Photographe en retrait",390,true],["Organisation et captation",590,true]]},
   {id:"mariage", nom:"Mariage", photo:"images/mariage.jpg", pos:"50% 30%", formules:[["Mairie ou église",449,true],["Formule complète",1200,true]]},
   {id:"grossesse", nom:"Grossesse", photo:"images/grossesse.jpg", pos:"40% 50%", formules:[["En extérieur",140],["En studio",170]]},
-  {id:"famille", nom:"Famille", photo:"images/famille.jpg", pos:"40% 50%", formules:[["Séance famille",240,true]], info:"Selon le nombre de personnes"},
-  {id:"ceremonie", nom:"Cérémonie religieuse", photo:"images/ceremonie.jpg", pos:"35% 40%", formules:[["La cérémonie",170],["Formule complète",299]], info:"Baptême, communion, confirmation, profession de foi"}
+  {id:"famille", nom:"Famille", photo:"images/famille-mains.jpg", pos:"40% 50%", formules:[["Séance famille",240,true]], info:"Selon le nombre de personnes"},
+  {id:"ceremonie", nom:"Cérémonie religieuse", photo:"images/ceremonie-signature.jpg", pos:"12% 45%", formules:[["La cérémonie",170],["Formule complète",299]], info:"Baptême, communion, confirmation, profession de foi"}
 ];
 const OPTIONS = [["Séance en studio",55],["Heure supplémentaire",60]];
 const SUR_DEVIS = ["Photos supplémentaires","Photos non retouchées","Création de contenu","Vidéaste","Appareil photo instantané","Déplacement","Tirages photo","Album","Cadre"];
@@ -425,16 +411,17 @@ $("#tiles").innerHTML = PRESTATIONS.map(p => `<button type="button" class="tile 
   ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" style="object-position:${p.pos||"50% 40%"}">` : `<span class="mark" aria-hidden="true">${esc(p.nom[0])}</span>`}
   <span class="go" aria-hidden="true">+</span>
   <span class="t"><h3>${esc(p.nom)}</h3><span class="p">${p.formules.some(f=>f[2]) || p.formules.length > 1 ? "dès " : ""}<b>${eur(minP(p))}</b></span></span></button>`).join("");
+$("#tiles").children[0].insertAdjacentHTML("afterend", `<button type="button" class="tile" data-open="immo" data-cat="immo"><img src="images/immo-villa.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="go" aria-hidden="true">+</span><span class="t"><h3>Immobilier</h3><span class="p">dès <b>170 €</b> · sur devis</span></span></button>`);
 $("#optPrix").innerHTML = OPTIONS.map(([l,v]) => `<div class="row"><span>${esc(l)}</span><b>+${eur(v)}</b></div>`).join("");
 $("#optDevis").innerHTML = SUR_DEVIS.map(s => `<span>${esc(s)}</span>`).join("");
 if (AVIS.length){ $("#avis").hidden = false; $("#reviews").innerHTML = AVIS.slice(0,3).map(a => `<figure class="review"><blockquote>« ${esc(a.texte)} »</blockquote><figcaption>${[a.nom, a.prestation].filter(Boolean).map(esc).join(" · ")}</figcaption></figure>`).join(""); }
 
 /* Filtres */
-const CH = [["tout","Tout"], ...PRESTATIONS.map(p => [p.id, p.nom]), ["cadeau","Carte cadeau"], ["pro","Événementiel"], ["immo","Immobilier"]];
+const CH = [["tout","Tout"], ...PRESTATIONS.map(p => [p.id, p.nom]).flatMap((c,i) => i === 0 ? [c, ["immo","Immobilier"]] : [c]), ["cadeau","Carte cadeau"], ["pro","Événementiel"]];
 $("#chips").innerHTML = CH.map(([id,l],i) => `<button type="button" data-chip="${id}" aria-pressed="${i===0}">${esc(l)}</button>`).join("");
 function chip(id){
   document.querySelectorAll("[data-chip]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.chip === id)));
-  if (id === "cadeau" || id === "pro" || id === "immo"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); document.getElementById(id).scrollIntoView({behavior:"smooth"}); return; }
+  if (id === "cadeau" || id === "pro"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); document.getElementById(id).scrollIntoView({behavior:"smooth"}); return; }
   document.querySelectorAll(".tile").forEach(t => t.hidden = id !== "tout" && t.dataset.cat !== id);
   const top = $("#tarifs").getBoundingClientRect().top + scrollY - 70; scrollTo({top, behavior:"smooth"});
 }
@@ -537,7 +524,7 @@ function openCadeau(){
     val("cPrec") ? `• Précision : ${val("cPrec")}` : ""], "carte-cadeau", "Carte cadeau");
 }
 function openPro(){
-  open(head("images/villa.jpg", "Votre événement") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
+  open(head("images/aea2.jpg", "Votre événement") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
     <div class="f"><label for="pS">Structure ou entreprise</label><input id="pS" autocomplete="organization" placeholder="Nom de ta structure"></div>
     <div class="f"><label for="pT">Type d’événement</label><select id="pT"><option>Concours de beauté</option><option>Gala ou spectacle</option><option>Conférence ou séminaire</option><option>After work ou soirée</option><option>Lieu, villa ou hôtel</option><option>Lancement de marque</option><option>Autre</option></select></div>
     <div class="f"><label for="pL">Lieu et durée</label><input id="pL" placeholder="Ex. Le Gosier, 19h-23h"></div>
@@ -552,7 +539,7 @@ function openPro(){
 }
 
 function openImmo(){
-  open(head("images/villa.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
+  open(head("images/immo-villa.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
     <div class="f"><label for="iT">Type de bien</label><select id="iT"><option>Location saisonnière</option><option>Maison à vendre</option><option>Appartement à vendre</option><option>Hôtel ou gîte</option><option>Local professionnel</option><option>Autre</option></select></div>
     <div class="f"><label for="iL">Commune et surface</label><input id="iL" placeholder="Ex. Sainte-Anne, villa 4 chambres"></div>
     ${contact("Date souhaitée")}${sendBtns}</div>`);
