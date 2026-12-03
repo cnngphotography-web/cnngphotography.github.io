@@ -179,6 +179,20 @@ footer .soc a{background:var(--bg2)}
 .err{color:#F09A8F;font-size:14px;margin:0;min-height:1em}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .small{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.help{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:21;border:1px solid var(--gold);background:rgba(10,9,8,.85);backdrop-filter:blur(8px);color:var(--gold2);border-radius:999px;padding:10px 16px;font:500 14px var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media(min-width:900px){.help{bottom:24px;right:24px}}
+.qz{display:grid;gap:8px}
+.qz button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:13px 16px;font:400 16px var(--body);cursor:pointer}
+.qz button:hover{border-color:var(--gold)}
+.qz button::after{content:"›";color:var(--gold);font-size:20px}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--gold)}
+.reco{background:var(--bg);border:1px solid var(--gold);border-radius:14px;padding:18px;display:grid;gap:6px}
+.reco .k{font-size:13px;color:var(--muted)}
+.reco .n{font:500 30px/1.1 var(--title)}
+.reco .v{color:var(--gold2)}
+.back{background:none;border:0;color:var(--muted);font:14px var(--body);cursor:pointer;padding:0;text-align:left;text-decoration:underline}
+.tile.hl{outline:2px solid var(--gold);outline-offset:3px;animation:hl 1.2s ease 2}
+@keyframes hl{50%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -277,6 +291,7 @@ footer .soc a{background:var(--bg2)}
   <div class="note">Audience mesurée sans cookies ni données personnelles (GoatCounter).</div>
 </div></footer>
 
+<button class="help" id="help" type="button" hidden>Aide-moi à choisir</button>
 <div class="float" id="float"><a class="btn gold" href="#tarifs">Composer ma séance</a></div>
 
 <div class="scrim" id="scrim"></div>
@@ -338,7 +353,7 @@ function chip(id){
 const sheet = $("#sheet"), scrim = $("#scrim");
 let last = null;
 function open(html){ last = document.activeElement; sheet.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add("on"); scrim.classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(() => sheet.querySelector(".sh-x").focus(), 50); }
-function close(){ sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
+function close(){ if (!seen() && sheet.querySelector(".dots")) markSeen(); sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
 const head = (img, title) => `<div class="sh-img">${img ? `<img src="${esc(img)}" alt="">` : ""}<button class="sh-x" type="button" data-close aria-label="Fermer">×</button></div><div class="sh-b"><h3 id="shT">${esc(title)}</h3>`;
 const trust = `<ul class="trust"><li>Sans engagement : tu reçois d’abord ton devis</li><li>Réponse sous 48 h</li><li>Ta date est bloquée dès l’acompte de 30 %</li></ul>`;
 const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
@@ -370,9 +385,9 @@ function wire(subject, lines, tag, label){
   };
 }
 
-function openPresta(p){
-  open(head(p.fenetre || p.photo || "images/hero.jpg", p.nom) + `${p.info ? `<p class="small" style="text-align:left">${esc(p.info)}</p>` : ""}
-    <div><div class="lbl">Ma formule</div><div class="choice">${p.formules.map((f,i) => `<label><input type="radio" name="fo" value="${i}" ${i===0?"checked":""}><span>${esc(f[0])}</span><b>${f[2]?"dès ":""}${eur(f[1])}</b></label>`).join("")}</div></div>
+function openPresta(p, fi = 0, note = ""){
+  open(head(p.fenetre || p.photo || "images/hero.jpg", p.nom) + `${p.info ? `<p class="small" style="text-align:left">${esc(p.info)}</p>` : ""}${note ? `<p class="small" style="text-align:left;color:var(--gold2)">${esc(note)}</p>` : ""}
+    <div><div class="lbl">Ma formule</div><div class="choice">${p.formules.map((f,i) => `<label><input type="radio" name="fo" value="${i}" ${i===fi?"checked":""}><span>${esc(f[0])}</span><b>${f[2]?"dès ":""}${eur(f[1])}</b></label>`).join("")}</div></div>
     <div><div class="lbl">Mes options</div><div class="choice">${OPTIONS.map((o,i) => `<label><input type="checkbox" name="op" value="${i}"><span>${esc(o[0])}</span><b>+${eur(o[1])}</b></label>`).join("")}</div></div>
     <div class="sum" aria-live="polite"><span class="s">Prix estimé</span><span class="v" id="tot"></span><span class="s" id="aco"></span><span class="s">Le prix final t’est confirmé par devis.</span></div>
     ${trust}${contact("Date souhaitée")}${sendBtns}</div>`);
@@ -419,6 +434,71 @@ function openPro(){
     `• Lieu et durée : ${val("pL") || "à préciser"}`,
     val("cPrec") ? `• Besoins : ${val("cPrec")}` : ""], "pro", "Devis événementiel");
 }
+
+/* ====== POP-UP « Tu ne sais pas quelle séance choisir ? » ====== */
+const QUI = [["moi","Moi"],["grossesse","Une grossesse"],["couple","Mon couple"],["famille","Ma famille"],["demande","Une demande en mariage"],["mariage","Un mariage"],["ceremonie","Un baptême, une communion…"],["pro","Un événement ou une entreprise"],["cadeau","Je veux l’offrir à quelqu’un"]];
+const BUDGETS = ["Moins de 150 €","Entre 150 et 300 €","Entre 300 et 600 €","Plus de 600 €"];
+const P = id => PRESTATIONS.find(p => p.id === id);
+function conseil(qui, b){ // b : 0 = <150, 1 = 150-300, 2 = 300-600, 3 = >600
+  const r = (id, fi, note = "") => { const p = P(id), f = p.formules[fi]; return {id, fi, note, nom: p.formules.length > 1 ? `${p.nom} · ${f[0]}` : p.nom, prix: (f[2] ? "à partir de " : "") + eur(f[1])}; };
+  const adapte = "Le devis s’adapte à ton projet, écris-nous.";
+  switch (qui){
+    case "moi": return b === 0 ? r("portrait",0) : r("portrait",1,"Option possible : séance en studio, +55 €.");
+    case "grossesse": return b === 0 ? r("grossesse",0) : r("grossesse",1);
+    case "couple": return r("couple",0, b < 2 ? adapte : "");
+    case "famille": return r("famille",0, b < 2 ? adapte : "");
+    case "demande": return b < 3 ? r("demande",0) : r("demande",1);
+    case "mariage": return b < 3 ? r("mariage",0) : r("mariage",1);
+    case "ceremonie": return b < 2 ? r("ceremonie",0) : r("ceremonie",1);
+  }
+}
+const seen = () => { try { return localStorage.getItem("cnng-quiz") === "1"; } catch(e) { return false; } };
+const markSeen = () => { try { localStorage.setItem("cnng-quiz","1"); } catch(e) {} $("#help").hidden = false; };
+const qHead = (step, title, sub) => `<div class="sh-b" style="padding-top:22px"><button class="sh-x" type="button" data-close aria-label="Fermer" style="position:absolute;top:12px;right:12px">×</button>
+  <div class="dots" aria-hidden="true"><i class="${step>=1?"on":""}"></i><i class="${step>=2?"on":""}"></i><i class="${step>=3?"on":""}"></i></div>
+  <h3 id="shT" style="padding-right:44px">${title}</h3>${sub ? `<p class="small" style="text-align:left;margin-top:-8px">${sub}</p>` : ""}`;
+let quiz = {};
+function quizStep1(){
+  quiz = {};
+  open(qHead(1, "Tu ne sais pas quelle séance choisir ?", "Réponds à 2 questions, on te guide.") + `<div class="lbl">C’est pour qui ?</div><div class="qz">${QUI.map(([k,l]) => `<button type="button" data-qui="${k}">${esc(l)}</button>`).join("")}</div></div>`);
+  sheet.oninput = null; sheet.onchange = null;
+  sheet.onclick = e => { const b = e.target.closest("[data-qui]"); if (!b) return; quiz.qui = b.dataset.qui; (quiz.qui === "pro" || quiz.qui === "cadeau") ? quizResult() : quizStep2(); };
+}
+function quizStep2(){
+  sheet.innerHTML = qHead(2, "Quel budget as-tu en tête ?", "") + `<div class="qz">${BUDGETS.map((l,i) => `<button type="button" data-bud="${i}">${esc(l)}</button>`).join("")}</div><button type="button" class="back" data-qback>Retour</button></div>`;
+  sheet.onclick = e => { if (e.target.closest("[data-qback]")) return quizStep1(); const b = e.target.closest("[data-bud]"); if (!b) return; quiz.b = +b.dataset.bud; quizResult(); };
+  sheet.scrollTop = 0;
+}
+function quizResult(){
+  markSeen(); track("quiz-rempli", "Pop-up remplie");
+  let html, view, book;
+  if (quiz.qui === "pro"){
+    track("quiz-conseil-evenementiel", "Conseil : événementiel");
+    html = `<div class="reco"><span class="k">On te conseille</span><span class="n">Événementiel</span><span class="v">Chaque événement est unique : demande ton devis.</span></div>`;
+    view = () => document.getElementById("pro").scrollIntoView({behavior:"smooth"}); book = () => openPro();
+  } else if (quiz.qui === "cadeau"){
+    track("quiz-conseil-carte-cadeau", "Conseil : carte cadeau");
+    html = `<div class="reco"><span class="k">On te conseille</span><span class="n">La carte cadeau</span><span class="v">La prestation de ton choix, la personne choisit sa date.</span></div>`;
+    view = () => document.getElementById("cadeau").scrollIntoView({behavior:"smooth"}); book = () => openCadeau();
+  } else {
+    const c = conseil(quiz.qui, quiz.b);
+    track("quiz-conseil-" + c.id, "Conseil : " + c.nom);
+    html = `<div class="reco"><span class="k">On te conseille</span><span class="n">${esc(c.nom)}</span><span class="v">${esc(c.prix)}</span>${c.note ? `<span class="k">${esc(c.note)}</span>` : ""}</div>`;
+    view = () => { chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); };
+    book = () => openPresta(P(c.id), c.fi, c.note);
+  }
+  sheet.innerHTML = qHead(3, "Voici notre conseil", "") + html + `<div class="send"><button type="button" class="btn gold" data-qbook>Réserver directement</button><button type="button" class="btn ghost" data-qview>Voir cette séance</button></div><button type="button" class="back" data-qagain>Recommencer</button></div>`;
+  sheet.scrollTop = 0;
+  sheet.onclick = e => {
+    if (e.target.closest("[data-qbook]")) return book();
+    if (e.target.closest("[data-qview]")){ close(); return view(); }
+    if (e.target.closest("[data-qagain]")) return quizStep1();
+  };
+}
+function showQuiz(auto){ if (auto){ track("quiz-affiche", "Pop-up affichée"); } else track("quiz-rouvert", "Pop-up rouverte"); quizStep1(); }
+if (seen()) $("#help").hidden = false;
+else setTimeout(function tryShow(){ if (sheet.classList.contains("on")) return setTimeout(tryShow, 5000); showQuiz(true); }, 15000);
+$("#help").addEventListener("click", () => showQuiz(false));
 
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]");
