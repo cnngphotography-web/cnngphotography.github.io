@@ -118,6 +118,18 @@ section{padding-block:clamp(56px,9vw,96px)}
 .pro .side{display:grid;gap:12px}
 .pro .side p{margin:0;color:var(--muted)}
 
+/* Immobilier */
+.immo-g{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.immo-g{grid-template-columns:1.1fr 1fr}}
+.immo-ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2)}
+.immo-ph img{width:100%;height:100%;object-fit:cover}
+.immo .price{font:500 30px/1.1 var(--title);color:var(--gold2);margin:0}
+.immo .price small{font:400 14px var(--body);color:var(--muted);margin-left:6px}
+.immo ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.immo li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.immo .side{display:grid;gap:16px}
+.immo .side p{margin:0;color:var(--muted)}
+
 /* Étapes */
 .steps{display:grid;gap:14px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -307,6 +319,19 @@ body:has(.pop.on) .float,body:has(.pop.on) .help{visibility:hidden}
   </div>
 </div></section>
 
+<section class="immo" id="immo" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><h2>Immobilier</h2><p>Villas, maisons, appartements, hôtels et gîtes : des photos qui donnent envie de réserver ou de visiter.</p></div></div>
+  <div class="immo-g">
+    <div class="immo-ph"><img src="images/villa.jpg" alt="Villa avec piscine photographiée pour un professionnel" loading="lazy"></div>
+    <div class="side">
+      <p class="price">Dès 170 €<small>sur devis</small></p>
+      <ul><li>Locations saisonnières</li><li>Maisons & appartements à vendre</li><li>Hôtels & gîtes</li><li>Locaux professionnels</li></ul>
+      <p>Dis-nous quel bien tu veux mettre en valeur : on te répond avec un devis sur mesure sous 48 h.</p>
+      <div><button class="btn gold" type="button" data-open="immo">Demander un devis</button></div>
+    </div>
+  </div>
+</div></section>
+
 <section id="comment"><div class="wrap">
   <div class="head"><div><h2>Comment ça se passe</h2></div></div>
   <div class="steps">
@@ -372,11 +397,11 @@ const SEMAINES = 8;        // combien de semaines à l'avance on affiche
 /* PRESTATIONS : prix, formules, photos (images/...). from:true = « à partir de ». photo:"" = tuile sans photo */
 const PRESTATIONS = [
   {id:"portrait", nom:"Portrait", photo:"images/portrait.jpg", pos:"50% 35%", formules:[["1 heure",120],["2 heures",180]]},
-  {id:"couple", nom:"Couple", photo:"images/couple.jpg", formules:[["Séance couple",290,true]]},
+  {id:"couple", nom:"Couple", photo:"images/couple.jpg", formules:[["Séance couple",180,true]]},
   {id:"demande", nom:"Demande en mariage", photo:"images/demande.jpg", formules:[["Photographe en retrait",390,true],["Organisation et captation",590,true]]},
   {id:"mariage", nom:"Mariage", photo:"images/mariage.jpg", pos:"50% 30%", formules:[["Mairie ou église",449,true],["Formule complète",1200,true]]},
   {id:"grossesse", nom:"Grossesse", photo:"images/grossesse.jpg", pos:"40% 50%", formules:[["En extérieur",140],["En studio",170]]},
-  {id:"famille", nom:"Famille", photo:"images/famille.jpg", pos:"35% 50%", formules:[["Séance famille",290,true]], info:"Selon le nombre de personnes"},
+  {id:"famille", nom:"Famille", photo:"images/famille.jpg", pos:"35% 50%", formules:[["Séance famille",240,true]], info:"Selon le nombre de personnes"},
   {id:"ceremonie", nom:"Cérémonie religieuse", photo:"images/ceremonie.jpg", fenetre:"images/ceremonie2.jpg", pos:"40% 50%", formules:[["La cérémonie",170],["Formule complète",299]], info:"Baptême, communion, confirmation, profession de foi"}
 ];
 const OPTIONS = [["Séance en studio",55],["Heure supplémentaire",60]];
@@ -405,11 +430,11 @@ $("#optDevis").innerHTML = SUR_DEVIS.map(s => `<span>${esc(s)}</span>`).join("")
 if (AVIS.length){ $("#avis").hidden = false; $("#reviews").innerHTML = AVIS.slice(0,3).map(a => `<figure class="review"><blockquote>« ${esc(a.texte)} »</blockquote><figcaption>${[a.nom, a.prestation].filter(Boolean).map(esc).join(" · ")}</figcaption></figure>`).join(""); }
 
 /* Filtres */
-const CH = [["tout","Tout"], ...PRESTATIONS.map(p => [p.id, p.nom]), ["cadeau","Carte cadeau"], ["pro","Événementiel"]];
+const CH = [["tout","Tout"], ...PRESTATIONS.map(p => [p.id, p.nom]), ["cadeau","Carte cadeau"], ["pro","Événementiel"], ["immo","Immobilier"]];
 $("#chips").innerHTML = CH.map(([id,l],i) => `<button type="button" data-chip="${id}" aria-pressed="${i===0}">${esc(l)}</button>`).join("");
 function chip(id){
   document.querySelectorAll("[data-chip]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.chip === id)));
-  if (id === "cadeau" || id === "pro"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); document.getElementById(id).scrollIntoView({behavior:"smooth"}); return; }
+  if (id === "cadeau" || id === "pro" || id === "immo"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); document.getElementById(id).scrollIntoView({behavior:"smooth"}); return; }
   document.querySelectorAll(".tile").forEach(t => t.hidden = id !== "tout" && t.dataset.cat !== id);
   const top = $("#tarifs").getBoundingClientRect().top + scrollY - 70; scrollTo({top, behavior:"smooth"});
 }
@@ -526,6 +551,19 @@ function openPro(){
     val("cPrec") ? `• Besoins : ${val("cPrec")}` : ""], "pro", "Devis événementiel");
 }
 
+function openImmo(){
+  open(head("images/villa.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
+    <div class="f"><label for="iT">Type de bien</label><select id="iT"><option>Location saisonnière</option><option>Maison à vendre</option><option>Appartement à vendre</option><option>Hôtel ou gîte</option><option>Local professionnel</option><option>Autre</option></select></div>
+    <div class="f"><label for="iL">Commune et surface</label><input id="iL" placeholder="Ex. Sainte-Anne, villa 4 chambres"></div>
+    ${contact("Date souhaitée")}${sendBtns}</div>`);
+  wire(() => `Devis immobilier · ${val("iT")}`, () => [
+    `Je m’appelle ${val("cPre") || "…"} et je souhaite un devis pour des photos immobilières :`,
+    `• Type de bien : ${val("iT")}`,
+    `• Commune et surface : ${val("iL") || "à préciser"}`,
+    `• Date : ${fmtD(val("cDat")) || "à préciser"}`,
+    val("cPrec") ? `• Précisions : ${val("cPrec")}` : ""], "immo", "Devis immobilier");
+}
+
 /* ====== POP-UP « Tu ne sais pas quelle séance choisir ? » ====== */
 const QUI = [["moi","Un portrait de moi"],["grossesse","Une grossesse"],["couple","Une séance en couple"],["famille","Une séance en famille"],["demande","Une demande en mariage"],["mariage","Un mariage"],["ceremonie","Un baptême, une communion…"],["pro","Un événement pro"],["cadeau","Une séance à offrir"]];
 const BUDGETS = ["Moins de 150 €","150 à 300 €","300 à 600 €","Plus de 600 €"];
@@ -576,7 +614,8 @@ function popPick(){
   popIn.innerHTML = `<p class="pk">Réserver ma séance</p><h3 id="popT">Quel moment veux-tu immortaliser&nbsp;?</h3>
   <div class="picks">${PRESTATIONS.map(p => `<button type="button" data-pick="${p.id}" style="background-image:url('${p.photo}');background-position:${p.pos||"50% 50%"}"><span><b>${esc(p.nom)}</b><small>${esc(dès(p))}</small></span></button>`).join("")}
   <button type="button" class="txt" data-pick="cadeau"><span><b>Offrir une séance</b><small>Carte cadeau</small></span></button>
-  <button type="button" class="txt" data-pick="pro"><span><b>Événement pro</b><small>Sur devis</small></span></button></div>
+  <button type="button" class="txt" data-pick="pro"><span><b>Événement pro</b><small>Sur devis</small></span></button>
+  <button type="button" class="txt" data-pick="immo" style="grid-column:1/-1"><span><b>Immobilier</b><small>Dès 170 €, sur devis</small></span></button></div>
   <button type="button" class="pno" data-q="help">Je ne sais pas, aide-moi à choisir</button>`;
 }
 document.addEventListener("click", e => {
@@ -589,7 +628,7 @@ pop.addEventListener("click", e => {
   if (qui){ quiz.qui = qui.dataset.qui; return (quiz.qui === "pro" || quiz.qui === "cadeau") ? popResult() : popQ2(); }
   if (bud){ quiz.b = +bud.dataset.bud; return popResult(); }
   const pk = e.target.closest("[data-pick]");
-  if (pk){ const id = pk.dataset.pick; popClose(); track("choix-" + id, "Choix : " + id); return id === "cadeau" ? openCadeau() : id === "pro" ? openPro() : openPresta(P(id)); }
+  if (pk){ const id = pk.dataset.pick; popClose(); track("choix-" + id, "Choix : " + id); return id === "cadeau" ? openCadeau() : id === "pro" ? openPro() : id === "immo" ? openImmo() : openPresta(P(id)); }
   if (!q) return;
   const k = q.dataset.q;
   if (k === "help"){ pop.classList.remove("wide"); return popQ1(); }
@@ -605,7 +644,7 @@ $("#help").addEventListener("click", () => showQuiz(false));
 
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]");
-  if (o){ const id = o.dataset.open; if (id === "cadeau") openCadeau(); else if (id === "pro") openPro(); else openPresta(PRESTATIONS.find(p => p.id === id)); return; }
+  if (o){ const id = o.dataset.open; if (id === "cadeau") openCadeau(); else if (id === "pro") openPro(); else if (id === "immo") openImmo(); else openPresta(PRESTATIONS.find(p => p.id === id)); return; }
   if (e.target.closest("[data-close]") || e.target === scrim) close();
   const c = e.target.closest("[data-chip]"); if (c) chip(c.dataset.chip);
 });
