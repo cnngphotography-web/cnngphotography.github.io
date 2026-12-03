@@ -196,6 +196,11 @@ footer .soc a{background:var(--bg2)}
 .pills button:hover,.pills button:focus-visible{border-color:var(--gold);color:var(--gold2)}
 .pills.two{display:grid;grid-template-columns:1fr 1fr}
 .pop .dots{justify-content:center}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button,.hours button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:10px 13px;font:400 14px var(--body);cursor:pointer;white-space:nowrap}
+.days button[aria-pressed="true"],.hours button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#17120A}
+.hours{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .help{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:21;border:1px solid var(--gold);background:rgba(10,9,8,.85);backdrop-filter:blur(8px);color:var(--gold2);border-radius:999px;padding:10px 16px;font:500 14px var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media(min-width:900px){.help{bottom:24px;right:24px}}
 .qz{display:grid;gap:8px}
@@ -323,6 +328,13 @@ const WHATSAPP = "590691260476";               // ton numéro WhatsApp : 0691 26
 const EMAIL = "cnngphotography@gmail.com";       // ← l'adresse qui reçoit les demandes par e-mail
 const ACOMPTE = 0.30;
 
+/* ====== CRÉNEAUX : les week-ends s'ouvrent tout seuls, les dates passées disparaissent ======
+   Pour fermer un jour, ajoute-le dans FERMES (format AAAA-MM-JJ). Pour ouvrir un jour de semaine, ajoute-le dans EXTRA. */
+const HORAIRES = {6:["7h","9h","11h","13h","15h","16h30"], 0:["14h","16h30"]};   // 6 = samedi, 0 = dimanche
+const FERMES = ["2026-12-12","2026-12-24","2026-12-25","2026-12-31","2027-01-01"];
+const EXTRA = {};          // ex. {"2027-02-13":["9h","11h"]}
+const SEMAINES = 8;        // combien de semaines à l'avance on affiche
+
 /* PRESTATIONS : prix, formules, photos (images/...). from:true = « à partir de ». photo:"" = tuile sans photo */
 const PRESTATIONS = [
   {id:"portrait", nom:"Portrait", photo:"images/portrait.jpg", pos:"50% 35%", formules:[["1 heure",120],["2 heures",180]]},
@@ -375,8 +387,21 @@ function open(html){ last = document.activeElement; sheet.innerHTML = html; shee
 function close(){ sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
 const head = (img, title) => `<div class="sh-img">${img ? `<img src="${esc(img)}" alt="">` : ""}<button class="sh-x" type="button" data-close aria-label="Fermer">×</button></div><div class="sh-b"><h3 id="shT">${esc(title)}</h3>`;
 const trust = `<ul class="trust"><li>Sans engagement : tu reçois d’abord ton devis</li><li>Réponse sous 48 h</li><li>Ta date est bloquée dès l’acompte de 30 %</li></ul>`;
+function creneaux(){
+  const out = [], d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 1);
+  const iso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  for (let i = 0; i < SEMAINES * 7; i++){
+    const k = iso(d), h = EXTRA[k] || HORAIRES[d.getDay()];
+    if (h && !FERMES.includes(k)) out.push({k, h, lbl: d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})});
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+const slotPicker = () => { const C = creneaux(); return `<div><div class="lbl">Mon créneau</div>
+  <div class="days" role="group" aria-label="Choisis un jour">${C.map((c,i) => `<button type="button" data-day="${c.k}" aria-pressed="false">${esc(c.lbl.replace(".","").replace(/^./, m => m.toUpperCase()))}</button>`).join("")}<button type="button" data-day="autre" aria-pressed="false">Autre date</button></div>
+  <div class="hours" id="hours"></div><p class="small" style="text-align:left;margin:6px 0 0">Soirée ou événement ? Choisis « Autre date » et précise-le.</p></div>`; };
 const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
-  <div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div></div>
+  ${datePh ? `<div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div>` : ""}</div>
   <div class="f"><label for="cPrec">Une précision ?</label><textarea id="cPrec" placeholder="Lieu, ambiance, nombre de personnes, une question…"></textarea></div>`;
 const sendBtns = `<p class="err" id="cErr" role="alert"></p><div class="send"><a class="btn gold" id="goMail" href="#">Envoyer par e-mail</a><a class="btn wa" id="goWa" target="_blank" rel="noopener" href="#">Envoyer sur WhatsApp</a></div>
   <p class="small" id="mailNote" hidden></p><p class="small">Ton message s’ouvre déjà rédigé, tu n’as plus qu’à l’envoyer.</p>`;
@@ -393,6 +418,7 @@ function wire(subject, lines, tag, label){
   };
   sheet.oninput = () => { if (val("cPre")) $("#cErr").textContent = ""; build(); }; sheet.onchange = build; build();
   sheet.onclick = e => {
+    if (slotClicks(e)) return;
     const b = e.target.closest("#goWa,#goMail"); if (!b) return;
     if (!val("cPre")){ e.preventDefault(); $("#cErr").textContent = "Indique ton prénom pour que l’on sache à qui répondre."; $("#cPre").focus(); return; }
     $("#cErr").textContent = ""; track((b.id === "goWa" ? "whatsapp-" : "email-") + tag, label);
@@ -404,12 +430,24 @@ function wire(subject, lines, tag, label){
   };
 }
 
+let slot = {d:"", h:""};
+const slotTxt = () => slot.d === "autre" ? "autre date (voir précision)" : slot.d ? fmtD(slot.d) + (slot.h ? " à " + slot.h : "") : "";
+function slotClicks(e){
+  const dy = e.target.closest("[data-day]"), hr = e.target.closest("[data-hour]");
+  if (dy){ slot = {d: dy.dataset.day, h: ""}; sheet.querySelectorAll("[data-day]").forEach(b => b.setAttribute("aria-pressed", String(b === dy)));
+    const c = creneaux().find(x => x.k === slot.d);
+    $("#hours").innerHTML = c ? c.h.map(h => `<button type="button" data-hour="${h}" aria-pressed="false">${h}</button>`).join("") : "";
+    if (slot.d === "autre") $("#cPrec").focus(); sheet.oninput(); return true; }
+  if (hr){ slot.h = hr.dataset.hour; sheet.querySelectorAll("[data-hour]").forEach(b => b.setAttribute("aria-pressed", String(b === hr))); sheet.oninput(); return true; }
+  return false;
+}
 function openPresta(p, fi = 0, note = ""){
+  slot = {d:"", h:""};
   open(head(p.fenetre || p.photo || "images/hero.jpg", p.nom) + `${p.info ? `<p class="small" style="text-align:left">${esc(p.info)}</p>` : ""}${note ? `<p class="small" style="text-align:left;color:var(--gold2)">${esc(note)}</p>` : ""}
     <div><div class="lbl">Ma formule</div><div class="choice">${p.formules.map((f,i) => `<label><input type="radio" name="fo" value="${i}" ${i===fi?"checked":""}><span>${esc(f[0])}</span><b>${f[2]?"dès ":""}${eur(f[1])}</b></label>`).join("")}</div></div>
     <div><div class="lbl">Mes options</div><div class="choice">${OPTIONS.map((o,i) => `<label><input type="checkbox" name="op" value="${i}"><span>${esc(o[0])}</span><b>+${eur(o[1])}</b></label>`).join("")}</div></div>
     <div class="sum" aria-live="polite"><span class="s">Prix estimé</span><span class="v" id="tot"></span><span class="s" id="aco"></span><span class="s">Le prix final t’est confirmé par devis.</span></div>
-    ${trust}${contact("Date souhaitée")}${sendBtns}</div>`);
+    ${slotPicker()}${trust}${contact("")}${sendBtns}</div>`);
   let cur = {};
   const calc = () => {
     const f = p.formules[+sheet.querySelector("[name=fo]:checked").value];
@@ -424,7 +462,7 @@ function openPresta(p, fi = 0, note = ""){
     `• Prestation : ${p.nom} · ${cur.f[0]}`,
     `• Options : ${cur.ops.length ? cur.ops.map(o => o[0]).join(", ") : "aucune"}`,
     `• Prix estimé : ${cur.prix} (acompte 30 % : ${cur.aco})`,
-    `• Date souhaitée : ${fmtD(val("cDat")) || "à définir"}`,
+    `• Créneau souhaité : ${slotTxt() || "à définir ensemble"}`,
     val("cPrec") ? `• Précision : ${val("cPrec")}` : "",
     source ? `(vu sur ${source})` : ""]; }, p.id, "Demande " + p.nom);
   track("ouverture-" + p.id, "Ouverture " + p.nom);
