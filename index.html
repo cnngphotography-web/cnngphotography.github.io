@@ -205,6 +205,18 @@ footer .soc a{background:var(--bg2)}
 .pills button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:9px 14px;font:400 14px var(--body);cursor:pointer}
 .pills button:hover,.pills button:focus-visible{border-color:var(--gold);color:var(--gold2)}
 .pills.two{display:grid;grid-template-columns:1fr 1fr}
+body:has(.pop.on) .float,body:has(.pop.on) .help{visibility:hidden}
+.pop.wide{width:min(480px,calc(100vw - 24px));padding:24px 16px 18px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+.picks button{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;background:var(--bg3) center/cover no-repeat;color:var(--text);font:inherit}
+.picks button::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.85))}
+.picks button span{position:absolute;left:12px;right:10px;bottom:10px;display:grid;gap:2px}
+.picks b{font:500 20px/1.1 var(--title)}
+.picks small{color:var(--gold2);font-size:12.5px}
+.picks button:hover,.picks button:focus-visible{border-color:var(--gold)}
+.picks button.txt{aspect-ratio:auto;grid-column:span 1;min-height:84px;background:var(--bg)}
+.picks button.txt::before{display:none}
+.picks button.txt span{position:static;padding:14px 12px}
 .pop .dots{justify-content:center}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
@@ -323,7 +335,7 @@ footer .soc a{background:var(--bg2)}
 
 <section class="final"><div class="wrap">
   <h2>Racontons votre histoire en images.</h2>
-  <a class="btn gold" href="#tarifs">Réserver ma séance</a>
+  <button type="button" class="btn gold" data-choose="final">Réserver ma séance</button>
 </div></section>
 
 <footer><div class="wrap">
@@ -338,7 +350,7 @@ footer .soc a{background:var(--bg2)}
 <button class="help" id="help" type="button" hidden>Aide-moi à choisir</button>
 <div class="pscrim" id="popScrim"></div>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><button type="button" class="px" aria-label="Fermer">×</button><div id="popIn"></div></div>
-<div class="float" id="float"><a class="btn gold" href="#tarifs">Composer ma séance</a></div>
+<div class="float" id="float"><button type="button" class="btn gold" data-choose="flottant">Composer ma séance</button></div>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div>
@@ -536,13 +548,13 @@ const markSeen = () => { try { localStorage.setItem("cnng-quiz","1"); } catch(e)
 const pop = $("#pop"), popIn = $("#popIn"), popScrim = $("#popScrim");
 let quiz = {};
 function popOpen(){ pop.classList.add("on"); popScrim.classList.add("on"); }
-function popClose(){ pop.classList.remove("on"); popScrim.classList.remove("on"); markSeen(); }
+function popClose(){ pop.classList.remove("on","wide"); popScrim.classList.remove("on"); markSeen(); }
 const step = (n, inner) => { popIn.innerHTML = `<div class="dots" aria-hidden="true">${[1,2,3].map(i => `<i class="${i<=n?"on":""}"></i>`).join("")}</div>${inner}`; };
 function popIntro(){
   popIn.innerHTML = `<p class="pk">Besoin d’un coup de main ?</p><h3 id="popT">Tu ne sais pas quelle séance choisir ?</h3><p class="ps">Réponds à 2 petites questions, on te dit laquelle est faite pour toi.</p>
     <div class="pa"><button type="button" class="btn gold" data-q="go">C’est parti</button><button type="button" class="pno" data-q="no">Non merci</button></div>`;
 }
-function popQ1(){ quiz = {}; step(1, `<h3 id="popT">C’est pour…</h3><div class="pills">${QUI.map(([k,l]) => `<button type="button" data-qui="${k}">${esc(l)}</button>`).join("")}</div>`); }
+function popQ1(){ quiz = {}; pop.classList.remove("wide"); step(1, `<h3 id="popT">C’est pour…</h3><div class="pills">${QUI.map(([k,l]) => `<button type="button" data-qui="${k}">${esc(l)}</button>`).join("")}</div>`); }
 function popQ2(){ step(2, `<h3 id="popT">Ton budget ?</h3><div class="pills two">${BUDGETS.map((l,i) => `<button type="button" data-bud="${i}">${esc(l)}</button>`).join("")}</div><button type="button" class="pno" data-q="back">Retour</button>`); }
 let act = {};
 function popResult(){
@@ -558,13 +570,29 @@ function popResult(){
   step(3, `<p class="pk">On te conseille</p><h3 id="popT">${esc(nom)}</h3><p class="pv">${esc(prix)}</p>${note ? `<p class="ps">${esc(note)}</p>` : ""}
     <div class="pa"><button type="button" class="btn gold" data-q="book">Réserver directement</button><button type="button" class="btn ghost" data-q="view">Voir cette séance</button></div><button type="button" class="pno" data-q="again">Recommencer</button>`);
 }
+function popPick(){
+  pop.classList.add("wide");
+  const dès = p => { const m = Math.min(...p.formules.map(f => f[1])); return (p.formules.some(f => f[2]) ? "À partir de " : "Dès ") + eur(m); };
+  popIn.innerHTML = `<p class="pk">Réserver ma séance</p><h3 id="popT">Quel moment veux-tu immortaliser&nbsp;?</h3>
+  <div class="picks">${PRESTATIONS.map(p => `<button type="button" data-pick="${p.id}" style="background-image:url('${p.photo}');background-position:${p.pos||"50% 50%"}"><span><b>${esc(p.nom)}</b><small>${esc(dès(p))}</small></span></button>`).join("")}
+  <button type="button" class="txt" data-pick="cadeau"><span><b>Offrir une séance</b><small>Carte cadeau</small></span></button>
+  <button type="button" class="txt" data-pick="pro"><span><b>Événement pro</b><small>Sur devis</small></span></button></div>
+  <button type="button" class="pno" data-q="help">Je ne sais pas, aide-moi à choisir</button>`;
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-choose]"); if (!c) return;
+  track("choix-ouvert-" + c.dataset.choose, "Choix de séance ouvert (" + c.dataset.choose + ")"); popPick(); popOpen();
+});
 pop.addEventListener("click", e => {
   const q = e.target.closest("[data-q]"), qui = e.target.closest("[data-qui]"), bud = e.target.closest("[data-bud]");
   if (e.target.closest(".px")) return popClose();
   if (qui){ quiz.qui = qui.dataset.qui; return (quiz.qui === "pro" || quiz.qui === "cadeau") ? popResult() : popQ2(); }
   if (bud){ quiz.b = +bud.dataset.bud; return popResult(); }
+  const pk = e.target.closest("[data-pick]");
+  if (pk){ const id = pk.dataset.pick; popClose(); track("choix-" + id, "Choix : " + id); return id === "cadeau" ? openCadeau() : id === "pro" ? openPro() : openPresta(P(id)); }
   if (!q) return;
   const k = q.dataset.q;
+  if (k === "help"){ pop.classList.remove("wide"); return popQ1(); }
   if (k === "go") popQ1(); else if (k === "no") popClose(); else if (k === "back") popQ1(); else if (k === "again") popQ1();
   else if (k === "view"){ popClose(); act.view(); } else if (k === "book"){ popClose(); act.book(); }
 });
