@@ -179,6 +179,23 @@ footer .soc a{background:var(--bg2)}
 .err{color:#F09A8F;font-size:14px;margin:0;min-height:1em}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .small{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.pscrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.pscrim.on{opacity:1;pointer-events:auto}
+.pop{position:fixed;z-index:51;left:50%;top:50%;width:min(380px,calc(100vw - 32px));max-height:86svh;overflow-y:auto;background:var(--bg2);border:1px solid rgba(205,168,107,.45);border-radius:20px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s;text-align:center}
+.pop.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.px{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg3);color:var(--text);font-size:20px;cursor:pointer}
+#popIn{display:grid;gap:14px}
+.pop h3{font-size:28px;line-height:1.1}
+.pk{margin:0;color:var(--gold);font-size:13px;font-weight:500}
+.ps{margin:0;color:var(--muted);font-size:15px}
+.pv{margin:0;color:var(--gold2);font-size:17px}
+.pa{display:grid;gap:8px}
+.pno{background:none;border:0;color:var(--muted);font:14px var(--body);cursor:pointer;text-decoration:underline;padding:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pills button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:9px 14px;font:400 14px var(--body);cursor:pointer}
+.pills button:hover,.pills button:focus-visible{border-color:var(--gold);color:var(--gold2)}
+.pills.two{display:grid;grid-template-columns:1fr 1fr}
+.pop .dots{justify-content:center}
 .help{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:21;border:1px solid var(--gold);background:rgba(10,9,8,.85);backdrop-filter:blur(8px);color:var(--gold2);border-radius:999px;padding:10px 16px;font:500 14px var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media(min-width:900px){.help{bottom:24px;right:24px}}
 .qz{display:grid;gap:8px}
@@ -292,6 +309,8 @@ footer .soc a{background:var(--bg2)}
 </div></footer>
 
 <button class="help" id="help" type="button" hidden>Aide-moi à choisir</button>
+<div class="pscrim" id="popScrim"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><button type="button" class="px" aria-label="Fermer">×</button><div id="popIn"></div></div>
 <div class="float" id="float"><a class="btn gold" href="#tarifs">Composer ma séance</a></div>
 
 <div class="scrim" id="scrim"></div>
@@ -353,7 +372,7 @@ function chip(id){
 const sheet = $("#sheet"), scrim = $("#scrim");
 let last = null;
 function open(html){ last = document.activeElement; sheet.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add("on"); scrim.classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(() => sheet.querySelector(".sh-x").focus(), 50); }
-function close(){ if (!seen() && sheet.querySelector(".dots")) markSeen(); sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
+function close(){ sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
 const head = (img, title) => `<div class="sh-img">${img ? `<img src="${esc(img)}" alt="">` : ""}<button class="sh-x" type="button" data-close aria-label="Fermer">×</button></div><div class="sh-b"><h3 id="shT">${esc(title)}</h3>`;
 const trust = `<ul class="trust"><li>Sans engagement : tu reçois d’abord ton devis</li><li>Réponse sous 48 h</li><li>Ta date est bloquée dès l’acompte de 30 %</li></ul>`;
 const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
@@ -436,10 +455,10 @@ function openPro(){
 }
 
 /* ====== POP-UP « Tu ne sais pas quelle séance choisir ? » ====== */
-const QUI = [["moi","Moi"],["grossesse","Une grossesse"],["couple","Mon couple"],["famille","Ma famille"],["demande","Une demande en mariage"],["mariage","Un mariage"],["ceremonie","Un baptême, une communion…"],["pro","Un événement ou une entreprise"],["cadeau","Je veux l’offrir à quelqu’un"]];
-const BUDGETS = ["Moins de 150 €","Entre 150 et 300 €","Entre 300 et 600 €","Plus de 600 €"];
+const QUI = [["moi","Un portrait de moi"],["grossesse","Une grossesse"],["couple","Une séance en couple"],["famille","Une séance en famille"],["demande","Une demande en mariage"],["mariage","Un mariage"],["ceremonie","Un baptême, une communion…"],["pro","Un événement pro"],["cadeau","Une séance à offrir"]];
+const BUDGETS = ["Moins de 150 €","150 à 300 €","300 à 600 €","Plus de 600 €"];
 const P = id => PRESTATIONS.find(p => p.id === id);
-function conseil(qui, b){ // b : 0 = <150, 1 = 150-300, 2 = 300-600, 3 = >600
+function conseil(qui, b){
   const r = (id, fi, note = "") => { const p = P(id), f = p.formules[fi]; return {id, fi, note, nom: p.formules.length > 1 ? `${p.nom} · ${f[0]}` : p.nom, prix: (f[2] ? "à partir de " : "") + eur(f[1])}; };
   const adapte = "Le devis s’adapte à ton projet, écris-nous.";
   switch (qui){
@@ -454,48 +473,44 @@ function conseil(qui, b){ // b : 0 = <150, 1 = 150-300, 2 = 300-600, 3 = >600
 }
 const seen = () => { try { return localStorage.getItem("cnng-quiz") === "1"; } catch(e) { return false; } };
 const markSeen = () => { try { localStorage.setItem("cnng-quiz","1"); } catch(e) {} $("#help").hidden = false; };
-const qHead = (step, title, sub) => `<div class="sh-b" style="padding-top:22px"><button class="sh-x" type="button" data-close aria-label="Fermer" style="position:absolute;top:12px;right:12px">×</button>
-  <div class="dots" aria-hidden="true"><i class="${step>=1?"on":""}"></i><i class="${step>=2?"on":""}"></i><i class="${step>=3?"on":""}"></i></div>
-  <h3 id="shT" style="padding-right:44px">${title}</h3>${sub ? `<p class="small" style="text-align:left;margin-top:-8px">${sub}</p>` : ""}`;
+const pop = $("#pop"), popIn = $("#popIn"), popScrim = $("#popScrim");
 let quiz = {};
-function quizStep1(){
-  quiz = {};
-  open(qHead(1, "Tu ne sais pas quelle séance choisir ?", "Réponds à 2 questions, on te guide.") + `<div class="lbl">C’est pour qui ?</div><div class="qz">${QUI.map(([k,l]) => `<button type="button" data-qui="${k}">${esc(l)}</button>`).join("")}</div></div>`);
-  sheet.oninput = null; sheet.onchange = null;
-  sheet.onclick = e => { const b = e.target.closest("[data-qui]"); if (!b) return; quiz.qui = b.dataset.qui; (quiz.qui === "pro" || quiz.qui === "cadeau") ? quizResult() : quizStep2(); };
+function popOpen(){ pop.classList.add("on"); popScrim.classList.add("on"); }
+function popClose(){ pop.classList.remove("on"); popScrim.classList.remove("on"); markSeen(); }
+const step = (n, inner) => { popIn.innerHTML = `<div class="dots" aria-hidden="true">${[1,2,3].map(i => `<i class="${i<=n?"on":""}"></i>`).join("")}</div>${inner}`; };
+function popIntro(){
+  popIn.innerHTML = `<p class="pk">Besoin d’un coup de main ?</p><h3 id="popT">Tu ne sais pas quelle séance choisir ?</h3><p class="ps">Réponds à 2 petites questions, on te dit laquelle est faite pour toi.</p>
+    <div class="pa"><button type="button" class="btn gold" data-q="go">C’est parti</button><button type="button" class="pno" data-q="no">Non merci</button></div>`;
 }
-function quizStep2(){
-  sheet.innerHTML = qHead(2, "Quel budget as-tu en tête ?", "") + `<div class="qz">${BUDGETS.map((l,i) => `<button type="button" data-bud="${i}">${esc(l)}</button>`).join("")}</div><button type="button" class="back" data-qback>Retour</button></div>`;
-  sheet.onclick = e => { if (e.target.closest("[data-qback]")) return quizStep1(); const b = e.target.closest("[data-bud]"); if (!b) return; quiz.b = +b.dataset.bud; quizResult(); };
-  sheet.scrollTop = 0;
-}
-function quizResult(){
+function popQ1(){ quiz = {}; step(1, `<h3 id="popT">C’est pour…</h3><div class="pills">${QUI.map(([k,l]) => `<button type="button" data-qui="${k}">${esc(l)}</button>`).join("")}</div>`); }
+function popQ2(){ step(2, `<h3 id="popT">Ton budget ?</h3><div class="pills two">${BUDGETS.map((l,i) => `<button type="button" data-bud="${i}">${esc(l)}</button>`).join("")}</div><button type="button" class="pno" data-q="back">Retour</button>`); }
+let act = {};
+function popResult(){
   markSeen(); track("quiz-rempli", "Pop-up remplie");
-  let html, view, book;
-  if (quiz.qui === "pro"){
-    track("quiz-conseil-evenementiel", "Conseil : événementiel");
-    html = `<div class="reco"><span class="k">On te conseille</span><span class="n">Événementiel</span><span class="v">Chaque événement est unique : demande ton devis.</span></div>`;
-    view = () => document.getElementById("pro").scrollIntoView({behavior:"smooth"}); book = () => openPro();
-  } else if (quiz.qui === "cadeau"){
-    track("quiz-conseil-carte-cadeau", "Conseil : carte cadeau");
-    html = `<div class="reco"><span class="k">On te conseille</span><span class="n">La carte cadeau</span><span class="v">La prestation de ton choix, la personne choisit sa date.</span></div>`;
-    view = () => document.getElementById("cadeau").scrollIntoView({behavior:"smooth"}); book = () => openCadeau();
-  } else {
-    const c = conseil(quiz.qui, quiz.b);
-    track("quiz-conseil-" + c.id, "Conseil : " + c.nom);
-    html = `<div class="reco"><span class="k">On te conseille</span><span class="n">${esc(c.nom)}</span><span class="v">${esc(c.prix)}</span>${c.note ? `<span class="k">${esc(c.note)}</span>` : ""}</div>`;
-    view = () => { chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); };
-    book = () => openPresta(P(c.id), c.fi, c.note);
-  }
-  sheet.innerHTML = qHead(3, "Voici notre conseil", "") + html + `<div class="send"><button type="button" class="btn gold" data-qbook>Réserver directement</button><button type="button" class="btn ghost" data-qview>Voir cette séance</button></div><button type="button" class="back" data-qagain>Recommencer</button></div>`;
-  sheet.scrollTop = 0;
-  sheet.onclick = e => {
-    if (e.target.closest("[data-qbook]")) return book();
-    if (e.target.closest("[data-qview]")){ close(); return view(); }
-    if (e.target.closest("[data-qagain]")) return quizStep1();
-  };
+  let nom, prix, note = "";
+  if (quiz.qui === "pro"){ track("quiz-conseil-evenementiel","Conseil : événementiel"); nom = "Événementiel"; prix = "Chaque événement est unique : demande ton devis.";
+    act = {view: () => document.getElementById("pro").scrollIntoView({behavior:"smooth"}), book: () => openPro()}; }
+  else if (quiz.qui === "cadeau"){ track("quiz-conseil-carte-cadeau","Conseil : carte cadeau"); nom = "La carte cadeau"; prix = "La séance de ton choix, la personne choisit sa date.";
+    act = {view: () => document.getElementById("cadeau").scrollIntoView({behavior:"smooth"}), book: () => openCadeau()}; }
+  else { const c = conseil(quiz.qui, quiz.b); track("quiz-conseil-" + c.id, "Conseil : " + c.nom); nom = c.nom; prix = c.prix; note = c.note;
+    act = {view: () => { chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); },
+           book: () => openPresta(P(c.id), c.fi, c.note)}; }
+  step(3, `<p class="pk">On te conseille</p><h3 id="popT">${esc(nom)}</h3><p class="pv">${esc(prix)}</p>${note ? `<p class="ps">${esc(note)}</p>` : ""}
+    <div class="pa"><button type="button" class="btn gold" data-q="book">Réserver directement</button><button type="button" class="btn ghost" data-q="view">Voir cette séance</button></div><button type="button" class="pno" data-q="again">Recommencer</button>`);
 }
-function showQuiz(auto){ if (auto){ track("quiz-affiche", "Pop-up affichée"); } else track("quiz-rouvert", "Pop-up rouverte"); quizStep1(); }
+pop.addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"), qui = e.target.closest("[data-qui]"), bud = e.target.closest("[data-bud]");
+  if (e.target.closest(".px")) return popClose();
+  if (qui){ quiz.qui = qui.dataset.qui; return (quiz.qui === "pro" || quiz.qui === "cadeau") ? popResult() : popQ2(); }
+  if (bud){ quiz.b = +bud.dataset.bud; return popResult(); }
+  if (!q) return;
+  const k = q.dataset.q;
+  if (k === "go") popQ1(); else if (k === "no") popClose(); else if (k === "back") popQ1(); else if (k === "again") popQ1();
+  else if (k === "view"){ popClose(); act.view(); } else if (k === "book"){ popClose(); act.book(); }
+});
+popScrim.addEventListener("click", popClose);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("on")) popClose(); });
+function showQuiz(auto){ track(auto ? "quiz-affiche" : "quiz-rouvert", auto ? "Pop-up affichée" : "Pop-up rouverte"); auto ? popIntro() : popQ1(); popOpen(); }
 if (seen()) $("#help").hidden = false;
 else setTimeout(function tryShow(){ if (sheet.classList.contains("on")) return setTimeout(tryShow, 5000); showQuiz(true); }, 15000);
 $("#help").addEventListener("click", () => showQuiz(false));
