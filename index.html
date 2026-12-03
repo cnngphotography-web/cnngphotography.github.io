@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarifs CNNG Photography</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tarifs de CNNG Photography, photographe en Guadeloupe : portrait, couple, demande en mariage, mariage, grossesse, famille, cérémonies et événementiel.">
+<meta property="og:title" content="Tarifs · CNNG Photography">
+<meta property="og:description" content="Un moment à vivre. Un souvenir à garder.">
+<meta property="og:image" content="images/hero.jpg">
+<meta name="theme-color" content="#0A0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE occasion, élégant et chaleureux
+   IDEA une soirée de vernissage : fond noir, photos éclairées, prix posés comme des cartels
+   PICTURE la danseuse sur scène en plein écran, puis une galerie de prestations à toucher
+   COLOUR noir chaud, crème, accent doré
+   TYPE Cormorant Garamond + Jost
+   LAYOUT photo plein écran ; grille de tuiles photo 2 colonnes sur téléphone, 4 sur ordinateur */
+
+/* ====== COULEURS ET POLICES : remplace ici par les tiennes ====== */
+:root{color-scheme:dark;--bg:#0A0908;--bg2:#151311;--bg3:#1E1B18;--line:#2C2824;--text:#F1EADF;--muted:#A99E90;--gold:#CDA86B;--gold2:#E2C48F;--title:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:300 16px/1.6 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--title);font-weight:500;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 26px;font:500 15px var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.gold{background:var(--gold);color:#17120A}.gold:hover{background:var(--gold2)}
+.ghost{background:rgba(241,234,223,.08);color:var(--text);border:1px solid rgba(241,234,223,.25);backdrop-filter:blur(6px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* En-tête */
+.top{position:absolute;inset:0 0 auto;z-index:5;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font:600 22px var(--title);letter-spacing:.2em;text-decoration:none}
+.logo img{height:42px;width:auto}
+.soc{display:flex;gap:8px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(10,9,8,.35);border:1px solid rgba(241,234,223,.25);backdrop-filter:blur(6px)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0 0 auto 0;width:100%;height:72%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0 0 auto 0;height:72%;background:linear-gradient(180deg,rgba(10,9,8,.45),rgba(10,9,8,0) 25%,rgba(10,9,8,0) 60%,var(--bg) 100%)}
+@media(min-width:900px){.hero>img,.hero::after{height:100%}.hero::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,9,8,.6) 40%,rgba(10,9,8,0) 70%)}.hero>img{object-position:70% 40%}}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:48px}
+.hero small{color:var(--gold);font-weight:500;font-size:14px}
+.hero h1{font-size:clamp(40px,10vw,80px);font-style:italic;margin:8px 0 14px;max-width:720px}
+.hero p{color:#D8CEC1;max-width:440px;margin:0 0 24px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Filtres */
+.chips{position:sticky;top:0;z-index:15;background:rgba(10,9,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.chips .wrap::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:9px 16px;font:400 14px var(--body);cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+section{padding-block:clamp(56px,9vw,96px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(34px,6vw,52px)}
+.head p{color:var(--muted);margin:6px 0 0;max-width:460px}
+
+/* Tuiles prestations */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1050px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--bg3);cursor:pointer;text-align:left;color:var(--text);font:inherit;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,0) 40%,rgba(10,9,8,.88));z-index:0}
+.tile .t{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.tile h3{font-size:clamp(22px,5.5vw,30px)}
+.tile .p{font-size:14px;color:#E4DACB;margin-top:4px}
+.tile .p b{color:var(--gold2);font-weight:500}
+.tile .go{position:absolute;top:12px;right:12px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(10,9,8,.5);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:18px;color:var(--gold2)}
+.tile.noimg{background:radial-gradient(120% 90% at 30% 20%,#2A241D,#141210)}
+.tile.noimg .mark{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 64px var(--title);color:rgba(205,168,107,.25)}
+.tile[hidden]{display:none}
+@media(max-width:759px){.tiles>.tile:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:16/10}}
+
+/* Options */
+.opts{display:grid;gap:14px;margin-top:40px}
+@media(min-width:760px){.opts{grid-template-columns:1fr 2fr}}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h3{font-size:24px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{color:var(--gold);font-weight:500;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px}
+
+/* Carte cadeau */
+.gift{display:grid;gap:0;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+@media(min-width:760px){.gift{grid-template-columns:1fr 1fr}}
+.gift img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.gift .in{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.gift h2{font-size:clamp(34px,6vw,50px);font-style:italic}
+.gift p{color:var(--muted);margin:0}
+
+/* Événementiel */
+.pro{background:#120F0D;border-block:1px solid var(--line)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,30%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.strip figure{margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;aspect-ratio:3/4;position:relative}
+.strip figure.w{grid-column:span 2;aspect-ratio:auto}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;background:rgba(10,9,8,.6);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px}
+@media(max-width:600px){.strip{grid-auto-columns:72%}.strip figure.w{grid-column:span 1;aspect-ratio:3/4}}
+.pro-g{display:grid;gap:22px;margin-top:28px}
+@media(min-width:760px){.pro-g{grid-template-columns:1.3fr 1fr;align-items:center}}
+.pro ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pro li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.pro .side{display:grid;gap:12px}
+.pro .side p{margin:0;color:var(--muted)}
+
+/* Étapes */
+.steps{display:grid;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.step .n{font:500 44px/1 var(--title);color:var(--gold)}
+.step h3{font-size:22px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.reviews{display:grid;gap:14px}
+@media(min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0}
+.review blockquote{margin:0;font:italic 500 21px/1.35 var(--title)}
+.review figcaption{margin-top:12px;color:var(--gold);font-size:14px}
+
+.final{text-align:center}
+.final h2{font-size:clamp(36px,8vw,58px);font-style:italic;margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:32px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:14px}
+footer .soc{justify-content:center;margin-bottom:14px}
+footer .soc a{background:var(--bg2)}
+.note{font-size:12px;opacity:.7;margin-top:6px}
+
+.float{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;transform:translateY(160%);transition:transform .3s}
+.float.on{transform:none}
+.float .btn{flex:1;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+@media(min-width:900px){.float{display:none}}
+
+/* Fenêtre */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92svh;overflow-y:auto;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on{transform:none}
+@media(min-width:760px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);border-radius:20px;border:1px solid var(--line);transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}.sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.sh-img{height:170px;position:relative}
+.sh-img img{width:100%;height:100%;object-fit:cover}
+.sh-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,17,0),var(--bg2))}
+.sh-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,9,8,.6);color:var(--text);font-size:20px;cursor:pointer}
+.sh-b{padding:4px 22px 22px;display:grid;gap:16px}
+.sh-b h3{font-size:34px}
+.sh-b .lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+.choice{display:grid;gap:8px}
+.choice label{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg)}
+.choice label:has(input:checked){border-color:var(--gold);background:#1F1A13}
+.choice input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.choice span{flex:1}
+.choice b{color:var(--gold2);font-weight:500;white-space:nowrap}
+.choice small{color:var(--muted)}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sum .v{font:500 34px/1 var(--title);color:var(--gold2)}
+.sum .s{font-size:13px;color:var(--muted)}
+.trust{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:#D6CCBF}
+.trust li::before{content:"✓";color:var(--gold);margin-right:8px}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:16px var(--body)}
+.f textarea{min-height:80px;resize:vertical}
+.sheet .btn{width:100%}
+.send{display:grid;gap:10px}
+.wa{background:#1F7A4D;color:#fff}.wa:hover{background:#25925C}
+.err{color:#F09A8F;font-size:14px;margin:0;min-height:1em}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.small{font-size:13px;color:var(--muted);text-align:center;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<!-- STATISTIQUES GoatCounter (sans cookies) : remplace TONCODE par ton code -->
+<script data-goatcounter="https://TONCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <!-- LOGO : remplace par <img src="images/logo.png" alt="CNNG Photography"> -->
+  <a class="logo" href="#">CNNG</a>
+  <div class="soc">
+    <a href="https://www.instagram.com/cnngphotography" target="_blank" rel="noopener" aria-label="Instagram @cnngphotography" data-goatcounter-click="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="igp" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-2.3.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.3s0 3.1.1 4.3c.1 2.2 1.1 3.3 3.4 3.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.3s0-3.1-.1-4.3c-.1-2.2-1.1-3.3-3.4-3.4-1.2-.1-1.6-.1-4.7-.1zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5.1-3.3a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg></a>
+    <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok @cnngphotography" data-goatcounter-click="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ttp" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg></a>
+  </div>
+</div></header>
+
+<section class="hero" style="padding:0" aria-label="Accueil">
+  <!-- PHOTO D'EN-TÊTE : remplace images/hero.jpg -->
+  <img src="images/hero.jpg" alt="Danseuse sur scène photographiée par CNNG Photography">
+  <div class="wrap">
+    <small>Photographe en Guadeloupe · @cnngphotography</small>
+    <h1>Un moment à vivre. Un souvenir à garder.</h1>
+    <p>Tous nos tarifs, en toute transparence. Touche une prestation, compose ta séance, vois ton prix et envoie ta demande sur WhatsApp.</p>
+    <div class="cta"><a class="btn gold" href="#tarifs">Voir les tarifs</a><a class="btn ghost" href="#pro">Événement pro</a></div>
+  </div>
+</section>
+
+<nav class="chips" aria-label="Catégories"><div class="wrap" id="chips"></div></nav>
+
+<section id="tarifs"><div class="wrap">
+  <div class="head"><div><h2>Nos séances</h2><p>Touche une séance : tu choisis ta formule, tes options, et tu vois ton prix estimé tout de suite.</p></div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="opts">
+    <div class="box"><h3>Options</h3><div id="optPrix"></div></div>
+    <div class="box"><h3>Sur devis</h3><div class="tags" id="optDevis"></div></div>
+  </div>
+</div></section>
+
+<section id="cadeau" style="padding-top:0"><div class="wrap">
+  <div class="gift">
+    <img src="images/ecrin.jpg" alt="" loading="lazy">
+    <div class="in">
+      <h2>Offrez la prestation de votre choix</h2>
+      <p>Un souvenir qui dure bien plus longtemps qu’un cadeau. La personne choisit sa date quand elle le souhaite.</p>
+      <div><button class="btn gold" type="button" data-open="cadeau">Offrir une séance</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pro" id="pro"><div class="wrap">
+  <div class="head"><div><h2>Événementiel & professionnels</h2><p>Concours, galas, conférences, after works, lieux et entreprises : chaque événement est unique, le tarif aussi.</p></div></div>
+  <div class="strip" id="strip">
+    <figure class="w"><img src="images/villa.jpg" alt="Villa avec piscine photographiée pour un professionnel" loading="lazy"><figcaption>Lieux & hébergements</figcaption></figure>
+    <figure><img src="images/miss.jpg" alt="Lauréates d’un concours de beauté sur scène" loading="lazy"><figcaption>Concours & galas</figcaption></figure>
+    <figure><img src="images/aea2.jpg" alt="Deux femmes posant devant un photocall" loading="lazy"><figcaption>Conférences & photocall</figcaption></figure>
+    <figure><img src="images/scene.jpg" alt="Candidate en costume de carnaval sur scène" loading="lazy"><figcaption>Concours de beauté</figcaption></figure>
+    <figure><img src="images/afterwork.jpg" alt="Invitée attentive lors d’une soirée" loading="lazy"><figcaption>After works & soirées</figcaption></figure>
+  </div>
+  <div class="pro-g">
+    <ul>
+      <li>Concours de beauté</li><li>Galas & spectacles</li><li>Conférences & séminaires</li><li>After works & soirées</li><li>Lieux, villas & hôtels</li><li>Lancements de marque</li>
+    </ul>
+    <div class="side">
+      <p>Dis-nous en quelques mots ce que tu prépares : on te répond avec un devis sur mesure sous 48 h.</p>
+      <div><button class="btn gold" type="button" data-open="pro">Demander un devis</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="comment"><div class="wrap">
+  <div class="head"><div><h2>Comment ça se passe</h2></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>J’envoie ma demande</h3><p>Sur WhatsApp ou par e-mail, déjà rédigée en 1 minute.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Je reçois mon devis</h3><p>Une proposition sur mesure sous 48 h, sans engagement.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Je réserve ma date</h3><p>Ta date est bloquée dès l’acompte de 30 %.</p></div></div>
+  </div>
+</div></section>
+
+<section id="avis" style="padding-top:0" hidden><div class="wrap">
+  <div class="head"><div><h2>Leurs mots</h2></div></div>
+  <div class="reviews" id="reviews"></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Racontons votre histoire en images.</h2>
+  <a class="btn gold" href="#tarifs">Réserver ma séance</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="soc">
+    <a href="https://www.instagram.com/cnngphotography" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#igp"/></svg></a>
+    <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ttp"/></svg></a>
+  </div>
+  <div>CNNG Photography · Photographe en Guadeloupe · @cnngphotography</div>
+  <div class="note">Audience mesurée sans cookies ni données personnelles (GoatCounter).</div>
+</div></footer>
+
+<div class="float" id="float"><a class="btn gold" href="#tarifs">Composer ma séance</a></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div>
+
+<script>
+{
+/* ====== RÉGLAGES ====== */
+const WHATSAPP = "590691260476";               // ton numéro WhatsApp : 0691 26 04 76 → 590691260476
+const EMAIL = "cnngphotography@gmail.com";       // ← l'adresse qui reçoit les demandes par e-mail
+const ACOMPTE = 0.30;
+
+/* PRESTATIONS : prix, formules, photos (images/...). from:true = « à partir de ». photo:"" = tuile sans photo */
+const PRESTATIONS = [
+  {id:"portrait", nom:"Portrait", photo:"images/portrait.jpg", pos:"50% 35%", formules:[["1 heure",120],["2 heures",180]]},
+  {id:"couple", nom:"Couple", photo:"images/couple.jpg", formules:[["Séance couple",290,true]]},
+  {id:"demande", nom:"Demande en mariage", photo:"images/demande.jpg", formules:[["Photographe en retrait",390,true],["Organisation et captation",590,true]]},
+  {id:"mariage", nom:"Mariage", photo:"images/mariage.jpg", pos:"50% 30%", formules:[["Mairie ou église",449,true],["Formule complète",1200,true]]},
+  {id:"grossesse", nom:"Grossesse", photo:"images/grossesse.jpg", pos:"40% 50%", formules:[["En extérieur",140],["En studio",170]]},
+  {id:"famille", nom:"Famille", photo:"images/famille.jpg", pos:"35% 50%", formules:[["Séance famille",290,true]], info:"Selon le nombre de personnes"},
+  {id:"ceremonie", nom:"Cérémonie religieuse", photo:"images/ceremonie.jpg", fenetre:"images/ceremonie2.jpg", pos:"40% 50%", formules:[["La cérémonie",170],["Formule complète",299]], info:"Baptême, communion, confirmation, profession de foi"}
+];
+const OPTIONS = [["Séance en studio",55],["Heure supplémentaire",60]];
+const SUR_DEVIS = ["Photos supplémentaires","Photos non retouchées","Création de contenu","Vidéaste","Appareil photo instantané","Déplacement","Tirages photo","Album","Cadre"];
+/* AVIS : colle de VRAIS avis, la section s'affiche dès qu'il y en a un. Ex. {texte:"…", nom:"M.-P.", prestation:"Grossesse"} */
+const AVIS = [];
+
+/* ====== (pas besoin de modifier en dessous) ====== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => n.toLocaleString("fr-FR",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2}) + " €";
+const minP = p => Math.min(...p.formules.map(f => f[1]));
+const params = new URLSearchParams(location.search);
+let source = (params.get("source") || "").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);
+try { if (source) sessionStorage.setItem("src", source); else source = sessionStorage.getItem("src") || ""; } catch(e) {}
+const track = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path, title, event:true}); } catch(e) {} };
+if (params.get("source")) setTimeout(() => track("provenance-" + source, "Provenance " + source), 1500);
+
+/* Tuiles */
+$("#tiles").innerHTML = PRESTATIONS.map(p => `<button type="button" class="tile ${p.photo ? "" : "noimg"}" data-open="${p.id}" data-cat="${p.id}">
+  ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" style="object-position:${p.pos||"50% 40%"}">` : `<span class="mark" aria-hidden="true">${esc(p.nom[0])}</span>`}
+  <span class="go" aria-hidden="true">+</span>
+  <span class="t"><h3>${esc(p.nom)}</h3><span class="p">${p.formules.some(f=>f[2]) || p.formules.length > 1 ? "dès " : ""}<b>${eur(minP(p))}</b></span></span></button>`).join("");
+$("#optPrix").innerHTML = OPTIONS.map(([l,v]) => `<div class="row"><span>${esc(l)}</span><b>+${eur(v)}</b></div>`).join("");
+$("#optDevis").innerHTML = SUR_DEVIS.map(s => `<span>${esc(s)}</span>`).join("");
+if (AVIS.length){ $("#avis").hidden = false; $("#reviews").innerHTML = AVIS.slice(0,3).map(a => `<figure class="review"><blockquote>« ${esc(a.texte)} »</blockquote><figcaption>${esc(a.nom)}${a.prestation ? " · " + esc(a.prestation) : ""}</figcaption></figure>`).join(""); }
+
+/* Filtres */
+const CH = [["tout","Tout"], ...PRESTATIONS.map(p => [p.id, p.nom]), ["cadeau","Carte cadeau"], ["pro","Événementiel"]];
+$("#chips").innerHTML = CH.map(([id,l],i) => `<button type="button" data-chip="${id}" aria-pressed="${i===0}">${esc(l)}</button>`).join("");
+function chip(id){
+  document.querySelectorAll("[data-chip]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.chip === id)));
+  if (id === "cadeau" || id === "pro"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); document.getElementById(id).scrollIntoView({behavior:"smooth"}); return; }
+  document.querySelectorAll(".tile").forEach(t => t.hidden = id !== "tout" && t.dataset.cat !== id);
+  const top = $("#tarifs").getBoundingClientRect().top + scrollY - 70; scrollTo({top, behavior:"smooth"});
+}
+
+/* Fenêtre */
+const sheet = $("#sheet"), scrim = $("#scrim");
+let last = null;
+function open(html){ last = document.activeElement; sheet.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add("on"); scrim.classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(() => sheet.querySelector(".sh-x").focus(), 50); }
+function close(){ sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
+const head = (img, title) => `<div class="sh-img">${img ? `<img src="${esc(img)}" alt="">` : ""}<button class="sh-x" type="button" data-close aria-label="Fermer">×</button></div><div class="sh-b"><h3 id="shT">${esc(title)}</h3>`;
+const trust = `<ul class="trust"><li>Sans engagement : tu reçois d’abord ton devis</li><li>Réponse sous 48 h</li><li>Ta date est bloquée dès l’acompte de 30 %</li></ul>`;
+const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
+  <div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div></div>
+  <div class="f"><label for="cPrec">Une précision ?</label><textarea id="cPrec" placeholder="Lieu, ambiance, nombre de personnes, une question…"></textarea></div>`;
+const sendBtns = `<p class="err" id="cErr" role="alert"></p><div class="send"><a class="btn wa" id="goWa" target="_blank" rel="noopener" href="#">Envoyer sur WhatsApp</a><a class="btn ghost" id="goMail" href="#">Envoyer par e-mail</a></div>
+  <p class="small" id="mailNote" hidden></p><p class="small">Ton message s’ouvre déjà rédigé, tu n’as plus qu’à l’envoyer.</p>`;
+const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+const fmtD = v => v ? new Date(v + "T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : "";
+let lastText = "";
+function wire(subject, lines, tag, label){
+  const build = () => {
+    const L = lines().filter(Boolean);
+    const text = `Bonjour CNNG Photography !\n\n${L.join("\n")}\n\nMerci !`;
+    $("#goWa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    $("#goMail").href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(text)}`;
+    lastText = text;
+  };
+  sheet.oninput = () => { if (val("cPre")) $("#cErr").textContent = ""; build(); }; sheet.onchange = build; build();
+  sheet.onclick = e => {
+    const b = e.target.closest("#goWa,#goMail"); if (!b) return;
+    if (!val("cPre")){ e.preventDefault(); $("#cErr").textContent = "Indique ton prénom pour que l’on sache à qui répondre."; $("#cPre").focus(); return; }
+    $("#cErr").textContent = ""; track((b.id === "goWa" ? "whatsapp-" : "email-") + tag, label);
+    if (b.id === "goMail"){
+      const note = $("#mailNote");
+      const show = ok => { note.hidden = false; note.textContent = (ok ? "Ton message est aussi copié. " : "") + "Si ta messagerie ne s’ouvre pas, colle-le dans un e-mail à " + EMAIL + "."; };
+      try { navigator.clipboard.writeText(lastText).then(() => show(true), () => show(false)); } catch(err){ show(false); }
+    }
+  };
+}
+
+function openPresta(p){
+  open(head(p.fenetre || p.photo || "images/hero.jpg", p.nom) + `${p.info ? `<p class="small" style="text-align:left">${esc(p.info)}</p>` : ""}
+    <div><div class="lbl">Ma formule</div><div class="choice">${p.formules.map((f,i) => `<label><input type="radio" name="fo" value="${i}" ${i===0?"checked":""}><span>${esc(f[0])}</span><b>${f[2]?"dès ":""}${eur(f[1])}</b></label>`).join("")}</div></div>
+    <div><div class="lbl">Mes options</div><div class="choice">${OPTIONS.map((o,i) => `<label><input type="checkbox" name="op" value="${i}"><span>${esc(o[0])}</span><b>+${eur(o[1])}</b></label>`).join("")}</div></div>
+    <div class="sum" aria-live="polite"><span class="s">Prix estimé</span><span class="v" id="tot"></span><span class="s" id="aco"></span><span class="s">Le prix final t’est confirmé par devis.</span></div>
+    ${trust}${contact("Date souhaitée")}${sendBtns}</div>`);
+  let cur = {};
+  const calc = () => {
+    const f = p.formules[+sheet.querySelector("[name=fo]:checked").value];
+    const ops = [...sheet.querySelectorAll("[name=op]:checked")].map(i => OPTIONS[+i.value]);
+    const tot = f[1] + ops.reduce((s,o) => s + o[1], 0), from = f[2] ? "à partir de " : "";
+    cur = {f, ops, prix: from + eur(tot), aco: from + eur(Math.round(tot * ACOMPTE * 100) / 100)};
+    $("#tot").textContent = cur.prix; $("#aco").textContent = "Acompte de 30 % : " + cur.aco;
+  };
+  calc();
+  wire(() => `Demande de devis · ${p.nom}${val("cPre") ? " · " + val("cPre") : ""}`, () => { calc(); return [
+    `Je m’appelle ${val("cPre") || "…"} et je souhaite réserver :`,
+    `• Prestation : ${p.nom} · ${cur.f[0]}`,
+    `• Options : ${cur.ops.length ? cur.ops.map(o => o[0]).join(", ") : "aucune"}`,
+    `• Prix estimé : ${cur.prix} (acompte 30 % : ${cur.aco})`,
+    `• Date souhaitée : ${fmtD(val("cDat")) || "à définir"}`,
+    val("cPrec") ? `• Précision : ${val("cPrec")}` : "",
+    source ? `(vu sur ${source})` : ""]; }, p.id, "Demande " + p.nom);
+  track("ouverture-" + p.id, "Ouverture " + p.nom);
+}
+function openCadeau(){
+  open(head("images/ecrin.jpg", "Offrir une séance") + `<p class="small" style="text-align:left">La personne choisit sa date quand elle le souhaite.</p>
+    <div class="f"><label for="gOff">La séance à offrir</label><select id="gOff">${PRESTATIONS.flatMap(p => p.formules.map(f => `<option>${esc(p.nom)} · ${esc(f[0])} (${f[2]?"dès ":""}${eur(f[1])})</option>`)).join("")}</select></div>
+    ${trust.replace("Ta date est bloquée dès l’acompte de 30 %","La carte t’est envoyée dès le règlement")}${contact("Pour quand ? (facultatif)")}${sendBtns}</div>`);
+  wire(() => `Carte cadeau${val("cPre") ? " · " + val("cPre") : ""}`, () => [
+    `Je m’appelle ${val("cPre") || "…"} et je souhaite offrir une carte cadeau :`,
+    `• Séance : ${val("gOff")}`,
+    val("cDat") ? `• À offrir pour le : ${fmtD(val("cDat"))}` : "",
+    val("cPrec") ? `• Précision : ${val("cPrec")}` : ""], "carte-cadeau", "Carte cadeau");
+}
+function openPro(){
+  open(head("images/villa.jpg", "Votre événement") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
+    <div class="f"><label for="pS">Structure ou entreprise</label><input id="pS" autocomplete="organization" placeholder="Nom de ta structure"></div>
+    <div class="f"><label for="pT">Type d’événement</label><select id="pT"><option>Concours de beauté</option><option>Gala ou spectacle</option><option>Conférence ou séminaire</option><option>After work ou soirée</option><option>Lieu, villa ou hôtel</option><option>Lancement de marque</option><option>Autre</option></select></div>
+    <div class="f"><label for="pL">Lieu et durée</label><input id="pL" placeholder="Ex. Le Gosier, 19h-23h"></div>
+    ${contact("Date prévue")}${sendBtns}</div>`);
+  wire(() => `Devis événementiel · ${val("pT")}${val("pS") ? " · " + val("pS") : ""}`, () => [
+    `Je m’appelle ${val("cPre") || "…"} et je souhaite un devis pour un événement :`,
+    `• Structure : ${val("pS") || "à préciser"}`,
+    `• Type : ${val("pT")}`,
+    `• Date : ${fmtD(val("cDat")) || "à préciser"}`,
+    `• Lieu et durée : ${val("pL") || "à préciser"}`,
+    val("cPrec") ? `• Besoins : ${val("cPrec")}` : ""], "pro", "Devis événementiel");
+}
+
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if (o){ const id = o.dataset.open; if (id === "cadeau") openCadeau(); else if (id === "pro") openPro(); else openPresta(PRESTATIONS.find(p => p.id === id)); return; }
+  if (e.target.closest("[data-close]") || e.target === scrim) close();
+  const c = e.target.closest("[data-chip]"); if (c) chip(c.dataset.chip);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) close(); });
+
+/* Bouton flottant sur téléphone */
+const fl = $("#float"), hero = $(".hero"), tarifs = $("#tarifs");
+addEventListener("scroll", () => { const h = hero.getBoundingClientRect().bottom > 80, t = tarifs.getBoundingClientRect(); fl.classList.toggle("on", !h && !(t.top < innerHeight && t.bottom > 0)); }, {passive:true});
+}
+</script>
+</body>
+</html>
