@@ -130,6 +130,49 @@ section{padding-block:clamp(56px,9vw,96px)}
 .immo .side{display:grid;gap:16px}
 .immo .side p{margin:0;color:var(--muted)}
 
+/* Réalisations (feed type Instagram) */
+.feedf{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}.feedf::-webkit-scrollbar{display:none}
+.feedf button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:8px 15px;font:400 14px var(--body);cursor:pointer}
+.feedf button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+@media(min-width:760px){.feed{gap:6px}}
+.feed button{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--bg3) center/cover;cursor:pointer;overflow:hidden}
+.feed button img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.feed button:hover img{transform:scale(1.04)}
+.feed .multi{position:absolute;top:7px;right:7px;width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.feedmore{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.ig{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity .2s}
+.ig.on{opacity:1;pointer-events:auto}
+.igc{width:min(470px,100vw);max-height:100svh;overflow-y:auto;background:#000;color:#F5F5F5;border:1px solid #262626;border-radius:0}
+@media(min-width:600px){.igc{border-radius:8px;max-height:94svh}}
+.igh{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.igh img{width:34px;height:34px;border-radius:50%;border:1px solid #333}
+.igh b{display:block;font:600 14px/1.2 -apple-system,system-ui,sans-serif}
+.igh small{font:400 12px -apple-system,system-ui,sans-serif;color:#A8A8A8}
+.igh .igx{margin-left:auto;background:none;border:0;color:#F5F5F5;font-size:26px;line-height:1;cursor:pointer;padding:4px 6px}
+.igm{position:relative}
+.igs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;background:#111}
+.igs::-webkit-scrollbar{display:none}
+.igs img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.igcount{position:absolute;top:10px;right:10px;background:rgba(18,18,18,.75);border-radius:12px;padding:3px 9px;font:500 12px -apple-system,system-ui,sans-serif}
+.igarr{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#000;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.igarr.l{left:8px}.igarr.r{right:8px}.igarr[hidden]{display:none}
+.igd{display:flex;justify-content:center;gap:4px;padding-top:10px;min-height:16px}
+.igd i{width:6px;height:6px;border-radius:50%;background:#555}.igd i.on{background:#0095F6}
+.iga{display:flex;align-items:center;gap:14px;padding:4px 12px 6px}
+.iga button{background:none;border:0;padding:4px;cursor:pointer;color:#F5F5F5;display:grid}
+.iga svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.iga .liked svg{fill:#FF3040;stroke:#FF3040}
+.iga .sv{margin-left:auto}.iga .saved svg{fill:currentColor}
+.igt{padding:2px 14px 6px;font:400 14px/1.45 -apple-system,system-ui,sans-serif}
+.igt b{font-weight:600;margin-right:5px}
+.igl{padding:0 14px 6px;font:400 11px -apple-system,system-ui,sans-serif;color:#A8A8A8;text-transform:uppercase;letter-spacing:.02em}
+.igcta{padding:8px 14px 16px;display:grid;gap:8px}
+.igcta .btn{width:100%}
+.ignav{position:fixed;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:40px;cursor:pointer;padding:10px;display:none}
+@media(min-width:760px){.ignav{display:block}}
+.ignav.p{left:max(8px,calc(50% - 300px))}.ignav.n{right:max(8px,calc(50% - 300px))}
+
 /* Étapes */
 .steps{display:grid;gap:14px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -266,7 +309,7 @@ body.onhero .help{opacity:0;pointer-events:none}
   <!-- LOGO : remplace par <img src="images/logo.png" alt="CNNG Photography"> -->
   <a class="logo" href="#">CNNG</a>
   <div class="soc">
-    <a href="https://www.instagram.com/cnngphotography" target="_blank" rel="noopener" aria-label="Instagram @cnngphotography" data-goatcounter-click="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="igp" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-2.3.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.3s0 3.1.1 4.3c.1 2.2 1.1 3.3 3.4 3.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.3s0-3.1-.1-4.3c-.1-2.2-1.1-3.3-3.4-3.4-1.2-.1-1.6-.1-4.7-.1zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5.1-3.3a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg></a>
+    <a href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" aria-label="Instagram @cnng_photography" data-goatcounter-click="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="igp" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-2.3.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.3s0 3.1.1 4.3c.1 2.2 1.1 3.3 3.4 3.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.3s0-3.1-.1-4.3c-.1-2.2-1.1-3.3-3.4-3.4-1.2-.1-1.6-.1-4.7-.1zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5.1-3.3a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg></a>
     <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok @cnngphotography" data-goatcounter-click="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ttp" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg></a>
   </div>
 </div></header>
@@ -275,7 +318,7 @@ body.onhero .help{opacity:0;pointer-events:none}
   <!-- PHOTO D'EN-TÊTE : remplace images/hero.jpg -->
   <img src="images/hero.jpg" alt="Danseuse sur scène photographiée par CNNG Photography">
   <div class="wrap">
-    <small>Photographe en Guadeloupe · @cnngphotography</small>
+    <small>Photographe en Guadeloupe · @cnng_photography</small>
     <h1>Un moment à vivre. Un souvenir à garder.</h1>
     <p>Tous nos tarifs, en toute transparence. Touche une prestation, compose ta séance, vois ton prix et envoie ta demande par e-mail ou WhatsApp.</p>
     <div class="cta"><button type="button" class="btn gold" data-choose="haut">Réserver ma séance</button><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div>
@@ -323,6 +366,15 @@ body.onhero .help{opacity:0;pointer-events:none}
   </div>
 </div></section>
 
+<section id="realisations"><div class="wrap">
+  <div class="head"><div><h2>Nos réalisations</h2><p>Quelques moments qu’on a eu la chance de capturer. Touche une photo pour l’ouvrir.</p></div></div>
+  <div class="feedf" id="feedf" role="group" aria-label="Filtrer les réalisations"></div>
+  <div class="feed" id="feed"></div>
+  <div class="feedmore"><button type="button" class="btn gold" data-choose="realisations">Réserver ma séance</button><a class="btn ghost" href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" data-goatcounter-click="instagram-feed">Voir plus sur Instagram</a></div>
+</div></section>
+
+<div class="ig" id="ig" role="dialog" aria-modal="true" aria-label="Publication"><button type="button" class="ignav p" data-ig="prev" aria-label="Publication précédente">‹</button><div class="igc" id="igc"></div><button type="button" class="ignav n" data-ig="next" aria-label="Publication suivante">›</button></div>
+
 <section id="comment"><div class="wrap">
   <div class="head"><div><h2>Comment ça se passe</h2></div></div>
   <div class="steps">
@@ -356,10 +408,10 @@ body.onhero .help{opacity:0;pointer-events:none}
 
 <footer><div class="wrap">
   <div class="soc">
-    <a href="https://www.instagram.com/cnngphotography" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#igp"/></svg></a>
+    <a href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#igp"/></svg></a>
     <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ttp"/></svg></a>
   </div>
-  <div>CNNG Photography · Photographe en Guadeloupe · @cnngphotography</div>
+  <div>CNNG Photography · Photographe en Guadeloupe · @cnng_photography</div>
   <div class="note">Audience mesurée sans cookies ni données personnelles (GoatCounter).</div>
 </div></footer>
 
@@ -555,6 +607,73 @@ function openImmo(){
     `• Date : ${fmtD(val("cDat")) || "à préciser"}`,
     val("cPrec") ? `• Précisions : ${val("cPrec")}` : ""], "immo", "Devis immobilier");
 }
+
+/* ====== RÉALISATIONS : feed type Instagram ====== */
+const FEED = [
+  {cat:"portrait", lieu:"Guadeloupe", photos:["c1cf2db6","607d3b0a","ead4013a"], txt:"Le madras, la lumière de fin d’après-midi et une vraie présence. Séance portrait.", cta:"portrait"},
+  {cat:"evenement", lieu:"Conférence Au-delà des blessures", photos:["36a766cc","0207e8c0","39878e48","ca47ad99"], txt:"Prendre la parole, être écoutée. On était là pour garder chaque instant de cette conférence.", cta:"pro"},
+  {cat:"immobilier", lieu:"Location saisonnière", photos:["a347e4cd","10efa394","54bfe8b2"], txt:"Un logement qui donne envie de réserver, ça commence par les photos.", cta:"immo"},
+  {cat:"portrait", lieu:"Bord de mer", photos:["70441d75","4d45a391","081f883f","8e9e533d"], txt:"Le vent, la mer, et un regard. Séance portrait.", cta:"portrait"},
+  {cat:"couple", lieu:"Guadeloupe", photos:["1fc7b737"], txt:"Un pique-nique, l’îlet en fond, et deux sourires. Séance couple.", cta:"couple"},
+  {cat:"evenement", lieu:"Soirée", photos:["9f2be809","05cae4e7","5a48c505","842fe5a3"], txt:"Lumières chaudes, émotions sincères. Une soirée à garder en mémoire.", cta:"pro"},
+  {cat:"spectacle", lieu:"Sur scène", photos:["e26938b8","c778ba47"], txt:"La danse, la peinture en direct, la scène : capturer le mouvement.", cta:"pro"},
+  {cat:"portrait", lieu:"Studio", photos:["4258756a"], txt:"Un portrait professionnel sobre et élégant. Personal branding.", cta:"portrait"},
+  {cat:"evenement", lieu:"Conférence Au-delà des blessures", photos:["b7750375","a2acfc24","d6e8a7ee","5d1d9828","f3aa47bc","2e89b988"], txt:"Les invitées, les échanges, les détails : l’ambiance d’une journée entière.", cta:"pro"},
+  {cat:"portrait", lieu:"Guadeloupe", photos:["89d2fbe6"], txt:"Son tout premier shooting. Résultat : des photos qu’elle adore.", cta:"portrait"},
+  {cat:"spectacle", lieu:"Culture", photos:["aa7efa78","35efb0d6"], txt:"Couleurs, tradition et joie de vivre.", cta:"portrait"},
+  {cat:"immobilier", lieu:"Chambre d’hôtes", photos:["483d83e1"], txt:"Bois, blanc et touches tropicales : la chambre parle d’elle-même.", cta:"immo"},
+];
+const FCATS = [["tout","Tout"],["portrait","Portrait"],["couple","Couple"],["evenement","Événementiel"],["immobilier","Immobilier"],["spectacle","Scène & culture"]];
+const FCTA = {portrait:["Réserver une séance portrait", () => openPresta(P("portrait"))], couple:["Réserver une séance couple", () => openPresta(P("couple"))], pro:["Demander un devis pour mon événement", () => openPro()], immo:["Demander un devis immobilier", () => openImmo()]};
+const multiIco = `<svg class="multi" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 2h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1V6a2 2 0 0 0-2-2H5a2 2 0 0 1 2-2zM4 6h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>`;
+let fcur = "tout", fshown = [], fidx = 0;
+$("#feedf").innerHTML = FCATS.map(([k,l],i) => `<button type="button" data-fc="${k}" aria-pressed="${i===0}">${esc(l)}</button>`).join("");
+function renderFeed(){
+  fshown = FEED.map((p,i) => ({...p, i})).filter(p => fcur === "tout" || p.cat === fcur);
+  $("#feed").innerHTML = fshown.map((p,k) => `<button type="button" data-post="${k}" aria-label="Ouvrir la publication : ${esc(p.txt)}"><img src="images/feed/${p.photos[0]}_t.jpg" alt="" loading="lazy">${p.photos.length > 1 ? multiIco : ""}</button>`).join("");
+}
+renderFeed();
+const ICO = {
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.4 8.1 3.3 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.5 3.6 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/></svg>',
+  comment:'<svg viewBox="0 0 24 24"><path d="M20.7 16.4A9 9 0 1 0 17 20.3L21.5 21.5z"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M22 3 9.2 10.1M22 3l-6.8 18-6-10.9L2 6.5z"/></svg>',
+  save:'<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V3h14z"/></svg>'};
+const ig = $("#ig"), igc = $("#igc");
+function openPost(k){
+  fidx = (k + fshown.length) % fshown.length; const p = fshown[fidx], n = p.photos.length;
+  track("realisation-" + p.cat, "Réalisation ouverte : " + p.cat);
+  const c = FCTA[p.cta];
+  igc.innerHTML = `<div class="igh"><img src="images/feed/avatar.jpg" alt=""><div><b>cnng_photography</b><small>${esc(p.lieu)}</small></div><button type="button" class="igx" data-ig="close" aria-label="Fermer">×</button></div>
+  <div class="igm"><div class="igs" id="igs">${p.photos.map((f,j) => `<img src="images/feed/${f}.jpg" alt="Photo ${j+1} sur ${n}, ${esc(p.lieu)}" ${j ? 'loading="lazy"' : ""}>`).join("")}</div>
+  ${n > 1 ? `<span class="igcount" id="igcount">1/${n}</span><button type="button" class="igarr l" data-ig="sl" aria-label="Photo précédente" hidden>‹</button><button type="button" class="igarr r" data-ig="sr" aria-label="Photo suivante">›</button>` : ""}</div>
+  <div class="igd" id="igd">${n > 1 ? p.photos.map((_,j) => `<i class="${j?"":"on"}"></i>`).join("") : ""}</div>
+  <div class="iga"><button type="button" data-ig="like" aria-label="J’aime" aria-pressed="false">${ICO.heart}</button><a class="igicon" href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" aria-label="Voir sur Instagram" style="color:inherit;padding:4px;display:grid">${ICO.comment.replace('<svg','<svg style="width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round"')}</a><button type="button" data-ig="share" aria-label="Partager">${ICO.share}</button><button type="button" class="sv" data-ig="save" aria-label="Enregistrer" aria-pressed="false">${ICO.save}</button></div>
+  <p class="igt"><b>cnng_photography</b>${esc(p.txt)}</p>
+  <p class="igl" id="igmsg">${esc(FCATS.find(f => f[0] === p.cat)[1])}</p>
+  <div class="igcta"><button type="button" class="btn gold" data-ig="cta">${esc(c[0])}</button></div>`;
+  const sl = $("#igs");
+  if (n > 1) sl.addEventListener("scroll", () => { const j = Math.round(sl.scrollLeft / sl.clientWidth); $("#igcount").textContent = (j+1) + "/" + n; $("#igd").querySelectorAll("i").forEach((d,q) => d.classList.toggle("on", q === j)); igc.querySelector('[data-ig="sl"]').hidden = j === 0; igc.querySelector('[data-ig="sr"]').hidden = j === n-1; }, {passive:true});
+  ig.classList.add("on"); document.body.style.overflow = "hidden"; igc.scrollTop = 0;
+}
+function closePost(){ ig.classList.remove("on"); document.body.style.overflow = ""; }
+document.addEventListener("click", e => {
+  const fc = e.target.closest("[data-fc]");
+  if (fc){ fcur = fc.dataset.fc; document.querySelectorAll("[data-fc]").forEach(b => b.setAttribute("aria-pressed", String(b === fc))); renderFeed(); return; }
+  const po = e.target.closest("[data-post]"); if (po) return openPost(+po.dataset.post);
+});
+ig.addEventListener("click", e => {
+  if (e.target === ig) return closePost();
+  const b = e.target.closest("[data-ig]"); if (!b) return;
+  const k = b.dataset.ig, sl = $("#igs");
+  if (k === "close") closePost();
+  else if (k === "prev") openPost(fidx - 1); else if (k === "next") openPost(fidx + 1);
+  else if (k === "sl") sl.scrollBy({left:-sl.clientWidth, behavior:"smooth"});
+  else if (k === "sr") sl.scrollBy({left:sl.clientWidth, behavior:"smooth"});
+  else if (k === "like" || k === "save"){ const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); b.classList.toggle(k === "like" ? "liked" : "saved", on); }
+  else if (k === "share"){ const url = location.href.split("#")[0] + "#realisations"; if (navigator.share) navigator.share({title:"CNNG Photography", url}).catch(() => {}); else { try { navigator.clipboard.writeText(url); $("#igmsg").textContent = "Lien copié"; } catch(_){} } }
+  else if (k === "cta"){ const p = fshown[fidx]; closePost(); track("realisation-cta-" + p.cta, "Réservation depuis une réalisation"); FCTA[p.cta][1](); }
+});
+document.addEventListener("keydown", e => { if (!ig.classList.contains("on")) return; if (e.key === "Escape") closePost(); else if (e.key === "ArrowRight") openPost(fidx + 1); else if (e.key === "ArrowLeft") openPost(fidx - 1); });
 
 /* ====== POP-UP « Tu ne sais pas quelle séance choisir ? » ====== */
 const QUI = [["moi","Un portrait de moi"],["grossesse","Une grossesse"],["couple","Une séance en couple"],["famille","Une séance en famille"],["demande","Une demande en mariage"],["mariage","Un mariage"],["ceremonie","Un baptême, une communion…"],["pro","Un événement pro"],["cadeau","Une séance à offrir"]];
