@@ -173,51 +173,6 @@ section{padding-block:clamp(56px,9vw,96px)}
 @media(min-width:760px){.ignav{display:block}}
 .ignav.p{left:max(8px,calc(50% - 300px))}.ignav.n{right:max(8px,calc(50% - 300px))}
 
-/* Menu + pages */
-.top{position:fixed;inset:0 0 auto;z-index:30;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;transition:background .25s,backdrop-filter .25s}
-body.solid .top{background:rgba(10,9,8,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-body.menu .top{background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--line)}
-.top .wrap{gap:12px}
-.mnav{display:flex;align-items:center;gap:22px;margin-left:auto}
-.mnav a{text-decoration:none;font:400 14px var(--body);color:var(--text);opacity:.85}
-.mnav a[aria-current="page"]{color:var(--gold2);opacity:1}
-.mnav .msoc{display:none}
-.mres{padding:10px 18px;font-size:14px}
-.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(241,234,223,.25);background:rgba(10,9,8,.35);cursor:pointer;place-items:center;align-content:center;gap:5px;padding:0}
-.burger span{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .2s}
-body.menu .burger span:first-child{transform:translateY(3.3px) rotate(45deg)}body.menu .burger span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
-@media(max-width:899px){
-  .mnav{position:fixed;inset:0;top:0;z-index:-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:90px max(28px,env(safe-area-inset-left,0px)) 40px;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s}
-  body.menu .mnav{opacity:1;pointer-events:auto}
-  .mnav a{font:500 34px/1.25 var(--title);opacity:1}
-  .mnav .msoc{display:flex;margin-top:24px}
-  .burger{display:grid}.mres{margin-left:auto}
-}
-main[data-view]:not([data-view="accueil"]){padding-top:64px}
-main[data-view]>section:first-of-type:not(.hero){padding-top:clamp(40px,6vw,72px)}
-.hero{min-height:88svh}
-.hs{padding-block:28px 8px}
-.hhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-.hhead h2{font-size:clamp(28px,5vw,40px)}
-.hhead a{color:var(--gold2);font-size:14px;text-decoration:none;white-space:nowrap}
-.hcards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.hcards::-webkit-scrollbar{display:none}
-.hcards button{position:relative;aspect-ratio:4/5;border:0;border-radius:12px;overflow:hidden;padding:0;cursor:pointer;scroll-snap-align:start;color:var(--text);text-align:left;font:inherit;background:var(--bg3)}
-.hcards img{width:100%;height:100%;object-fit:cover}
-.hcards button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85))}
-.hcards span{position:absolute;left:10px;right:8px;bottom:9px;z-index:1;display:grid}
-.hcards b{font:500 20px/1.1 var(--title)}.hcards small{color:var(--gold2);font-size:12.5px}
-.hreal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.hreal button{aspect-ratio:1;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:6px;background:var(--bg3)}
-.hreal img{width:100%;height:100%;object-fit:cover}
-@media(min-width:760px){.hreal{grid-template-columns:repeat(2,minmax(0,280px))}}
-.hav{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.hav img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:0 0 auto}
-.hav q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:italic 500 18px/1.3 var(--title)}
-.hav small{display:block;color:var(--gold);font-size:13px;margin-top:3px}
-.final{padding-block:48px 56px}
-.float{display:none!important}
-
 /* Étapes */
 .steps{display:grid;gap:14px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -350,20 +305,15 @@ body.onhero .help{opacity:0;pointer-events:none}
 </head>
 <body>
 
-<header class="top" id="top"><div class="wrap">
-  <a class="logo" href="#accueil" aria-label="CNNG Photography, accueil">CNNG</a>
-  <nav class="mnav" id="mnav" aria-label="Menu principal">
-    <a href="#accueil" data-nav="accueil">Accueil</a><a href="#tarifs" data-nav="tarifs">Séances & tarifs</a><a href="#realisations" data-nav="realisations">Réalisations</a><a href="#pro" data-nav="pro">Pros & événements</a><a href="#avis" data-nav="avis">Avis & FAQ</a>
-    <div class="soc msoc">
+<header class="top"><div class="wrap">
+  <!-- LOGO : remplace par <img src="images/logo.png" alt="CNNG Photography"> -->
+  <a class="logo" href="#">CNNG</a>
+  <div class="soc">
     <a href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" aria-label="Instagram @cnng_photography" data-goatcounter-click="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="igp" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-2.3.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.3s0 3.1.1 4.3c.1 2.2 1.1 3.3 3.4 3.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.3s0-3.1-.1-4.3c-.1-2.2-1.1-3.3-3.4-3.4-1.2-.1-1.6-.1-4.7-.1zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5.1-3.3a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg></a>
     <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok @cnngphotography" data-goatcounter-click="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ttp" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg></a>
   </div>
-  </nav>
-  <button type="button" class="btn gold mres" data-choose="menu">Réserver</button>
-  <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </div></header>
 
-<main data-view="accueil">
 <section class="hero" style="padding:0" aria-label="Accueil">
   <!-- PHOTO D'EN-TÊTE : remplace images/hero.jpg -->
   <img src="images/hero.jpg" alt="Danseuse sur scène photographiée par CNNG Photography">
@@ -375,34 +325,8 @@ body.onhero .help{opacity:0;pointer-events:none}
   </div>
 </section>
 
-<section class="hs"><div class="wrap">
-  <div class="hhead"><h2>Nos séances</h2><a href="#tarifs">Tous les tarifs →</a></div>
-  <div class="hcards">
-    <button type="button" data-open="portrait"><img src="images/portrait.jpg" alt="" loading="lazy"><span><b>Portrait</b><small>dès 120 €</small></span></button>
-    <button type="button" data-open="couple"><img src="images/couple.jpg" alt="" loading="lazy"><span><b>Couple</b><small>dès 180 €</small></span></button>
-    <button type="button" data-open="mariage"><img src="images/mariage.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span><b>Mariage</b><small>dès 449 €</small></span></button>
-    <button type="button" data-open="immo"><img src="images/immo-villa.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span><b>Immobilier</b><small>dès 170 €</small></span></button>
-  </div>
-</div></section>
-
-<section class="hs"><div class="wrap">
-  <div class="hhead"><h2>Nos réalisations</h2><a href="#realisations">Voir plus →</a></div>
-  <div class="hreal">
-    <button type="button" data-post="0" aria-label="Ouvrir la séance portrait madras"><img src="images/feed/c1cf2db6_t.jpg" alt="" loading="lazy"></button>
-    <button type="button" data-post="4" aria-label="Ouvrir la séance couple"><img src="images/feed/1fc7b737_t.jpg" alt="" loading="lazy"></button>
-  </div>
-</div></section>
-
-<section class="hs" id="havis" hidden><div class="wrap"><a class="hav" href="#avis"><img id="havimg" alt="" loading="lazy"><span><q id="havq"></q><small id="havn"></small></span></a></div></section>
-
-<section class="final"><div class="wrap">
-  <h2>Racontons votre histoire en images.</h2>
-  <button type="button" class="btn gold" data-choose="final">Réserver ma séance</button>
-</div></section>
-</main>
-
-<main data-view="tarifs" hidden>
 <nav class="chips" aria-label="Catégories"><div class="wrap" id="chips"></div></nav>
+
 <section id="tarifs"><div class="wrap">
   <div class="head"><div><h2>Nos séances</h2><p>Touche une séance : tu choisis ta formule, tes options, et tu vois ton prix estimé tout de suite.</p></div></div>
   <div class="tiles" id="tiles"></div>
@@ -411,6 +335,7 @@ body.onhero .help{opacity:0;pointer-events:none}
     <div class="box"><h3>Sur devis</h3><div class="tags" id="optDevis"></div></div>
   </div>
 </div></section>
+
 <section id="cadeau" style="padding-top:0"><div class="wrap">
   <div class="gift">
     <img src="images/ecrin.jpg" alt="" loading="lazy">
@@ -421,26 +346,7 @@ body.onhero .help{opacity:0;pointer-events:none}
     </div>
   </div>
 </div></section>
-<section id="comment"><div class="wrap">
-  <div class="head"><div><h2>Comment ça se passe</h2></div></div>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>J’envoie ma demande</h3><p>Sur WhatsApp ou par e-mail, déjà rédigée en 1 minute.</p></div></div>
-    <div class="step"><div class="n">2</div><div><h3>Je reçois mon devis</h3><p>Une proposition sur mesure sous 48 h, sans engagement.</p></div></div>
-    <div class="step"><div class="n">3</div><div><h3>Je réserve ma date</h3><p>Ta date est bloquée dès l’acompte de 30 %.</p></div></div>
-  </div>
-</div></section>
-</main>
 
-<main data-view="realisations" hidden>
-<section id="realisations"><div class="wrap">
-  <div class="head"><div><h2>Nos réalisations</h2><p>Quelques moments qu’on a eu la chance de capturer. Touche une photo pour l’ouvrir.</p></div></div>
-  <div class="feedf" id="feedf" role="group" aria-label="Filtrer les réalisations"></div>
-  <div class="feed" id="feed"></div>
-  <div class="feedmore"><button type="button" class="btn gold" data-choose="realisations">Réserver ma séance</button><a class="btn ghost" href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" data-goatcounter-click="instagram-feed">Voir plus sur Instagram</a></div>
-</div></section>
-</main>
-
-<main data-view="pro" hidden>
 <section class="pro" id="pro"><div class="wrap">
   <div class="head"><div><h2>Événementiel & professionnels</h2><p>Concours, galas, conférences, after works, lieux et entreprises : chaque événement est unique, le tarif aussi.</p></div></div>
   <div class="strip" id="strip">
@@ -459,13 +365,30 @@ body.onhero .help{opacity:0;pointer-events:none}
     </div>
   </div>
 </div></section>
-</main>
 
-<main data-view="avis" hidden>
-<section id="avis" hidden><div class="wrap">
+<section id="realisations"><div class="wrap">
+  <div class="head"><div><h2>Nos réalisations</h2><p>Quelques moments qu’on a eu la chance de capturer. Touche une photo pour l’ouvrir.</p></div></div>
+  <div class="feedf" id="feedf" role="group" aria-label="Filtrer les réalisations"></div>
+  <div class="feed" id="feed"></div>
+  <div class="feedmore"><button type="button" class="btn gold" data-choose="realisations">Réserver ma séance</button><a class="btn ghost" href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" data-goatcounter-click="instagram-feed">Voir plus sur Instagram</a></div>
+</div></section>
+
+<div class="ig" id="ig" role="dialog" aria-modal="true" aria-label="Publication"><button type="button" class="ignav p" data-ig="prev" aria-label="Publication précédente">‹</button><div class="igc" id="igc"></div><button type="button" class="ignav n" data-ig="next" aria-label="Publication suivante">›</button></div>
+
+<section id="comment"><div class="wrap">
+  <div class="head"><div><h2>Comment ça se passe</h2></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>J’envoie ma demande</h3><p>Sur WhatsApp ou par e-mail, déjà rédigée en 1 minute.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Je reçois mon devis</h3><p>Une proposition sur mesure sous 48 h, sans engagement.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Je réserve ma date</h3><p>Ta date est bloquée dès l’acompte de 30 %.</p></div></div>
+  </div>
+</div></section>
+
+<section id="avis" style="padding-top:0" hidden><div class="wrap">
   <div class="head"><div><h2>Leurs mots</h2></div></div>
   <div class="reviews" id="reviews"></div>
 </div></section>
+
 <section id="faq" style="padding-top:0"><div class="wrap">
   <div class="head"><div><h2>Questions fréquentes</h2></div></div>
   <div class="faq">
@@ -477,9 +400,11 @@ body.onhero .help{opacity:0;pointer-events:none}
     <details><summary>Comment vous joindre rapidement&nbsp;?</summary><p>Par e-mail à <a href="mailto:cnngphotography@gmail.com">cnngphotography@gmail.com</a> ou sur WhatsApp au <a href="https://wa.me/590691260476" target="_blank" rel="noopener">0691 26 04 76</a>.</p></details>
   </div>
 </div></section>
-</main>
 
-<div class="ig" id="ig" role="dialog" aria-modal="true" aria-label="Publication"><button type="button" class="ignav p" data-ig="prev" aria-label="Publication précédente">‹</button><div class="igc" id="igc"></div><button type="button" class="ignav n" data-ig="next" aria-label="Publication suivante">›</button></div>
+<section class="final"><div class="wrap">
+  <h2>Racontons votre histoire en images.</h2>
+  <button type="button" class="btn gold" data-choose="final">Réserver ma séance</button>
+</div></section>
 
 <footer><div class="wrap">
   <div class="soc">
@@ -553,7 +478,7 @@ const CH = [["tout","Tout"], ...PRESTATIONS.map(p => [p.id, p.nom]).flatMap((c,i
 $("#chips").innerHTML = CH.map(([id,l],i) => `<button type="button" data-chip="${id}" aria-pressed="${i===0}">${esc(l)}</button>`).join("");
 function chip(id){
   document.querySelectorAll("[data-chip]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.chip === id)));
-  if (id === "cadeau" || id === "pro"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); go("#" + id); return; }
+  if (id === "cadeau" || id === "pro"){ document.querySelectorAll(".tile").forEach(t => t.hidden = false); document.getElementById(id).scrollIntoView({behavior:"smooth"}); return; }
   document.querySelectorAll(".tile").forEach(t => t.hidden = id !== "tout" && t.dataset.cat !== id);
   const top = $("#tarifs").getBoundingClientRect().top + scrollY - 70; scrollTo({top, behavior:"smooth"});
 }
@@ -785,11 +710,11 @@ function popResult(){
   markSeen(); track("quiz-rempli", "Pop-up remplie");
   let nom, prix, note = "";
   if (quiz.qui === "pro"){ track("quiz-conseil-evenementiel","Conseil : événementiel"); nom = "Événementiel"; prix = "Chaque événement est unique : demande ton devis.";
-    act = {view: () => go("#pro"), book: () => openPro()}; }
+    act = {view: () => document.getElementById("pro").scrollIntoView({behavior:"smooth"}), book: () => openPro()}; }
   else if (quiz.qui === "cadeau"){ track("quiz-conseil-carte-cadeau","Conseil : carte cadeau"); nom = "La carte cadeau"; prix = "La séance de ton choix, la personne choisit sa date.";
-    act = {view: () => go("#cadeau"), book: () => openCadeau()}; }
+    act = {view: () => document.getElementById("cadeau").scrollIntoView({behavior:"smooth"}), book: () => openCadeau()}; }
   else { const c = conseil(quiz.qui, quiz.b); track("quiz-conseil-" + c.id, "Conseil : " + c.nom); nom = c.nom; prix = c.prix; note = c.note;
-    act = {view: () => { go("#tarifs"); chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); },
+    act = {view: () => { chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); },
            book: () => openPresta(P(c.id), c.fi, c.note)}; }
   step(3, `<p class="pk">On te conseille</p><h3 id="popT">${esc(nom)}</h3><p class="pv">${esc(prix)}</p>${note ? `<p class="ps">${esc(note)}</p>` : ""}
     <div class="pa"><button type="button" class="btn gold" data-q="book">Réserver directement</button><button type="button" class="btn ghost" data-q="view">Voir cette séance</button></div><button type="button" class="pno" data-q="again">Recommencer</button>`);
@@ -840,33 +765,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.clas
 const fl = $("#float"), hero = $(".hero"), tarifs = $("#tarifs");
 addEventListener("scroll", () => { const h = hero.getBoundingClientRect().bottom > 80, t = tarifs.getBoundingClientRect(); fl.classList.toggle("on", !h && !(t.top < innerHeight && t.bottom > 0)); document.body.classList.toggle("onhero", h); }, {passive:true});
 document.body.classList.add("onhero");
-
-/* ====== PAGES (menu) ====== */
-const VIEWS = [...document.querySelectorAll("main[data-view]")];
-function show(h, first){
-  const id = (h || "").replace("#","") || "accueil";
-  let v = VIEWS.find(x => x.dataset.view === id), el = null;
-  if (!v){ el = document.getElementById(id); v = (el && el.closest("main[data-view]")) || VIEWS[0]; }
-  const changed = v.hidden;
-  VIEWS.forEach(x => x.hidden = x !== v);
-  const name = v.dataset.view;
-  document.body.classList.toggle("home", name === "accueil");
-  document.body.classList.remove("menu"); $("#burger").setAttribute("aria-expanded","false");
-  document.querySelectorAll("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === name) || (a.dataset.nav === name && a.setAttribute("aria-current","page")));
-  document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === name ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
-  if (el && el !== v) setTimeout(() => el.scrollIntoView({behavior:"smooth"}), 30); else if (!first) scrollTo(0,0);
-  solid();
-  if (!first && changed) try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path:"/" + (name === "accueil" ? "" : name), title: document.title}); } catch(e){}
-}
-function go(h){ if (location.hash !== h) history.pushState(null, "", h); show(h); }
-function solid(){ document.body.classList.toggle("solid", !document.body.classList.contains("home") || scrollY > 40); }
-addEventListener("hashchange", () => show(location.hash));
-addEventListener("popstate", () => show(location.hash));
-addEventListener("scroll", solid, {passive:true});
-$("#burger").addEventListener("click", () => { const o = document.body.classList.toggle("menu"); $("#burger").setAttribute("aria-expanded", String(o)); });
-document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1 && location.hash === a.getAttribute("href")){ e.preventDefault(); show(a.getAttribute("href")); } });
-show(location.hash, true);
-if (AVIS.length){ const a = AVIS[0]; $("#havis").hidden = false; $("#havq").textContent = a.texte; $("#havn").textContent = [a.nom, a.prestation].filter(Boolean).join(" · "); if (a.photo) $("#havimg").src = a.photo; else $("#havimg").remove(); }
 }
 </script>
 </body>
