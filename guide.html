@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Votre premier shooting avec CNNG Photography</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap">
+<style>
+/* =====================================================================
+   PHOTOS : pour changer une photo, dépose ton fichier dans le dossier
+   images/ avec exactement ce nom (ou change le nom dans le code plus bas) :
+     images/guide-haut.jpg       grande photo en haut
+     images/guide-orlane.jpg     photo d'Orlane
+     images/guide-ruben.jpg      photo de Ruben
+     images/guide-coulisses.jpg  photo des coulisses
+   Tant qu'une photo manque, la page affiche une photo du site ou un médaillon doré.
+   ===================================================================== */
+:root{color-scheme:dark;--bg:#0A0908;--bg2:#151311;--bg3:#1E1B18;--line:#2C2824;--text:#F1EADF;--muted:#A99E90;--gold:#CDA86B;--gold2:#E2C48F;--title:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:300 17px/1.7 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:var(--title);font-weight:500;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.kick{font:500 13px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(32px,7vw,44px);font-style:italic;margin:10px 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font:500 16px var(--body);text-decoration:none;cursor:pointer;background:var(--gold);color:#17120A;width:100%}
+.btn:hover{background:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Haut de page */
+.hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.5) 0%,rgba(10,9,8,0) 30%,rgba(10,9,8,.15) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:40px}
+.hero .brand{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;z-index:2;text-align:center;font:600 18px var(--title);letter-spacing:.3em}
+.hero h1{font-size:clamp(40px,10vw,64px);font-style:italic;margin-top:10px}
+
+/* Lettre */
+.letter{background:#F3ECDF;color:#2A221A;border-radius:6px;padding:34px 28px 30px;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:rotate(-.6deg)}
+.letter p{font:500 25px/1.35 var(--hand);margin:0 0 16px}
+.letter .sign{margin:22px 0 0;text-align:right;font-size:27px}
+.letter .sign small{display:block;font:500 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8A7458;margin-top:2px}
+
+/* Équipe */
+.team{display:grid;gap:18px}
+.person{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--bg3)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .mono{position:absolute;inset:0;display:none;place-items:center;font:italic 500 48px var(--title);color:var(--gold);background:radial-gradient(circle at 50% 40%,#2A241D,var(--bg3))}
+.ph.missing img{display:none}.ph.missing .mono{display:grid}
+.person h3{font-size:28px;font-style:italic}
+.person .role{color:var(--gold);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:2px 0 8px}
+.person p{margin:0;color:#DCD3C7;font-size:16px}
+.coulisses{margin-top:22px;aspect-ratio:16/10;border-radius:18px}
+.coulisses .mono{font-size:20px;font-family:var(--body);font-style:normal;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:480px){.person{grid-template-columns:96px 1fr;gap:14px}}
+
+/* Accordéon */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;font:italic 500 24px/1.25 var(--title)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font:300 28px var(--body);color:var(--gold);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:#DCD3C7}
+
+/* Frise */
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--line))}
+.steps li{position:relative;padding:0 0 30px 46px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:4px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.steps h3{font-size:26px;font-style:italic;color:var(--gold2);margin-bottom:6px}
+.steps p{margin:0;color:#DCD3C7}
+
+.moment p{font:italic 500 clamp(24px,5.5vw,30px)/1.35 var(--title);margin:0}
+
+/* Formulaire */
+.intro{color:#DCD3C7;margin:0 0 26px}
+form{display:grid;gap:22px}
+.f{display:grid;gap:8px}
+.f>label,.f>.lbl{font-weight:500;font-size:16px}
+.f small{color:var(--muted);font-size:14px}
+input[type=text],input[type=date],input[type=email],textarea{width:100%;font:300 17px var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:54px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input[type=date]{color-scheme:dark}
+.yn{display:flex;gap:10px}
+.yn input,.ch input{position:absolute;opacity:0;width:1px;height:1px}
+.yn label{flex:1;text-align:center;padding:13px 0;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:400}
+.yn input:checked+label{background:var(--gold);color:#17120A;border-color:var(--gold);font-weight:500}
+.yn input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
+.sub{display:none;margin-top:4px}
+.sub.on{display:grid;gap:8px}
+.optin{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.err{color:#F08C7C;font-size:15px;min-height:1em;margin:0}
+.mention{color:var(--muted);font-size:14px;text-align:center;margin:0}
+.done{display:none;background:var(--bg2);border:1px solid var(--gold);border-radius:14px;padding:18px;text-align:center}
+.done.on{display:block}
+.done p{margin:0 0 10px}
+
+.contact p{margin:0 0 8px;font-size:18px}
+.contact a{text-decoration:none}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">CNNG</div>
+  <img src="images/guide-haut.jpg" alt="" onerror="this.onerror=null;this.src='images/couple-plage.jpg'">
+  <div class="wrap">
+    <div class="kick">Votre guide</div>
+    <h1>Votre premier shooting avec CNNG Photography</h1>
+  </div>
+</header>
+
+<main>
+<section style="border-top:0;padding-top:24px">
+  <div class="wrap">
+    <div class="letter">
+      <p>Bonjour, et bienvenue,</p>
+      <p>Si vous lisez ce guide, c'est que vous avez choisi de vivre un moment avec nous. Pas un simple shooting : un moment qui deviendra un souvenir.</p>
+      <p>Nous savons ce que vous ressentez peut-être en ce moment. Un peu d'impatience, et sûrement un peu de stress. C'est normal, et c'est exactement pour ça que nous avons écrit ce guide.</p>
+      <p>Notre promesse est simple : vous n'aurez rien à réussir. Vous n'aurez qu'à être vous, et nous nous occupons de tout.</p>
+      <p class="sign">À très vite,<br>Orlane et Ruben<small>CNNG Photography</small></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Le jour J</div>
+    <h2>Qui sera là le jour J</h2>
+    <p style="margin:0 0 24px;color:#DCD3C7">Ne soyez pas surpris de nous voir arriver à deux : chez CNNG Photography, chaque séance se vit en équipe.</p>
+    <div class="team">
+      <div class="person">
+        <div class="ph"><img src="images/guide-ruben.jpg" alt="Ruben" onerror="this.parentNode.classList.add('missing')"><span class="mono">R</span></div>
+        <div><h3>Ruben</h3><div class="role">Le photographe</div>
+          <p>C'est lui qui tient l'appareil. Il vous guide pas à pas : où vous placer, quoi faire de vos mains, où regarder. Son talent, c'est de saisir le moment où vous oubliez l'objectif.</p></div>
+      </div>
+      <div class="person">
+        <div class="ph"><img src="images/guide-orlane.jpg" alt="Orlane" onerror="this.parentNode.classList.add('missing')"><span class="mono">O</span></div>
+        <div><h3>Orlane</h3><div class="role">Votre complice</div>
+          <p>Elle s'assure que tout se passe bien, du premier message jusqu'à la livraison. Le jour J, elle vous accueille, veille à votre confort, détend l'atmosphère et peut aussi filmer quelques images des coulisses de votre séance.</p></div>
+      </div>
+    </div>
+    <div class="ph coulisses"><img src="images/guide-coulisses.jpg" alt="Les coulisses d'une séance" onerror="this.parentNode.classList.add('missing')"><span class="mono">Coulisses</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <div class="kick">Vos questions</div>
+    <h2>Ce que vous vous dites peut-être</h2>
+    <details><summary>« Je ne suis pas photogénique. »</summary><p>Presque tous nos clients nous disent ça en arrivant. Ce que nous cherchons, ce n'est pas la pose parfaite, c'est votre vrai sourire, celui qui vient quand on oublie l'appareil. Notre rôle est de révéler votre beauté, même celle dont vous n'avez pas conscience.</p></details>
+    <details><summary>« Je ne sais pas poser. »</summary><p>Tant mieux, vous n'en aurez pas besoin. Nous vous guidons à chaque instant. Vous n'avez qu'à vous laisser porter.</p></details>
+    <details><summary>« Je ne sais pas comment m'habiller. »</summary><p>Choisissez une tenue dans laquelle vous vous sentez bien et vous-même. Privilégiez les couleurs unies et douces, évitez les gros logos et les motifs très chargés. Un doute ? Envoyez-nous une photo de vos tenues, on vous aide à choisir.</p></details>
+    <details><summary>« Je stresse un peu. »</summary><p>Nous aussi, au début de chaque séance, on a le trac de bien faire. On commence toujours par prendre le temps : on discute, on rit, et les premières minutes servent juste à se rencontrer. Le stress part plus vite que vous ne le pensez.</p></details>
+    <details><summary>« Je peux venir accompagné(e) ? »</summary><p>Bien sûr, aucun problème. Un proche peut être là pour vous rassurer et vous faire rire pendant la séance. Il reste derrière l'objectif : une photo à plusieurs se prévoit dans votre formule.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Le déroulé</div>
+    <h2>Votre séance, étape par étape</h2>
+    <ol class="steps">
+      <li><h3>Dès votre réservation</h3><p>Vous recevez votre moodboard, préparé par Ruben : l'ambiance, les couleurs et les idées de tenues pour votre séance. Inspirez-vous-en pour choisir votre tenue. Un doute ? Envoyez-nous une photo, on vous aide.</p></li>
+      <li><h3>La veille</h3><p>Préparez votre tenue et vos accessoires, et dormez bien. Vérifiez l'heure et le lieu dans notre message de rappel.</p></li>
+      <li><h3>Le jour J</h3><p>Arrivez 15 minutes en avance pour profiter de chaque instant. Nous prévoyons de quoi vous rafraîchir. Et surtout, n'oubliez pas : le plus important, c'est vous. Le reste, c'est notre travail.</p></li>
+      <li><h3>Après</h3><p>Ruben sélectionne les photos qui racontent le mieux votre moment, puis les retouche avec soin. Vous les recevez sous 14 jours ouvrés, dans une galerie en ligne, à télécharger et à garder précieusement.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="moment">
+  <div class="wrap">
+    <div class="kick">Ce que vous allez vivre</div>
+    <p style="margin-top:14px">Un accueil chaleureux, une ambiance détendue et conviviale, et quelques surprises que nous gardons pour le jour J. Vous repartirez avec des photos, mais surtout avec le souvenir d'un vrai moment.</p>
+  </div>
+</section>
+
+<section id="vos-choix">
+  <div class="wrap">
+    <div class="kick">Votre accord</div>
+    <h2>Vos photos et nos réseaux</h2>
+    <p class="intro">Nous aimons montrer sur nos réseaux les moments vécus avec nos clients. Mais c'est vous qui décidez.</p>
+    <form id="choix" novalidate>
+      <div class="f"><label for="nom">Prénom et nom</label><input type="text" id="nom" autocomplete="name"></div>
+      <div class="f"><label for="date">Date de la séance</label><input type="date" id="date"></div>
+
+      <div class="f"><span class="lbl">Acceptez-vous que nous publiions vos photos sur nos réseaux ?</span>
+        <div class="yn"><input type="radio" name="photos" id="ph1" value="Oui"><label for="ph1">Oui</label><input type="radio" name="photos" id="ph2" value="Non"><label for="ph2">Non</label></div></div>
+
+      <div class="f"><span class="lbl">Acceptez-vous que nous publiions des vidéos des coulisses de votre séance ?</span>
+        <div class="yn"><input type="radio" name="videos" id="vi1" value="Oui"><label for="vi1">Oui</label><input type="radio" name="videos" id="vi2" value="Non"><label for="vi2">Non</label></div></div>
+
+      <div class="f"><span class="lbl">Souhaitez-vous être identifié(e) ?</span>
+        <div class="yn"><input type="radio" name="ident" id="id1" value="Oui"><label for="id1">Oui</label><input type="radio" name="ident" id="id2" value="Non"><label for="id2">Non</label></div>
+        <div class="sub" id="subCompte"><label for="compte">Votre compte Instagram ou TikTok</label><input type="text" id="compte" placeholder="@votrecompte" autocapitalize="off"></div></div>
+
+      <div class="f"><label for="precision">Une précision <small>(facultatif)</small></label><textarea id="precision" placeholder="Par exemple : pas de gros plan sur mon visage"></textarea></div>
+
+      <div class="optin">
+        <label class="check"><input type="checkbox" id="offres"><span>J'accepte de recevoir les offres et les nouveautés de CNNG Photography.</span></label>
+        <div class="sub" id="subCanal">
+          <span class="lbl">Par quel moyen ?</span>
+          <div class="yn"><input type="radio" name="canal" id="ca1" value="WhatsApp"><label for="ca1">WhatsApp</label><input type="radio" name="canal" id="ca2" value="email"><label for="ca2">Email</label></div>
+          <div class="sub" id="subEmail"><label for="email">Votre email</label><input type="email" id="email" autocomplete="email" placeholder="vous@exemple.com"></div>
+        </div>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Envoyer mes choix</button>
+      <p class="mention">Vous pouvez changer d'avis à tout moment en nous écrivant.</p>
+      <div class="done" id="done"><p>WhatsApp s'ouvre avec vos choix déjà écrits : il ne reste qu'à appuyer sur Envoyer.</p><a id="again" href="#">WhatsApp ne s'est pas ouvert ? Touchez ici.</a></div>
+    </form>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="kick">Une question ?</div>
+    <h2>Écrivez-nous ou appelez-nous</h2>
+    <p><a href="tel:+590691260476">0691 26 04 76</a> · <a href="tel:+590690480209">0690 48 02 09</a></p>
+    <p><a href="mailto:cnngphotography@gmail.com">cnngphotography@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">CNNG Photography · Photographe en Guadeloupe</div></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  const toggle = (el, on) => el.classList.toggle("on", on);
+  document.querySelectorAll('input[name="ident"]').forEach(r => r.addEventListener("change", () => toggle($("subCompte"), val("ident") === "Oui")));
+  $("offres").addEventListener("change", () => toggle($("subCanal"), $("offres").checked));
+  document.querySelectorAll('input[name="canal"]').forEach(r => r.addEventListener("change", () => toggle($("subEmail"), val("canal") === "email")));
+
+  let link = "";
+  $("choix").addEventListener("submit", e => {
+    e.preventDefault();
+    const err = $("err"); err.textContent = "";
+    const nom = $("nom").value.trim(), date = $("date").value;
+    if (!nom) { err.textContent = "Indiquez votre prénom et votre nom."; $("nom").focus(); return; }
+    if (!date) { err.textContent = "Indiquez la date de votre séance."; $("date").focus(); return; }
+    if (!val("photos") || !val("videos") || !val("ident")) { err.textContent = "Répondez par Oui ou Non aux trois questions."; return; }
+    const compte = $("compte").value.trim();
+    if ($("offres").checked && !val("canal")) { err.textContent = "Choisissez WhatsApp ou email pour recevoir nos offres."; return; }
+    if ($("offres").checked && val("canal") === "email" && !$("email").value.trim()) { err.textContent = "Indiquez votre email."; $("email").focus(); return; }
+    const d = new Date(date + "T12:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    const ident = val("ident") === "Oui" ? "Oui" + (compte ? " (" + (compte.startsWith("@") ? compte : "@" + compte) + ")" : "") : "Non";
+    const offres = $("offres").checked ? "Oui, par " + (val("canal") === "email" ? "email (" + $("email").value.trim() + ")" : "WhatsApp") : "Non";
+    const lines = [
+      `Bonjour CNNG Photography ! Mes choix pour la séance du ${d} – ${nom} :`,
+      `• Photos sur vos réseaux : ${val("photos")}`,
+      `• Vidéos des coulisses : ${val("videos")}`,
+      `• Identification : ${ident}`
+    ];
+    const prec = $("precision").value.trim();
+    if (prec) lines.push(`• Précision : ${prec}`);
+    lines.push(`• Recevoir vos offres : ${offres}`);
+    link = "https://wa.me/590691260476?text=" + encodeURIComponent(lines.join("\n"));
+    $("done").classList.add("on");
+    window.location.href = link;
+  });
+  $("again").addEventListener("click", e => { e.preventDefault(); if (link) window.location.href = link; });
+})();
+</script>
+</body>
+</html>
