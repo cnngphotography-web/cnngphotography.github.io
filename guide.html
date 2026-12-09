@@ -208,12 +208,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
       <div class="f"><label for="precision">Une précision <small>(facultatif)</small></label><textarea id="precision" placeholder="Par exemple : pas de gros plan sur mon visage"></textarea></div>
 
       <div class="optin">
-        <label class="check"><input type="checkbox" id="offres"><span>J'accepte de recevoir les offres et les nouveautés de CNNG Photography.</span></label>
-        <div class="sub" id="subCanal">
-          <span class="lbl">Par quel moyen ?</span>
-          <div class="yn"><input type="radio" name="canal" id="ca1" value="WhatsApp"><label for="ca1">WhatsApp</label><input type="radio" name="canal" id="ca2" value="email"><label for="ca2">Email</label></div>
-          <div class="sub" id="subEmail"><label for="email">Votre email</label><input type="email" id="email" autocomplete="email" placeholder="vous@exemple.com"></div>
-        </div>
+        <label class="check"><input type="checkbox" id="offres"><span>J'accepte de recevoir par email les offres et les nouveautés de CNNG Photography.</span></label>
+        <div class="sub" id="subCanal"><label for="email">Votre email</label><input type="email" id="email" autocomplete="email" placeholder="vous@exemple.com"></div>
       </div>
 
       <p class="err" id="err" role="alert"></p>
@@ -243,7 +239,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
   const toggle = (el, on) => el.classList.toggle("on", on);
   document.querySelectorAll('input[name="ident"]').forEach(r => r.addEventListener("change", () => toggle($("subCompte"), val("ident") === "Oui")));
   $("offres").addEventListener("change", () => toggle($("subCanal"), $("offres").checked));
-  document.querySelectorAll('input[name="canal"]').forEach(r => r.addEventListener("change", () => toggle($("subEmail"), val("canal") === "email")));
 
   let link = "";
   $("choix").addEventListener("submit", e => {
@@ -254,11 +249,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     if (!date) { err.textContent = "Indiquez la date de votre séance."; $("date").focus(); return; }
     if (!val("photos") || !val("videos") || !val("ident")) { err.textContent = "Répondez par Oui ou Non aux trois questions."; return; }
     const compte = $("compte").value.trim();
-    if ($("offres").checked && !val("canal")) { err.textContent = "Choisissez WhatsApp ou email pour recevoir nos offres."; return; }
-    if ($("offres").checked && val("canal") === "email" && !$("email").value.trim()) { err.textContent = "Indiquez votre email."; $("email").focus(); return; }
+    if ($("offres").checked && !$("email").value.trim()) { err.textContent = "Indiquez votre email."; $("email").focus(); return; }
     const d = new Date(date + "T12:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
     const ident = val("ident") === "Oui" ? "Oui" + (compte ? " (" + (compte.startsWith("@") ? compte : "@" + compte) + ")" : "") : "Non";
-    const offres = $("offres").checked ? "Oui, par " + (val("canal") === "email" ? "email (" + $("email").value.trim() + ")" : "WhatsApp") : "Non";
+    const offres = $("offres").checked ? "Oui, par email (" + $("email").value.trim() + ")" : "Non";
     const lines = [
       `Bonjour CNNG Photography ! Mes choix pour la séance du ${d} – ${nom} :`,
       `• Photos sur vos réseaux : ${val("photos")}`,
