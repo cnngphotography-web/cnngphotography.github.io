@@ -15,10 +15,8 @@
    PHOTOS : pour changer une photo, dépose ton fichier dans le dossier
    images/ avec exactement ce nom (ou change le nom dans le code plus bas) :
      images/guide-haut.jpg       grande photo en haut
-     images/guide-orlane.jpg     photo d'Orlane
-     images/guide-ruben.jpg      photo de Ruben
-     images/guide-coulisses.jpg  photo des coulisses
-   Tant qu'une photo manque, la page affiche une photo du site ou un médaillon doré.
+     images/guide-coulisses.mp4  extrait vidéo des coulisses (5 à 8 s, sans son)
+   Tant que la vidéo manque, l'emplacement des coulisses ne s'affiche pas.
    ===================================================================== */
 :root{color-scheme:dark;--bg:#0A0908;--bg2:#151311;--bg3:#1E1B18;--line:#2C2824;--text:#F1EADF;--muted:#A99E90;--gold:#CDA86B;--gold2:#E2C48F;--title:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Segoe Script",cursive}
 *{box-sizing:border-box;min-width:0}
@@ -51,9 +49,9 @@ section h2{font-size:clamp(32px,7vw,44px);font-style:italic;margin:10px 0 22px}
 
 /* Équipe */
 .team{display:grid;gap:18px}
-.person{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.person{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px}
 .ph{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--bg3)}
-.ph img{width:100%;height:100%;object-fit:cover}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
 .ph .mono{position:absolute;inset:0;display:none;place-items:center;font:italic 500 48px var(--title);color:var(--gold);background:radial-gradient(circle at 50% 40%,#2A241D,var(--bg3))}
 .ph.missing img{display:none}.ph.missing .mono{display:grid}
 .person h3{font-size:28px;font-style:italic}
@@ -61,7 +59,7 @@ section h2{font-size:clamp(32px,7vw,44px);font-style:italic;margin:10px 0 22px}
 .person p{margin:0;color:#DCD3C7;font-size:16px}
 .coulisses{margin-top:22px;aspect-ratio:16/10;border-radius:18px}
 .coulisses .mono{font-size:20px;font-family:var(--body);font-style:normal;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:480px){.person{grid-template-columns:96px 1fr;gap:14px}}
+
 
 /* Accordéon */
 .faq details{border-bottom:1px solid var(--line)}
@@ -144,17 +142,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     <p style="margin:0 0 24px;color:#DCD3C7">Ne soyez pas surpris de nous voir arriver à deux : chez CNNG Photography, chaque séance se vit en équipe.</p>
     <div class="team">
       <div class="person">
-        <div class="ph"><img src="images/guide-ruben.jpg" alt="Ruben" onerror="this.parentNode.classList.add('missing')"><span class="mono">R</span></div>
         <div><h3>Ruben</h3><div class="role">Le photographe</div>
           <p>C'est lui qui tient l'appareil. Il vous guide pas à pas : où vous placer, quoi faire de vos mains, où regarder. Son talent, c'est de saisir le moment où vous oubliez l'objectif.</p></div>
       </div>
       <div class="person">
-        <div class="ph"><img src="images/guide-orlane.jpg" alt="Orlane" onerror="this.parentNode.classList.add('missing')"><span class="mono">O</span></div>
         <div><h3>Orlane</h3><div class="role">L'hôte de votre séance</div>
           <p>Elle s'assure que tout se passe bien, du premier message jusqu'à la livraison. Le jour J, elle vous accueille, veille à votre confort, détend l'atmosphère et peut aussi filmer quelques images des coulisses de votre séance.</p></div>
       </div>
     </div>
-    <div class="ph coulisses"><img src="images/guide-coulisses.jpg" alt="Les coulisses d'une séance" onerror="this.parentNode.classList.add('missing')"><span class="mono">Coulisses</span></div>
+    <div class="ph coulisses" id="coulisses"><video src="images/guide-coulisses.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Les coulisses d'une séance" onerror="document.getElementById('coulisses').remove()"></video></div>
   </div>
 </section>
 
