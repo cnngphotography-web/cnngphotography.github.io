@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
 <section class="moment">
   <div class="wrap">
     <div class="kick">Ce que vous allez vivre</div>
-    <p style="margin-top:14px">Un accueil chaleureux, une ambiance détendue et conviviale, et quelques surprises que nous gardons pour le jour J. Vous repartirez avec des photos, mais surtout avec le souvenir d'un vrai moment.</p>
+    <p style="margin-top:14px">Un accueil chaleureux, une ambiance détendue et conviviale. Vous repartirez avec des photos, mais surtout avec le souvenir d'un vrai moment.</p>
   </div>
 </section>
 
@@ -223,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">Envoyer mes choix</button>
       <p class="mention">Vous pouvez changer d'avis à tout moment en nous écrivant.</p>
-      <div class="done" id="done"><p>WhatsApp s'ouvre avec vos choix déjà écrits : il ne reste qu'à appuyer sur Envoyer.</p><a id="again" href="#">WhatsApp ne s'est pas ouvert ? Touchez ici.</a></div>
+      <div class="done" id="done"><p>Votre messagerie s'ouvre avec vos choix déjà écrits : il ne reste qu'à appuyer sur Envoyer.</p><p style="font-size:14px;color:var(--muted);margin:0">Rien ne s'est ouvert ? <a id="again" href="#">Touchez ici</a>, ou écrivez-nous à cnngphotography@gmail.com.</p></div>
     </form>
   </div>
 </section>
@@ -272,7 +272,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     const prec = $("precision").value.trim();
     if (prec) lines.push(`• Précision : ${prec}`);
     lines.push(`• Recevoir vos offres : ${offres}`);
-    link = "https://wa.me/590691260476?text=" + encodeURIComponent(lines.join("\n"));
+    link = "mailto:cnngphotography@gmail.com?subject=" + encodeURIComponent("Mes choix pour la séance du " + d + " – " + nom) + "&body=" + encodeURIComponent(lines.join("\n"));
     $("done").classList.add("on");
     window.location.href = link;
   });
