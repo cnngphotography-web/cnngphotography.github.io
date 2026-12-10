@@ -356,11 +356,11 @@ body.onhero .help{opacity:0;pointer-events:none}
   const d = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
   const p = document.getElementById("promo");
   if (d >= "2026-12-14" && d <= "2026-12-25") {
-    p.href = "jeu.html"; p.innerHTML = "🎁 <span><b>Souriez, c'est cadeau</b> : tente ta chance chaque jour jusqu'au 25 décembre</span>";
+    p.href = "jeu.html"; p.innerHTML = "<span><b>Souriez, c'est cadeau</b> : tente ta chance chaque jour jusqu'au 25 décembre</span>";
     p.setAttribute("data-goatcounter-click", "bandeau-jeu"); p.hidden = false;
   } else if (d >= "2026-12-26" && d <= "2027-01-01") {
     p.href = "https://www.instagram.com/cnng_photography"; p.target = "_blank"; p.rel = "noopener";
-    p.innerHTML = "<span><b>Merci d'avoir joué !</b> Découvre le grand gagnant sur nos réseaux 🎉</span>";
+    p.innerHTML = "<span><b>Merci d'avoir joué !</b> Découvre le grand gagnant sur nos réseaux</span>";
     p.setAttribute("data-goatcounter-click", "bandeau-gagnant"); p.hidden = false;
   }
 })();
@@ -853,6 +853,9 @@ const setMenu = o => { document.body.classList.toggle("menu", o); $("#burger").s
 $("#burger").addEventListener("click", () => setMenu(!document.body.classList.contains("menu")));
 $("#mnav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("click", e => { if (e.target.closest(".mres")) setMenu(false); }, true);
+// Lien direct vers une séance (ex. ?seance=couple depuis le jeu) : on la montre et on la met en valeur
+{ const s = (params.get("seance") || "").replace(/[^a-z]/g, ""); const t = s && document.querySelector(`.tile[data-cat="${s}"]`);
+  if (t) setTimeout(() => { try { chip("tout"); } catch(e) {} t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 700); }
 }
 </script>
 </body>
