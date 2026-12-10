@@ -204,6 +204,7 @@ footer a{color:var(--muted)}
 .wave i{flex:1;border-radius:2px;background:rgba(241,234,223,.22);transition:background .2s}
 .wave i.p{background:var(--gold)}
 .time{font:400 14px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.voice .cap{min-height:3.2em;margin:18px 0 0;font:italic 500 22px/1.4 var(--title);color:var(--soft);transition:opacity .3s}
 .voice .soon{color:var(--muted);font-size:15px;margin:14px 0 0}
 @media(max-width:860px){.voice{grid-template-columns:minmax(0,1fr);gap:26px}.voice figure{aspect-ratio:16/11}}
 </style>
@@ -291,14 +292,14 @@ footer a{color:var(--muted)}
     <figure class="rv"><img src="../images/demande-plage.jpg" alt="Un couple main dans la main sur une plage de Guadeloupe au coucher du soleil" loading="lazy"></figure>
     <div>
       <div class="kick rv">Ils ont dit oui</div>
-      <h2 class="rv">Écoutez-les raconter leur demande</h2>
-      <p class="lead rv">Une demande préparée à distance, une séance qui n'en était pas une. Ils racontent ce moment, avec leurs mots.</p>
+      <h2 class="rv">Leur réaction en découvrant leurs photos</h2>
+      <p class="lead rv">Après avoir reçu leur galerie, ils nous ont envoyé ce message. Avec leurs mots.</p>
       <div class="player rv">
-        <button type="button" class="play" id="play" aria-label="Écouter leur avis"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ico" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+        <button type="button" class="play" id="play" aria-label="Écouter leur message"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ico" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
         <div class="wave" id="wave" role="slider" aria-label="Avancer dans l'audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
         <span class="time" id="time">0:00</span>
       </div>
-      <p class="soon" id="soon" hidden>Aperçu : l'audio de leur avis s'affichera ici (fichier images/demande-avis.mp3).</p>
+      <p class="cap" id="cap" aria-live="polite">« Et vraiment, c'est magnifique ! »</p>
       <audio id="audio" src="../images/demande-avis.mp3" preload="metadata"></audio>
     </div>
   </div>
@@ -429,7 +430,11 @@ footer a{color:var(--muted)}
   const PLAY = "M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z", PAUSE = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z";
   const paint = () => { const p = audio.duration ? audio.currentTime / audio.duration : 0; bars.forEach((b, i) => b.classList.toggle("p", i / BARS < p)); wave.setAttribute("aria-valuenow", Math.round(p * 100)); time.textContent = fmt(audio.currentTime || audio.duration); };
   audio.addEventListener("loadedmetadata", () => { avis.hidden = false; time.textContent = fmt(audio.duration); });
-  audio.addEventListener("error", () => { if (!/cnngphotography\.fr$/.test(location.hostname)) { avis.hidden = false; $("soon").hidden = false; } });
+  // Sous-titres de leur message
+  const CAPS = [[0,"Et vraiment, c'est magnifique !"],[2.8,"C'était très très très joli et magnifique."],[5.3,"Franchement, tu peux être vraiment fier de toi."],[7.3,"Franchement, je suis choquée. C'est trop trop beau !"],[10.8,"Rien que ce que tu nous as montré, on était vraiment étonnés, vraiment choqués…"],[16.8,"…et on est vraiment touchés par ce travail-là."],[20.3,"On est dehors, dans le froid…"],[22.8,"On va se poser pour tout regarder. Merci énormément !"]];
+  const cap = $("cap"); let capI = 0;
+  const setCap = () => { let i = 0; CAPS.forEach((c, j) => { if (audio.currentTime >= c[0]) i = j; }); if (i !== capI) { capI = i; cap.textContent = "« " + CAPS[i][1] + " »"; } };
+  audio.addEventListener("timeupdate", setCap);
   audio.addEventListener("timeupdate", paint);
   audio.load();
   audio.addEventListener("play", () => ico.setAttribute("d", PAUSE));
