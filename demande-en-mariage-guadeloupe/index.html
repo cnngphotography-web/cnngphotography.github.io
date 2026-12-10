@@ -207,20 +207,8 @@ footer a{color:var(--muted)}
 .voice .cap{min-height:3.2em;margin:18px 0 0;font:italic 500 22px/1.4 var(--title);color:var(--soft);transition:opacity .3s}
 .voice .soon{color:var(--muted);font-size:15px;margin:14px 0 0}
 @media(max-width:860px){.voice{grid-template-columns:minmax(0,1fr);gap:26px}.voice figure{aspect-ratio:16/11}}
-/* Réservation : formules, prix estimé, créneaux */
-#resa{display:grid;gap:16px}
-.chips label .pz{font-weight:500;color:var(--gold2);margin-left:4px}
-.chips input:checked+label .pz{color:#17120A}
-.sum{display:grid;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#1C1916}
-.sum span{font-size:14px;color:var(--muted)}
-.sum b{font:500 30px/1.2 var(--title);color:var(--gold2)}
-.sum small{color:var(--muted);font-size:14px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-.days button,.hours button{flex:none;padding:10px 14px;border-radius:12px;border:1px solid #2C2824;background:#1C1916;color:var(--text);font:400 15px var(--body);cursor:pointer}
-.days button[aria-pressed="true"],.hours button[aria-pressed="true"]{background:var(--gold);color:#17120A;border-color:var(--gold);font-weight:500}
-.hours{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.hours:empty{display:none}
 </style>
+<link rel="stylesheet" href="../resa.css">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><img src="../images/demande-balade.jpg" alt=""></div>

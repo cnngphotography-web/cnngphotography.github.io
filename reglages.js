@@ -7,7 +7,7 @@ const ACOMPTE = 0.30;
 
 /* ====== CRÉNEAUX : les week-ends s'ouvrent tout seuls, les dates passées disparaissent ======
    Pour fermer un jour, ajoute-le dans FERMES (format AAAA-MM-JJ). Pour ouvrir un jour de semaine, ajoute-le dans EXTRA. */
-const HORAIRES = {6:["7h","9h","11h","13h","15h","16h30"], 0:["14h","16h30"]};   // 6 = samedi, 0 = dimanche
+const HORAIRES = {6:["7h","9h","11h","13h","15h","16h30"]};   // 6 = samedi (pour ouvrir le dimanche : 0:["14h","16h30"])
 const FERMES = ["2026-12-12","2026-12-24","2026-12-25","2026-12-31","2027-01-01"];
 const EXTRA = {};          // ex. {"2027-02-13":["9h","11h"]}
 const SEMAINES = 8;        // combien de semaines à l'avance on affiche
