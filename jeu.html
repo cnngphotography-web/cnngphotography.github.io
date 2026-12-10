@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Souriez, c'est cadeau · CNNG Photography</title>
+<meta name="description" content="Jeu de fin d'année CNNG Photography : tente ta chance chaque jour jusqu'au 25 décembre. Bons d'achat, remises et un shooting solo à gagner.">
+<meta property="og:title" content="Souriez, c'est cadeau 📸🎁">
+<meta property="og:description" content="Tente ta chance chaque jour jusqu'au 25 décembre. Bons d'achat, remises… et un shooting solo à gagner !">
+<meta name="theme-color" content="#0A0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0A0908;--bg2:#151311;--bg3:#1E1B18;--line:#2C2824;--text:#F1EADF;--muted:#A99E90;--gold:#CDA86B;--gold2:#E2C48F;--red:#E5484D;--title:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:300 17px/1.6 var(--body);overflow-x:clip;min-height:100svh}
+a{color:var(--gold2)}
+h1,h2{font-family:var(--title);font-weight:500;font-style:italic;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 0 8px}
+.logo{font:600 18px var(--title);letter-spacing:.3em;text-decoration:none;color:var(--text)}
+.testbadge{font:600 11px var(--body);letter-spacing:.12em;background:var(--red);color:#fff;padding:4px 10px;border-radius:999px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;padding:17px 26px;font:500 17px var(--body);text-decoration:none;cursor:pointer;background:var(--gold);color:#17120A;transition:transform .15s,background .2s}
+.btn:hover{background:var(--gold2)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Accueil */
+.intro{padding:18px 0 8px;text-align:center}
+.intro .deco{font-size:44px;line-height:1;margin-bottom:10px}
+.intro h1{font-size:clamp(42px,11vw,60px)}
+.intro p{color:#DCD3C7;margin:18px 0 0}
+.intro .sub{color:var(--gold2);font-weight:400;margin-top:14px}
+form{display:grid;gap:16px;margin:30px 0 14px}
+.f{display:grid;gap:6px}
+.f label{font-size:15px;font-weight:500}
+.f input{width:100%;font:300 17px var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:54px}
+.f input:focus{outline:none;border-color:var(--gold)}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.45}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none}
+.checks{display:grid;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.err{color:#F08C7C;font-size:15px;margin:0;min-height:1.2em;text-align:center}
+.btn.souris{font-size:22px;padding:20px;margin-top:4px;box-shadow:0 10px 40px rgba(205,168,107,.25)}
+.small{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0}
+.rgpd{font-size:13px;color:var(--muted);line-height:1.5;margin:18px 0 40px;text-align:center}
+.state{text-align:center;padding:70px 0}
+.state h1{font-size:clamp(38px,10vw,54px)}
+.state p{color:#DCD3C7;margin:18px 0 28px}
+
+/* Viseur */
+.overlay{position:fixed;inset:0;z-index:50;background:#000;display:none}
+.overlay.on{display:block}
+.vf{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a221a 0%,#0d0b09 70%)}
+.vf .corner{position:absolute;width:44px;height:44px;border:3px solid rgba(255,255,255,.9)}
+.vf .tl{top:calc(24px + env(safe-area-inset-top,0px));left:22px;border-right:0;border-bottom:0}
+.vf .tr{top:calc(24px + env(safe-area-inset-top,0px));right:22px;border-left:0;border-bottom:0}
+.vf .bl{bottom:calc(24px + env(safe-area-inset-bottom,0px));left:22px;border-right:0;border-top:0}
+.vf .br{bottom:calc(24px + env(safe-area-inset-bottom,0px));right:22px;border-left:0;border-top:0}
+.vf .focus{position:absolute;left:50%;top:45%;width:130px;height:130px;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.75);border-radius:6px;animation:focus 1.1s ease-in-out infinite alternate}
+.vf .focus::before,.vf .focus::after{content:"";position:absolute;background:rgba(255,255,255,.75)}
+.vf .focus::before{left:50%;top:-14px;bottom:-14px;width:2px;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,100% 12px,0 12px,0 calc(100% - 12px),100% calc(100% - 12px),100% 100%,0 100%)}
+.vf .focus::after{top:50%;left:-14px;right:-14px;height:2px;transform:translateY(-50%);clip-path:polygon(0 0,12px 0,12px 100%,0 100%,0 0,calc(100% - 12px) 0,100% 0,100% 100%,calc(100% - 12px) 100%)}
+@keyframes focus{from{transform:translate(-50%,-50%) scale(1.15)}to{transform:translate(-50%,-50%) scale(1)}}
+.vf .rec{position:absolute;top:calc(34px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:500 13px var(--body);letter-spacing:.14em;color:#fff}
+.vf .rec i{width:11px;height:11px;border-radius:50%;background:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.vf .info{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font:400 13px var(--body);letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;pointer-events:none}
+.count .say{font:italic 500 34px var(--title);margin-bottom:6px;opacity:0;transition:opacity .4s}
+.count .n{font:500 120px/1 var(--title);opacity:0}
+.count .n.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+
+/* Résultat : photo instantanée */
+.result{position:absolute;inset:0;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,#1d1814,#0A0908 70%);display:none;padding:calc(30px + env(safe-area-inset-top,0px)) 22px calc(30px + env(safe-area-inset-bottom,0px))}
+.result.on{display:block}
+.polaroid{width:min(300px,78vw);margin:0 auto;background:#F7F3EA;padding:14px 14px 0;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:translateY(120vh) rotate(-3deg)}
+.polaroid.out{animation:eject 1.4s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes eject{0%{transform:translateY(120vh) rotate(-3deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.pic{aspect-ratio:1;position:relative;overflow:hidden;background:#2b231c;filter:grayscale(1) brightness(1.7) contrast(.45) blur(1.5px)}
+.pic.dev{transition:filter 3.2s ease-out;filter:none}
+.pic .bokeh{position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 28%,rgba(255,214,140,.95) 0 7%,transparent 8%),
+  radial-gradient(circle at 72% 20%,rgba(255,120,110,.8) 0 9%,transparent 10%),
+  radial-gradient(circle at 40% 62%,rgba(255,230,170,.75) 0 12%,transparent 13%),
+  radial-gradient(circle at 82% 58%,rgba(140,210,170,.6) 0 8%,transparent 9%),
+  radial-gradient(circle at 28% 86%,rgba(255,170,90,.7) 0 6%,transparent 7%),
+  radial-gradient(circle at 62% 88%,rgba(255,240,200,.6) 0 10%,transparent 11%),
+  radial-gradient(circle at 90% 90%,rgba(255,190,120,.7) 0 5%,transparent 6%),
+  radial-gradient(circle at 8% 60%,rgba(255,150,130,.6) 0 5%,transparent 6%),
+  linear-gradient(160deg,#5a2a1e,#2a1a12 55%,#141a14);filter:blur(4px)}
+.pic .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:78px}
+.pic .stamp{position:absolute;right:10px;bottom:8px;font:600 12px var(--title);letter-spacing:.3em;color:rgba(255,255,255,.75)}
+.hand{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2A221A;padding:10px 6px 14px;font:700 30px/1.05 var(--hand);opacity:0;transition:opacity 1s .2s}
+.hand small{font-size:23px;font-weight:600;color:#5a4a38;margin-top:4px}
+.hand.on{opacity:1}
+.next{max-width:340px;margin:26px auto 0;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.next.on{opacity:1;transform:none}
+.next .lead{font:italic 500 28px/1.15 var(--title);margin:0 0 16px}
+
+/* Ticket à gratter */
+.ticket{position:relative;width:min(320px,84vw);aspect-ratio:2/1;margin:0 auto;border-radius:14px;overflow:hidden;background:#F7F3EA;color:#2A221A;box-shadow:0 18px 50px rgba(0,0,0,.5);touch-action:none;user-select:none;-webkit-user-select:none}
+.ticket .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;font:700 28px/1.05 var(--hand)}
+.ticket .under small{font-size:20px;color:#5a4a38;font-weight:600;margin-top:4px}
+.ticket canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .6s}
+.ticket.done canvas{opacity:0;pointer-events:none}
+.hint{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* Écran final */
+.final{display:none;max-width:420px;margin:0 auto;text-align:center;padding-top:10px}
+.final.on{display:block;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.final h2{font-size:40px}
+.final .lot{font:400 20px/1.4 var(--body);color:var(--gold2);margin:14px 0 6px}
+.final .code{display:inline-block;font:600 30px var(--body);letter-spacing:.14em;border:1px dashed var(--gold);border-radius:12px;padding:10px 18px;margin:10px 0;color:var(--text);user-select:all}
+.final .mail{color:#DCD3C7;font-size:15px;margin:6px 0 0}
+.final .box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;margin:26px 0 22px}
+.final .box p{margin:0}
+.final .box p+p{margin-top:8px;color:var(--gold2)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.vf .focus,.vf .rec i{animation:none}.polaroid.out{animation-duration:.01s}.pic.dev{transition-duration:.3s}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top"><a class="logo" href="./">CNNG</a><span class="testbadge" id="testBadge" hidden>MODE TEST</span></div>
+
+  <!-- Jeu ouvert -->
+  <main id="open" hidden>
+    <section class="intro">
+      <div class="deco" aria-hidden="true">📸</div>
+      <h1>Souriez, c'est cadeau 📸🎁</h1>
+      <p>Les fêtes, ce sont des retrouvailles, des rires partagés et des souvenirs qui restent. Cette année, on a eu envie de vous offrir un peu plus de sourires. Alors souriez : c'est peut-être votre jour de chance 🎄</p>
+      <p class="sub">Tente ta chance chaque jour jusqu'au 25 décembre. Bons d'achat, remises… et un shooting solo à gagner !</p>
+    </section>
+    <form id="form" novalidate>
+      <div class="f"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" maxlength="40"></div>
+      <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></div>
+      <div class="f"><label for="wa">Numéro WhatsApp</label><input id="wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="0690 00 00 00"></div>
+      <div class="f"><label for="cp">Code postal</label><input id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="97190"></div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="offres"><span>🎁 Oui, je veux recevoir en avant-première les offres exclusives et les bons plans de CNNG Photography</span></label>
+        <label class="check"><input type="checkbox" id="reglement"><span>J'accepte le <a href="reglement-jeu.html" target="_blank" rel="noopener">règlement du jeu</a></span></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn souris" type="submit" id="go">Souris 📸</button>
+      <p class="small">Aucune photo n'est prise ni enregistrée, c'est pour le plaisir.</p>
+    </form>
+    <p class="rgpd">Tes coordonnées servent à gérer ta participation et à te contacter si tu gagnes. Ton code postal nous aide à savoir d'où viennent nos joueurs. Si tu l'as accepté, on t'enverra aussi nos offres.</p>
+  </main>
+
+  <!-- Avant le jeu -->
+  <main id="before" class="state" hidden>
+    <div class="intro"><div class="deco">🎁</div></div>
+    <h1>Le jeu commence le 14 décembre !</h1>
+    <p>Souriez, c'est cadeau : bons d'achat, remises… et un shooting solo à gagner. Rendez-vous ici le 14 décembre.</p>
+    <a class="btn ghost" href="./#tarifs">Découvrir nos séances</a>
+  </main>
+
+  <!-- Après le jeu -->
+  <main id="after" class="state" hidden>
+    <div class="intro"><div class="deco">🎉</div></div>
+    <h1>Le jeu est terminé, merci d'avoir joué !</h1>
+    <p>Le gagnant du grand tirage sera annoncé le 26 décembre sur nos réseaux.</p>
+    <a class="btn" href="./#tarifs" data-track="jeu-decouvrir-seances">Découvrir nos séances</a>
+  </main>
+</div>
+
+<!-- Animation -->
+<div class="overlay" id="ov" aria-live="polite">
+  <div class="vf" id="vf">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="rec"><i></i>REC</div>
+    <div class="focus"></div>
+    <div class="count"><div class="say" id="say">Souriez…</div><div class="n" id="n"></div></div>
+    <div class="info">CNNG · 1/125 · f/2.8</div>
+  </div>
+  <div class="flash" id="flash"></div>
+
+  <div class="result" id="res">
+    <div id="stage1">
+      <div class="polaroid" id="pola">
+        <div class="pic" id="pic"><div class="bokeh"></div><div class="emoji" id="emo"></div><div class="stamp">CNNG</div></div>
+        <div class="hand" id="hand"></div>
+      </div>
+      <div class="next" id="next"></div>
+    </div>
+    <div class="final" id="final"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  // ============ RÉGLAGES ============
+  // Colle ici l'adresse de l'application web Google Apps Script (étape 5 du pas-à-pas).
+  const API_URL = "";
+  const DEBUT = "2026-12-14", FIN = "2026-12-25";
+  const TARIFS = "./#tarifs";
+  // ==================================
+
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const TEST = params.get("test") || "";
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+  // Statistiques (GoatCounter), sauf en mode test
+  if (!TEST) { const s = document.createElement("script"); s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = "https://ruben97190.goatcounter.com/count"; document.head.appendChild(s); }
+  const track = (path, title) => { if (TEST) return; try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title: title || path, event: true }); } catch(e) {} };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-track]"); if (a) track(a.dataset.track, "Clic : Découvrir nos séances"); });
+
+  // Date du jour en Guadeloupe (UTC-4, pas d'heure d'été)
+  const gpDay = () => { const d = new Date(Date.now() - 4 * 3600e3); return d.toISOString().slice(0, 10); };
+  const today = (TEST && params.get("date")) || gpDay();
+  if (TEST) $("testBadge").hidden = false;
+  const state = TEST && !params.get("date") ? "open" : today < DEBUT ? "before" : today > FIN ? "after" : "open";
+  $(state).hidden = false;
+
+  // Pré-remplir avec les infos de la dernière partie
+  ["prenom", "email", "wa", "cp"].forEach(id => { const v = store.get("cnng-jeu-" + id); if (v) $(id).value = v; });
+  if (store.get("cnng-jeu-joue") === today && !TEST) $("err").textContent = "Tu as déjà joué aujourd'hui 😊 Reviens demain pour retenter ta chance !";
+
+  // ---------- Son du déclencheur (fabriqué, aucun fichier) ----------
+  let actx = null;
+  function unlockAudio(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch(e) { actx = null; } }
+  function shutter(){
+    if (!actx) return;
+    const click = (t, dur, f, vol) => {
+      const len = Math.floor(actx.sampleRate * dur), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const src = actx.createBufferSource(), bp = actx.createBiquadFilter(), g = actx.createGain();
+      src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = .8; g.gain.value = vol;
+      src.connect(bp).connect(g).connect(actx.destination); src.start(actx.currentTime + t);
+    };
+    click(0, .05, 3200, .9); click(.07, .08, 1800, .7);
+  }
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  // ---------- Appel au serveur ----------
+  async function play(data){
+    if (!API_URL) {
+      if (!TEST) return { ok: false, erreur: "config" };
+      // Démo du mode test, tant que le script Google n'est pas branché
+      await wait(600);
+      const r = Math.random(), lots = { bon5: "Un bon d'achat de 5 €", bon10: "Un bon d'achat de 10 €", remise: "Une remise de -10 % sur ta séance (plafonnée à 50 €)" };
+      let premier = r < .45 ? "aucun" : r < .70 ? "bon5" : r < .88 ? "remise" : "bon10", ticket = null;
+      if (params.get("force") && (params.get("force") in lots || params.get("force") === "aucun")) premier = params.get("force");
+      if (premier === "aucun") ticket = (params.get("ticket") === "gagne" || (!params.get("ticket") && Math.random() < 1/3)) ? "bon5" : "aucun";
+      const k = premier !== "aucun" ? premier : ticket === "bon5" ? "bon5" : "";
+      return { ok: true, test: true, demo: true, premier, ticket, lot: k ? lots[k] : "", code: k ? "CNNG-TEST" : "" };
+    }
+    const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    return res.json();
+  }
+
+  const MSG = {
+    deja: "Tu as déjà joué aujourd'hui 😊 Reviens demain pour retenter ta chance !",
+    ferme: "Le jeu n'est pas ouvert en ce moment.",
+    champs: "Vérifie tes informations, il manque quelque chose.",
+    occupe: "Beaucoup de monde en même temps ! Réessaie dans quelques secondes.",
+    config: "Le jeu n'est pas encore disponible. Réessaie un peu plus tard.",
+    reseau: "Oups, la connexion a coupé. Réessaie dans un instant."
+  };
+
+  // ---------- Formulaire ----------
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = $("err"); err.textContent = "";
+    const v = id => $(id).value.trim();
+    const data = { prenom: v("prenom"), email: v("email"), whatsapp: v("wa"), cp: v("cp"), offres: $("offres").checked, reglement: $("reglement").checked, test: TEST };
+    if (!data.prenom) { err.textContent = "Indique ton prénom."; $("prenom").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { err.textContent = "Indique une adresse email valide."; $("email").focus(); return; }
+    if (data.whatsapp.replace(/\D/g, "").length < 9) { err.textContent = "Indique ton numéro WhatsApp."; $("wa").focus(); return; }
+    if (!/^\d{5}$/.test(data.cp)) { err.textContent = "Indique ton code postal (5 chiffres)."; $("cp").focus(); return; }
+    if (!data.reglement) { err.textContent = "Coche « J'accepte le règlement du jeu » pour jouer."; return; }
+    ["prenom", "email", "wa", "cp"].forEach(id => store.set("cnng-jeu-" + id, v(id)));
+
+    unlockAudio();
+    $("go").disabled = true;
+    const request = play(data).catch(() => ({ ok: false, erreur: "reseau" }));
+    await shoot();
+    const r = await request;
+    if (!r || !r.ok) {
+      closeOverlay();
+      err.textContent = MSG[(r && r.erreur)] || MSG.reseau;
+      if (r && r.erreur === "deja") store.set("cnng-jeu-joue", today);
+      $("go").disabled = false;
+      return;
+    }
+    if (!TEST) store.set("cnng-jeu-joue", today);
+    track("jeu-partie", "Partie jouée");
+    showResult(r, data.prenom);
+  });
+
+  // ---------- Viseur, compte à rebours, flash ----------
+  async function shoot(){
+    $("ov").classList.add("on"); document.body.style.overflow = "hidden";
+    $("vf").style.display = ""; $("res").classList.remove("on");
+    const say = $("say"), n = $("n");
+    await wait(reduce ? 200 : 700);
+    say.style.opacity = 1;
+    for (const k of ["3", "2", "1"]) {
+      n.textContent = k; n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop");
+      await wait(reduce ? 300 : 900);
+    }
+    say.style.opacity = 0; n.textContent = "";
+    shutter();
+    const f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+    await wait(250);
+    $("vf").style.display = "none";
+  }
+  function closeOverlay(){ $("ov").classList.remove("on"); document.body.style.overflow = ""; }
+
+  // ---------- Photo instantanée ----------
+  const SHORT = { bon5: "Bon d'achat<br>de 5 €", bon10: "Bon d'achat<br>de 10 €", remise: "Remise<br>du jour !" };
+  async function showResult(r, prenom){
+    const res = $("res"); res.classList.add("on");
+    $("final").classList.remove("on"); $("stage1").style.display = "";
+    const gagne1 = r.premier !== "aucun";
+    $("emo").textContent = gagne1 ? "🎁" : "🎄";
+    $("hand").innerHTML = gagne1 ? `Gagné ! 🎉<small>${SHORT[r.premier] || ""}</small>` : `Oups…<small>pas de lot cette fois</small>`;
+    const pola = $("pola"), pic = $("pic");
+    pola.classList.remove("out"); pic.classList.remove("dev"); $("hand").classList.remove("on"); $("next").classList.remove("on");
+    void pola.offsetWidth; pola.classList.add("out");
+    await wait(reduce ? 100 : 1100);
+    pic.classList.add("dev");
+    await wait(reduce ? 300 : 1800);
+    $("hand").classList.add("on");
+    await wait(reduce ? 200 : 1300);
+
+    if (gagne1) { confetti(); await wait(900); return final(r, prenom); }
+
+    // Seconde chance : ticket à gratter
+    const win2 = r.ticket === "bon5";
+    $("next").innerHTML = `<p class="lead">Pas de chance… gratte ton ticket !</p>
+      <div class="ticket" id="ticket"><div class="under">${win2 ? "Gagné ! 🎉<small>Bon d'achat de 5 €</small>" : "Presque ! 😊<small>Reviens demain pour retenter ta chance</small>"}</div><canvas id="scratch" aria-label="Ticket à gratter"></canvas></div>
+      <p class="hint">Gratte avec ton doigt ✨</p>`;
+    $("next").classList.add("on");
+    scratchCard($("scratch"), async () => {
+      track("jeu-ticket-gratte", "Ticket gratté");
+      $("ticket").classList.add("done");
+      if (win2) confetti();
+      await wait(1400);
+      final(r, prenom);
+    });
+  }
+
+  // ---------- Ticket à gratter ----------
+  function scratchCard(cv, onDone){
+    const box = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = box.width * dpr; cv.height = box.height * dpr;
+    const c = cv.getContext("2d"); c.scale(dpr, dpr);
+    const g = c.createLinearGradient(0, 0, box.width, box.height);
+    g.addColorStop(0, "#B8904F"); g.addColorStop(.35, "#E9CF97"); g.addColorStop(.55, "#C79C5A"); g.addColorStop(.8, "#EBD3A0"); g.addColorStop(1, "#A97F42");
+    c.fillStyle = g; c.fillRect(0, 0, box.width, box.height);
+    for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(255,255,255,${Math.random() * .18})`; c.fillRect(Math.random() * box.width, Math.random() * box.height, 1.5, 1.5); }
+    c.fillStyle = "rgba(60,40,15,.75)"; c.font = "600 22px Jost, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("Gratte ici ✨", box.width / 2, box.height / 2);
+    c.globalCompositeOperation = "destination-out"; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 38;
+    let down = false, last = null, done = false, moves = 0;
+    const pos = e => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+    const check = () => {
+      if (done) return;
+      const d = c.getImageData(0, 0, cv.width, cv.height).data; let clear = 0, tot = 0;
+      for (let i = 3; i < d.length; i += 4 * 16) { tot++; if (d[i] < 40) clear++; }
+      if (clear / tot > .45) { done = true; onDone(); }
+    };
+    cv.addEventListener("pointerdown", e => { down = true; last = pos(e); cv.setPointerCapture(e.pointerId); c.beginPath(); c.arc(last.x, last.y, 19, 0, 7); c.fill(); });
+    cv.addEventListener("pointermove", e => { if (!down) return; const p = pos(e); c.beginPath(); c.moveTo(last.x, last.y); c.lineTo(p.x, p.y); c.stroke(); last = p; if (++moves % 8 === 0) check(); });
+    const up = () => { if (down) { down = false; check(); } };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  }
+
+  // ---------- Écran final ----------
+  function final(r, prenom){
+    $("stage1").style.display = "none";
+    const gagne = !!r.code;
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    $("final").innerHTML = (gagne
+      ? `<div style="font-size:46px">🎁</div><h2>Bravo ${esc(prenom)} !</h2>
+         <p class="lot">${esc(r.lot)}</p>
+         <div class="code">${esc(r.code)}</div>
+         <p class="mail">Ton code t'a été envoyé par email. Pense à vérifier tes courriers indésirables.</p>`
+      : `<div style="font-size:46px">😊</div><h2>Presque !</h2>
+         <p class="mail" style="font-size:17px">Pas de lot cette fois-ci.</p>`)
+      + `<div class="box"><p>Tu es inscrit(e) au grand tirage du 26 décembre 🎁</p><p>Reviens demain pour retenter ta chance !</p></div>
+         <a class="btn" href="${TARIFS}" data-track="jeu-decouvrir-seances">Découvrir nos séances</a>
+         <p class="small" style="margin-top:16px"><a href="./" style="color:var(--muted)">Retour au site</a></p>`
+      + (r.demo ? `<p class="small" style="color:#F08C7C">Démo du mode test : aucun email envoyé, rien n'est enregistré.</p>` : "");
+    $("final").classList.add("on");
+    $("res").scrollTop = 0;
+  }
+
+  function confetti(){
+    if (reduce) return;
+    const box = document.createElement("div"); box.className = "confetti";
+    const cols = ["#CDA86B", "#E2C48F", "#F7F3EA", "#E5484D", "#8FC9A0"];
+    for (let i = 0; i < 70; i++) {
+      const p = document.createElement("i");
+      p.style.left = Math.random() * 100 + "vw"; p.style.background = cols[i % cols.length];
+      p.style.animationDuration = 2 + Math.random() * 2 + "s"; p.style.animationDelay = Math.random() * .6 + "s";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 5000);
+  }
+})();
+</script>
+</body>
+</html>

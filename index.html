@@ -341,8 +341,30 @@ body.onhero .help{opacity:0;pointer-events:none}
 
 <!-- STATISTIQUES GoatCounter (sans cookies) : remplace TONCODE par ton code -->
 <script data-goatcounter="https://ruben97190.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Bandeau du jeu de fin d'année (s'affiche et disparaît tout seul) */
+.promo{position:absolute;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:6;width:min(92vw,620px);display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(21,19,17,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--gold);color:var(--text);text-decoration:none;font:400 14px/1.35 var(--body);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.promo b{color:var(--gold2);font-weight:500}
+.promo:hover{border-color:var(--gold2)}
+</style>
 </head>
 <body>
+<a class="promo" id="promo" hidden></a>
+<script>
+(() => {
+  // 14–25 déc. : le jeu · 26 déc.–1er janv. : merci · dès le 2 janv. : rien (heure de Guadeloupe)
+  const d = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  const p = document.getElementById("promo");
+  if (d >= "2026-12-14" && d <= "2026-12-25") {
+    p.href = "jeu.html"; p.innerHTML = "🎁 <span><b>Souriez, c'est cadeau</b> : tente ta chance chaque jour jusqu'au 25 décembre</span>";
+    p.setAttribute("data-goatcounter-click", "bandeau-jeu"); p.hidden = false;
+  } else if (d >= "2026-12-26" && d <= "2027-01-01") {
+    p.href = "https://www.instagram.com/cnng_photography"; p.target = "_blank"; p.rel = "noopener";
+    p.innerHTML = "<span><b>Merci d'avoir joué !</b> Découvre le grand gagnant sur nos réseaux 🎉</span>";
+    p.setAttribute("data-goatcounter-click", "bandeau-gagnant"); p.hidden = false;
+  }
+})();
+</script>
 
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#" aria-label="CNNG Photography, haut de page">CNNG</a>
