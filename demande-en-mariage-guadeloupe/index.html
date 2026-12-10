@@ -172,6 +172,8 @@ footer a{color:var(--muted)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
+#presta{display:contents}#presta[hidden]{display:none!important}
+#prestaInfo{display:block;margin-top:8px;font-size:14px;line-height:1.5}
 .chips label{padding:10px 15px;border-radius:999px;border:1px solid #2C2824;background:#1C1916;cursor:pointer;font-size:15px;font-weight:400}
 .chips input:checked+label{background:var(--gold);color:#17120A;border-color:var(--gold);font-weight:500}
 .chips input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
@@ -249,7 +251,7 @@ footer a{color:var(--muted)}
     <div class="opts">
       <div class="opt rv"><div><b>Création de contenu</b><small>Les coulisses et l'émotion de votre demande en vidéos, au format TikTok et Reels.</small></div></div>
       <div class="opt rv"><div><b>Appareil photo instantané</b><small>Mis à votre disposition pour garder des tirages du moment, à emporter le jour même.</small></div></div>
-      <div class="opt rv"><div><b>Prestataires</b><small>Décoration, fleurs, musique, pique-nique… Avec la formule organisation, on choisit et on coordonne vos prestataires. Leur coût s'ajoute et est précisé dans votre devis.</small></div></div>
+      <div class="opt rv"><div><b>Prestataires</b><small>Uniquement avec la formule Organisation et captation. Ce sont les professionnels qui créent le décor de votre demande : décoration, fleurs, musicien, pique-nique… On les choisit avec vous et on s'occupe de tout avec eux. Leur coût s'ajoute au prix de la formule et est précisé dans votre devis.</small></div></div>
     </div>
     <p class="note rv">Vous n'êtes pas en Guadeloupe ? Tout se prépare à distance, en visio. Durée, nombre de photos et délai de livraison précisés dans votre devis.</p>
   </div>
@@ -376,8 +378,9 @@ footer a{color:var(--muted)}
         <div class="chips">
           <input type="checkbox" name="opt" id="op1" value="Création de contenu"><label for="op1">Création de contenu</label>
           <input type="checkbox" name="opt" id="op2" value="Appareil photo instantané"><label for="op2">Appareil photo instantané</label>
-          <input type="checkbox" name="opt" id="op3" value="Prestataires (décoration, fleurs…)"><label for="op3">Prestataires</label>
-        </div></div>
+          <span id="presta" hidden><input type="checkbox" name="opt" id="op3" value="Prestataires (décoration, fleurs…)"><label for="op3">Prestataires</label></span>
+        </div>
+        <small id="prestaInfo" hidden>Prestataires : décoration, fleurs, musicien, pique-nique… On les choisit avec vous et on s'occupe de tout avec eux. Leur coût s'ajoute au prix de la formule et est précisé dans votre devis.</small></div>
       <div class="f"><label for="tel">Votre téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div>
       <div class="f"><label for="msg">Votre idée <small>(facultatif)</small></label><textarea id="msg" placeholder="Votre histoire, ce qu'elle aime, l'ambiance que vous imaginez…"></textarea></div>
       <p class="err" id="err" role="alert"></p>
@@ -445,6 +448,11 @@ footer a{color:var(--muted)}
   $("close").onclick = close; $("back").onclick = close;
   modal.addEventListener("click", e => { if (e.target === modal) close(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("on")) close(); });
+
+  // L'option prestataires n'apparaît qu'avec la formule organisation
+  const presta = $("presta"), prestaInfo = $("prestaInfo"), op3 = $("op3");
+  const syncPresta = () => { const orga = $("fo2").checked; presta.hidden = !orga; if (!orga) op3.checked = false; prestaInfo.hidden = !(orga && op3.checked); };
+  form.addEventListener("change", syncPresta);
 
   let via = "wa";
   form.querySelectorAll("[data-via]").forEach(b => b.addEventListener("click", () => { via = b.dataset.via; }));
