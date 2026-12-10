@@ -70,7 +70,6 @@ section{padding-block:clamp(56px,9vw,96px)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:1050px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-a.tile{display:block;text-decoration:none}
 .tile{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--bg3);cursor:pointer;text-align:left;color:var(--text);font:inherit;isolation:isolate}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .tile:hover img{transform:scale(1.05)}
@@ -189,6 +188,40 @@ a.tile{display:block;text-decoration:none}
 .ravis button{background:none;border:0;padding:0;margin-left:6px;color:var(--gold2);font:13px var(--body);text-decoration:underline;cursor:pointer}
 .stars{color:var(--gold);letter-spacing:2px;font-size:13px}
 
+/* Menu : liste des séances */
+.dd{position:relative}
+.dd>button{display:flex;align-items:center;gap:7px;background:none;border:0;padding:0;color:var(--text);opacity:.85;font:400 14px var(--body);cursor:pointer}
+.dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dd>button:hover,.dd.open>button{opacity:1;color:var(--gold2)}
+.ddm{position:absolute;left:-12px;top:calc(100% + 14px);min-width:250px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;z-index:40}
+.dd.open .ddm{display:grid}
+.mnav .ddm a{padding:9px 12px;border-radius:9px;font-size:15px;opacity:1}
+.mnav .ddm a:hover{background:rgba(205,168,107,.12)}
+@media(max-width:999px){.dd>button{display:none}.dd{width:100%}.ddm::before{content:"Nos séances";grid-column:1/-1;font:500 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}.ddm{display:grid!important;position:static;min-width:0;padding:0 0 10px;margin:0 0 6px;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;grid-template-columns:1fr 1fr;gap:0 16px;width:100%}.mnav .ddm a{font:400 17px var(--body);padding:7px 0}}
+/* Fenêtre de réservation : calendrier et barre d'envoi */
+.disc{color:var(--gold2);font-size:14px;margin-top:-8px}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:400 15px var(--body);text-align:left;cursor:pointer}
+.pick::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-2px)}
+.pick[aria-expanded="true"]::after{transform:rotate(-135deg)}
+.pick.set{border-color:var(--gold)}
+.cal{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cal[hidden]{display:none}
+.cal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:italic 500 19px var(--title);text-transform:capitalize}
+.cal .mh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.cal .mh button:disabled{opacity:.3;cursor:default}
+.cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .g .wd{font-size:12px;color:var(--muted)}
+.cal .g button,.cal .g span.x{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font:400 14px var(--body)}
+.cal .g span.x{color:#4A443D}
+.cal .g button{border:1px solid rgba(205,168,107,.35);background:rgba(205,168,107,.08);color:var(--text);cursor:pointer}
+.cal .g button[aria-pressed="true"]{background:var(--gold);color:#17120A;border-color:var(--gold)}
+.cal .other{margin-top:10px;background:none;border:0;padding:0;color:var(--gold2);font:400 14px var(--body);text-decoration:underline;cursor:pointer}
+.sfoot{position:sticky;bottom:0;z-index:3;margin:0 -22px -22px;padding:10px 22px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line);display:grid;gap:8px}
+.sfoot .tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13px;color:var(--muted)}
+.sfoot .tot b{font:500 19px var(--title);color:var(--gold2)}
+.sfoot .err:empty{display:none}
+.sfoot .send{grid-template-columns:1fr 1fr}
+.sfoot .send .btn{padding:13px 10px}
 /* Menu */
 .top{position:fixed;inset:0 0 auto;z-index:30;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;transition:background .25s}
 body.solid .top{background:rgba(10,9,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -370,7 +403,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#" aria-label="CNNG Photography, haut de page">CNNG</a>
   <nav class="mnav" id="mnav" aria-label="Menu">
-    <a href="#tarifs">Séances & tarifs</a><a href="#cadeau">Carte cadeau</a><a href="#pro">Événementiel</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#faq">FAQ</a>
+    <div class="dd" id="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Séances</button><div class="ddm" id="ddm"></div></div><a href="#tarifs">Tarifs</a><a href="#cadeau">Carte cadeau</a><a href="#pro">Événementiel</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#faq">FAQ</a>
     <div class="soc msoc">
     <a href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" aria-label="Instagram @cnng_photography" data-goatcounter-click="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="igp" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-2.3.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.3s0 3.1.1 4.3c.1 2.2 1.1 3.3 3.4 3.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.3s0-3.1-.1-4.3c-.1-2.2-1.1-3.3-3.4-3.4-1.2-.1-1.6-.1-4.7-.1zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5.1-3.3a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg></a>
     <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok @cnngphotography" data-goatcounter-click="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ttp" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg></a>
@@ -515,10 +548,10 @@ const track = (path, title) => { try { window.goatcounter && window.goatcounter.
 if (params.get("source")) setTimeout(() => track("provenance-" + source, "Provenance " + source), 1500);
 
 /* Tuiles */
-$("#tiles").innerHTML = PRESTATIONS.map(p => `<${p.page ? `a href="${esc(p.page)}"` : `button type="button" data-open="${p.id}"`} class="tile ${p.photo ? "" : "noimg"}" data-cat="${p.id}">
+$("#tiles").innerHTML = PRESTATIONS.map(p => `<button type="button" class="tile ${p.photo ? "" : "noimg"}" data-open="${p.id}" data-cat="${p.id}">
   ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" style="object-position:${p.pos||"50% 40%"}">` : `<span class="mark" aria-hidden="true">${esc(p.nom[0])}</span>`}
   <span class="go" aria-hidden="true">+</span>
-  <span class="t"><h3>${esc(p.nom)}</h3><span class="p">${p.formules.some(f=>f[2]) || p.formules.length > 1 ? "dès " : ""}<b>${eur(minP(p))}</b></span></span></${p.page ? "a" : "button"}>`).join("");
+  <span class="t"><h3>${esc(p.nom)}</h3><span class="p">${p.formules.some(f=>f[2]) || p.formules.length > 1 ? "dès " : ""}<b>${eur(minP(p))}</b></span></span></button>`).join("");
 $("#tiles").children[0].insertAdjacentHTML("afterend", `<button type="button" class="tile" data-open="immo" data-cat="immo"><img src="images/immo-villa.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="go" aria-hidden="true">+</span><span class="t"><h3>Immobilier</h3><span class="p">dès <b>170 €</b> · sur devis</span></span></button>`);
 $("#optPrix").innerHTML = OPTIONS.map(([l,v]) => `<div class="row"><span>${esc(l)}</span><b>+${eur(v)}</b></div>`).join("");
 $("#optDevis").innerHTML = SUR_DEVIS.map(s => `<span>${esc(s)}</span>`).join("");
@@ -553,14 +586,34 @@ function creneaux(){
   }
   return out;
 }
-const slotPicker = () => { const C = creneaux(); return `<div><div class="lbl">Mon créneau</div>
-  <div class="days" role="group" aria-label="Choisis un jour">${C.map((c,i) => `<button type="button" data-day="${c.k}" aria-pressed="false">${esc(c.lbl.replace(".","").replace(/^./, m => m.toUpperCase()))}</button>`).join("")}<button type="button" data-day="autre" aria-pressed="false">Autre date</button></div>
-  <div class="hours" id="hours"></div><p class="small" style="text-align:left;margin:6px 0 0">Soirée ou événement ? Choisis « Autre date » et précise-le.</p></div>`; };
+const slotPicker = () => `<div><div class="lbl">Mon créneau</div><button type="button" class="pick" id="pick" aria-expanded="false" aria-controls="cal">Choisir un jour et une heure</button>
+  <div class="cal" id="cal" hidden><div class="mh"><button type="button" data-cal="-1" aria-label="Mois précédent">‹</button><span id="calM"></span><button type="button" data-cal="1" aria-label="Mois suivant">›</button></div>
+  <div class="g" id="calG"></div><div class="hours" id="hours"></div><button type="button" class="other" data-day="autre">Aucune date ne me convient</button></div></div>`;
+let calMi = 0;
+function drawCal(){
+  const g = document.getElementById("calG"); if (!g) return;
+  const C = creneaux(), dispo = Object.fromEntries(C.map(c => [c.k, c.h])), months = [...new Set(C.map(c => c.k.slice(0,7)))];
+  if (!months.length){ $("#calM").textContent = "Pas de créneau en ligne"; g.innerHTML = ""; return; }
+  calMi = Math.max(0, Math.min(calMi, months.length - 1));
+  const [y, m] = months[calMi].split("-").map(Number);
+  $("#calM").textContent = new Date(y, m - 1, 1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+  sheet.querySelector('[data-cal="-1"]').disabled = calMi === 0; sheet.querySelector('[data-cal="1"]').disabled = calMi === months.length - 1;
+  const first = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+  let out = ["L","M","M","J","V","S","D"].map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(first);
+  for (let d = 1; d <= n; d++){ const k = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    out += dispo[k] ? `<button type="button" data-day="${k}" aria-pressed="${slot.d === k}" aria-label="${esc(fmtD(k))}">${d}</button>` : `<span class="x">${d}</span>`; }
+  g.innerHTML = out;
+  $("#hours").innerHTML = dispo[slot.d] ? dispo[slot.d].map(h => `<button type="button" data-hour="${h}" aria-pressed="${slot.h === h}">${h}</button>`).join("") : "";
+}
+const calOpen = o => { $("#cal").hidden = !o; $("#pick").setAttribute("aria-expanded", String(o)); };
+const pickLabel = () => { const b = $("#pick"); if (!b) return; b.classList.toggle("set", !!slot.d);
+  b.textContent = slot.d === "autre" ? "Autre date (précise-la plus bas)" : slot.d ? new Date(slot.d + "T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"") + (slot.h ? " à " + slot.h : " · choisis l’heure") : "Choisir un jour et une heure"; };
 const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
   ${datePh ? `<div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div>` : ""}</div>
   <div class="f"><label for="cPrec">Une précision ?</label><textarea id="cPrec" placeholder="Lieu, ambiance, nombre de personnes, une question…"></textarea></div>`;
-const sendBtns = `<p class="err" id="cErr" role="alert"></p><div class="send"><a class="btn gold" id="goMail" href="#">Envoyer par e-mail</a><a class="btn wa" id="goWa" target="_blank" rel="noopener" href="#">Envoyer sur WhatsApp</a></div>
-  <p class="small" id="mailNote" hidden></p><p class="small">Ton message s’ouvre déjà rédigé, tu n’as plus qu’à l’envoyer.</p>`;
+const sendBar = withTot => `<p class="small">Ton message s’ouvre déjà rédigé, tu n’as plus qu’à l’envoyer.</p><div class="sfoot">${withTot ? `<div class="tot" aria-live="polite">Prix estimé <b id="tot"></b><span id="aco"></span></div>` : ""}<p class="err" id="cErr" role="alert"></p><div class="send"><a class="btn wa" id="goWa" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="btn gold" id="goMail" href="#">E-mail</a></div>
+  <p class="small" id="mailNote" hidden></p></div>`;
+const sendBtns = sendBar(false);
 const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
 const fmtD = v => v ? new Date(v + "T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : "";
 let lastText = "";
@@ -589,28 +642,28 @@ function wire(subject, lines, tag, label){
 let slot = {d:"", h:""};
 const slotTxt = () => slot.d === "autre" ? "autre date (voir précision)" : slot.d ? fmtD(slot.d) + (slot.h ? " à " + slot.h : "") : "";
 function slotClicks(e){
+  if (e.target.closest("#pick")){ calOpen($("#cal").hidden); return true; }
+  const nav = e.target.closest("[data-cal]"); if (nav){ calMi += +nav.dataset.cal; drawCal(); return true; }
   const dy = e.target.closest("[data-day]"), hr = e.target.closest("[data-hour]");
-  if (dy){ slot = {d: dy.dataset.day, h: ""}; sheet.querySelectorAll("[data-day]").forEach(b => b.setAttribute("aria-pressed", String(b === dy)));
-    const c = creneaux().find(x => x.k === slot.d);
-    $("#hours").innerHTML = c ? c.h.map(h => `<button type="button" data-hour="${h}" aria-pressed="false">${h}</button>`).join("") : "";
-    if (slot.d === "autre") $("#cPrec").focus(); sheet.oninput(); return true; }
-  if (hr){ slot.h = hr.dataset.hour; sheet.querySelectorAll("[data-hour]").forEach(b => b.setAttribute("aria-pressed", String(b === hr))); sheet.oninput(); return true; }
+  if (dy){ slot = {d: dy.dataset.day, h: ""}; drawCal(); pickLabel();
+    if (slot.d === "autre"){ calOpen(false); $("#cPrec").focus(); } sheet.oninput(); return true; }
+  if (hr){ slot.h = hr.dataset.hour; drawCal(); pickLabel(); calOpen(false); sheet.oninput(); return true; }
   return false;
 }
 function openPresta(p, fi = 0, note = ""){
-  slot = {d:"", h:""};
-  open(head(p.fenetre || p.photo || "images/hero.jpg", p.nom) + `${p.info ? `<p class="small" style="text-align:left">${esc(p.info)}</p>` : ""}${note ? `<p class="small" style="text-align:left;color:var(--gold2)">${esc(note)}</p>` : ""}
+  slot = {d:"", h:""}; calMi = 0;
+  open(head(p.fenetre || p.photo || "images/hero.jpg", p.nom) + `${p.page ? `<a class="disc" href="${esc(p.page)}">Découvrir la séance : photos, déroulé, questions</a>` : ""}${p.info ? `<p class="small" style="text-align:left">${esc(p.info)}</p>` : ""}${note ? `<p class="small" style="text-align:left;color:var(--gold2)">${esc(note)}</p>` : ""}
     <div><div class="lbl">Ma formule</div><div class="choice">${p.formules.map((f,i) => `<label><input type="radio" name="fo" value="${i}" ${i===fi?"checked":""}><span>${esc(f[0])}</span><b>${f[2]?"dès ":""}${eur(f[1])}</b></label>`).join("")}</div></div>
     <div><div class="lbl">Mes options</div><div class="choice">${OPTIONS.map((o,i) => `<label><input type="checkbox" name="op" value="${i}"><span>${esc(o[0])}</span><b>+${eur(o[1])}</b></label>`).join("")}</div></div>
-    <div class="sum" aria-live="polite"><span class="s">Prix estimé</span><span class="v" id="tot"></span><span class="s" id="aco"></span><span class="s">Le prix final t’est confirmé par devis.</span></div>
-    ${slotPicker()}${trust}${contact("")}${sendBtns}</div>`);
+    ${slotPicker()}${trust}${contact("")}<p class="small" style="text-align:left">Le prix final t’est confirmé par devis.</p>${sendBar(true)}</div>`);
+  drawCal();
   let cur = {};
   const calc = () => {
     const f = p.formules[+sheet.querySelector("[name=fo]:checked").value];
     const ops = [...sheet.querySelectorAll("[name=op]:checked")].map(i => OPTIONS[+i.value]);
     const tot = f[1] + ops.reduce((s,o) => s + o[1], 0), from = f[2] ? "à partir de " : "";
     cur = {f, ops, prix: from + eur(tot), aco: from + eur(Math.round(tot * ACOMPTE * 100) / 100)};
-    $("#tot").textContent = cur.prix; $("#aco").textContent = "Acompte de 30 % : " + cur.aco;
+    $("#tot").textContent = cur.prix; $("#aco").textContent = "acompte 30 % : " + cur.aco;
   };
   calc();
   wire(() => `Demande de devis · ${p.nom}${val("cPre") ? " · " + val("cPre") : ""}`, () => { calc(); return [
@@ -831,6 +884,12 @@ addEventListener("scroll", solid, {passive:true}); solid();
 const setMenu = o => { document.body.classList.toggle("menu", o); $("#burger").setAttribute("aria-expanded", String(o)); };
 $("#burger").addEventListener("click", () => setMenu(!document.body.classList.contains("menu")));
 $("#mnav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+{ const NOMS = {ceremonie:"Baptême et communion"}, ORDRE = ["portrait","couple","grossesse","famille","demande","mariage","ceremonie"];
+  $("#ddm").innerHTML = ORDRE.map(id => P(id)).filter(p => p && p.page).map(p => `<a href="${esc(p.page)}">${esc(NOMS[p.id] || p.nom)}</a>`).join("") + `<a href="photographe-evenementiel-guadeloupe/">Événementiel</a>`;
+  const dd = $("#dd"), ddb = dd.querySelector("button"), setDD = o => { dd.classList.toggle("open", o); ddb.setAttribute("aria-expanded", String(o)); };
+  ddb.addEventListener("click", e => { e.stopPropagation(); setDD(!dd.classList.contains("open")); });
+  document.addEventListener("click", e => { if (!e.target.closest("#dd")) setDD(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape") setDD(false); }); }
 document.addEventListener("click", e => { if (e.target.closest(".mres")) setMenu(false); }, true);
 // Lien direct vers une séance (ex. ?seance=couple depuis le jeu) : on la montre et on la met en valeur
 { const s = (params.get("seance") || "").replace(/[^a-z]/g, ""); const t = s && document.querySelector(`.tile[data-cat="${s}"]`);
