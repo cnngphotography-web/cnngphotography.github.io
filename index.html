@@ -822,11 +822,11 @@ function popResult(){
   markSeen(); track("quiz-rempli", "Pop-up remplie");
   let nom, prix, note = "";
   if (quiz.qui === "pro"){ track("quiz-conseil-evenementiel","Conseil : événementiel"); nom = "Événementiel"; prix = "Chaque événement est unique : demande ton devis.";
-    act = {view: () => document.getElementById("pro").scrollIntoView({behavior:"smooth"}), book: () => openPro()}; }
+    act = {view: () => { location.href = "photographe-evenementiel-guadeloupe/"; }, book: () => openPro()}; }
   else if (quiz.qui === "cadeau"){ track("quiz-conseil-carte-cadeau","Conseil : carte cadeau"); nom = "La carte cadeau"; prix = "La séance de ton choix, la personne choisit sa date.";
     act = {view: () => document.getElementById("cadeau").scrollIntoView({behavior:"smooth"}), book: () => openCadeau()}; }
   else { const c = conseil(quiz.qui, quiz.b); track("quiz-conseil-" + c.id, "Conseil : " + c.nom); nom = c.nom; prix = c.prix; note = c.note;
-    act = {view: () => { chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); },
+    act = {view: () => { const pg = (P(c.id) || {}).page; if (pg) { location.href = pg; return; } chip("tout"); const t = document.querySelector(`.tile[data-cat="${c.id}"]`); setTimeout(() => { t.scrollIntoView({behavior:"smooth", block:"center"}); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 2600); }, 350); },
            book: () => openPresta(P(c.id), c.fi, c.note)}; }
   step(3, `<p class="pk">On te conseille</p><h3 id="popT">${esc(nom)}</h3><p class="pv">${esc(prix)}</p>${note ? `<p class="ps">${esc(note)}</p>` : ""}
     <div class="pa"><button type="button" class="btn gold" data-q="book">Réserver directement</button><button type="button" class="btn ghost" data-q="view">Voir cette séance</button></div><button type="button" class="pno" data-q="again">Recommencer</button>`);
