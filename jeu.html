@@ -52,6 +52,11 @@ form{display:grid;gap:16px;margin:30px 0 14px}
 .f input:focus{outline:none;border-color:var(--gold)}
 .check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.45}
 .check input{width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills label{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:15px;font-weight:400}
+.pills input:checked+label{background:var(--gold);color:#17120A;border-color:var(--gold);font-weight:500}
+.pills input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
 .checks{display:grid;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
 .err{color:#F08C7C;font-size:15px;margin:0;min-height:1.2em;text-align:center}
 .btn.souris{font:italic 500 26px var(--title);padding:18px;margin-top:4px;box-shadow:0 10px 40px rgba(205,168,107,.25);letter-spacing:.02em}
@@ -147,6 +152,15 @@ form{display:grid;gap:16px;margin:30px 0 14px}
       <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></div>
       <div class="f"><label for="wa">Numéro WhatsApp</label><input id="wa" type="tel" autocomplete="tel" inputmode="tel" placeholder="0690 00 00 00"></div>
       <div class="f"><label for="cp">Code postal</label><input id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="97190"></div>
+      <div class="f"><span style="font-size:15px;font-weight:500" id="seanceT">Quelle séance te ferait plaisir ?</span>
+        <div class="pills" role="radiogroup" aria-labelledby="seanceT">
+          <input type="radio" name="seance" id="s1" value="portrait"><label for="s1">Portrait</label>
+          <input type="radio" name="seance" id="s2" value="couple"><label for="s2">Couple</label>
+          <input type="radio" name="seance" id="s3" value="famille"><label for="s3">Famille</label>
+          <input type="radio" name="seance" id="s4" value="grossesse"><label for="s4">Grossesse</label>
+          <input type="radio" name="seance" id="s5" value="autre"><label for="s5">Un autre projet (mariage, événement…)</label>
+          <input type="radio" name="seance" id="s6" value="nsp"><label for="s6">Je ne sais pas encore</label>
+        </div></div>
       <div class="checks">
         <label class="check"><input type="checkbox" id="offres"><span>Oui, je veux recevoir en avant-première les offres exclusives et les bons plans de CNNG Photography</span></label>
         <label class="check"><input type="checkbox" id="reglement"><span>J'accepte le <a href="reglement-jeu.html" target="_blank" rel="noopener">règlement du jeu</a></span></label>
@@ -242,6 +256,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
   $(state).hidden = false;
 
   ["prenom", "email", "wa", "cp"].forEach(id => { const v = store.get("cnng-jeu-" + id); if (v) $(id).value = v; });
+  { const sp = store.get("cnng-jeu-seance"); const el = sp && document.querySelector(`input[name="seance"][value="${sp.replace(/[^a-z]/g, "")}"]`); if (el) el.checked = true; }
   if (store.get("cnng-jeu-joue") === today && !TEST) $("err").textContent = "Tu as déjà joué aujourd'hui. Reviens demain pour retenter ta chance !";
 
   // ---------- Sons (fabriqués, aucun fichier) ----------
@@ -287,22 +302,25 @@ form{display:grid;gap:16px;margin:30px 0 14px}
   };
 
   // ---------- Formulaire ----------
-  let photo = null;
+  let photo = null, choix = "";
   $("form").addEventListener("submit", async e => {
     e.preventDefault();
     const err = $("err"); err.textContent = "";
     const v = id => $(id).value.trim();
-    const data = { prenom: v("prenom"), email: v("email"), whatsapp: v("wa"), cp: v("cp"), offres: $("offres").checked, reglement: $("reglement").checked, test: TEST };
+    const data = { prenom: v("prenom"), email: v("email"), whatsapp: v("wa"), cp: v("cp"), seance: (document.querySelector('input[name="seance"]:checked') || {}).value || "", offres: $("offres").checked, reglement: $("reglement").checked, test: TEST };
     if (!data.prenom) { err.textContent = "Indique ton prénom."; $("prenom").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { err.textContent = "Indique une adresse email valide."; $("email").focus(); return; }
     if (data.whatsapp.replace(/\D/g, "").length < 9) { err.textContent = "Indique ton numéro WhatsApp."; $("wa").focus(); return; }
     if (!/^\d{5}$/.test(data.cp)) { err.textContent = "Indique ton code postal (5 chiffres)."; $("cp").focus(); return; }
+    if (!data.seance) { err.textContent = "Choisis la séance qui te ferait plaisir."; return; }
     if (!data.reglement) { err.textContent = "Coche « J'accepte le règlement du jeu » pour jouer."; return; }
-    ["prenom", "email", "wa", "cp"].forEach(id => store.set("cnng-jeu-" + id, v(id)));
+    ["prenom", "email", "wa", "cp"].forEach(id => store.set("cnng-jeu-" + id, v(id))); store.set("cnng-jeu-seance", data.seance);
 
     unlockAudio();
     $("go").disabled = true;
-    photo = PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
+    const pool = PHOTOS.filter(p => p.cat === data.seance);
+    photo = (pool.length ? pool : PHOTOS)[Math.floor(Math.random() * (pool.length || PHOTOS.length))];
+    choix = data.seance;
     const img = $("photo"); img.src = photo.src; img.style.objectPosition = photo.pos;
     const request = play(data).catch(() => ({ ok: false, erreur: "reseau" }));
     const r = await request;
@@ -313,7 +331,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
       return;
     }
     if (!TEST) store.set("cnng-jeu-joue", today);
-    track("jeu-partie", "Partie jouée");
+    track("jeu-partie", "Partie jouée"); track("jeu-seance-" + data.seance, "Séance souhaitée : " + data.seance);
     run(r, data.prenom);
   });
 
@@ -396,7 +414,8 @@ form{display:grid;gap:16px;margin:30px 0 14px}
   function final(r, prenom, viaTicket){
     $("cam").style.display = "none"; $("slot").style.display = "none"; $("next").className = "next"; $("next").innerHTML = "";
     const gagne = !!r.code;
-    const seance = `./?source=jeu&seance=${encodeURIComponent(photo.cat)}#tarifs`;
+    const cat = ["portrait", "couple", "famille", "grossesse"].indexOf(choix) > -1 ? choix : photo.cat;
+    const seance = `./?source=jeu&seance=${encodeURIComponent(cat)}#tarifs`;
     const mot = gagne ? (viaTicket ? "Gagné au ticket !" : "Gagné !") : "Souvenir CNNG";
     $("final").innerHTML =
       `<div class="keep"><img src="${esc(photo.src)}" alt="" style="object-position:${esc(photo.pos)}"><span>${esc(mot)}</span></div>`
