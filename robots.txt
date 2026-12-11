@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cnngphotography.fr/sitemap.xml
+Disallow: /signature.html
