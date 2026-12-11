@@ -861,7 +861,10 @@ pop.addEventListener("click", e => {
 popScrim.addEventListener("click", popClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("on")) popClose(); });
 function showQuiz(auto){ track(auto ? "quiz-affiche" : "quiz-rouvert", auto ? "Pop-up affichée" : "Pop-up rouverte"); auto ? popIntro() : popQ1(); popOpen(); }
-if (seen()) $("#help").hidden = false;
+// Lien direct « Réserver ma séance » (ex. bouton de la signature email : cnngphotography.fr/#reserver)
+const wantsBook = location.hash === "#reserver";
+if (wantsBook) setTimeout(() => { track("choix-ouvert-lien", "Choix de séance ouvert (lien direct)"); popPick(); popOpen(); }, 400);
+if (seen() || wantsBook) $("#help").hidden = false;
 else setTimeout(function tryShow(){ if (sheet.classList.contains("on")) return setTimeout(tryShow, 5000); showQuiz(true); }, 15000);
 $("#help").addEventListener("click", () => showQuiz(false));
 
