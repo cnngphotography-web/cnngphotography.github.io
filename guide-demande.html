@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Votre demande en mariage avec CNNG</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* =====================================================================
+   PHOTOS : pour changer une photo, dépose ton fichier dans le dossier
+   images/ avec exactement ce nom (ou change le nom dans le code plus bas) :
+     images/guide-haut.jpg       grande photo en haut
+     images/guide-coulisses.mp4  extrait vidéo des coulisses (5 à 8 s, sans son)
+   Tant que la vidéo manque, l'emplacement des coulisses ne s'affiche pas.
+   ===================================================================== */
+:root{color-scheme:dark;--bg:#0A0908;--bg2:#151311;--bg3:#1E1B18;--line:#2C2824;--text:#F1EADF;--muted:#A99E90;--gold:#CDA86B;--gold2:#E2C48F;--title:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:300 17px/1.7 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:var(--title);font-weight:500;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.kick{font:500 13px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(32px,7vw,44px);font-style:italic;margin:10px 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font:500 16px var(--body);text-decoration:none;cursor:pointer;background:var(--gold);color:#17120A;width:100%}
+.btn:hover{background:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Haut de page */
+.hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.5) 0%,rgba(10,9,8,0) 30%,rgba(10,9,8,.15) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:40px}
+.hero .brand{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;z-index:2;text-align:center;font:600 18px var(--title);letter-spacing:.3em}
+.hero h1{font-size:clamp(40px,10vw,64px);font-style:italic;margin-top:10px}
+
+/* Frise */
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--line))}
+.steps li{position:relative;padding:0 0 30px 46px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:4px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.steps h3{font-size:26px;font-style:italic;color:var(--gold2);margin-bottom:6px}
+.steps p{margin:0;color:#DCD3C7}
+
+.moment p{font:italic 500 clamp(24px,5.5vw,30px)/1.35 var(--title);margin:0}
+
+/* Formulaire */
+.intro{color:#DCD3C7;margin:0 0 26px}
+form{display:grid;gap:22px}
+.f{display:grid;gap:8px}
+.f>label,.f>.lbl{font-weight:500;font-size:16px}
+.f small{color:var(--muted);font-size:14px}
+input[type=text],input[type=date],input[type=email],textarea{width:100%;font:300 17px var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:54px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input[type=date]{color-scheme:dark}
+.yn{display:flex;gap:10px}
+.yn input,.ch input{position:absolute;opacity:0;width:1px;height:1px}
+.yn label{flex:1;text-align:center;padding:13px 0;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:400}
+.yn input:checked+label{background:var(--gold);color:#17120A;border-color:var(--gold);font-weight:500}
+.yn input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
+.sub{display:none;margin-top:4px}
+.sub.on{display:grid;gap:8px}
+.optin{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.err{color:#F08C7C;font-size:15px;min-height:1em;margin:0}
+.mention{color:var(--muted);font-size:14px;text-align:center;margin:0}
+.done{display:none;background:var(--bg2);border:1px solid var(--gold);border-radius:14px;padding:18px;text-align:center}
+.done.on{display:block}
+.done p{margin:0 0 10px}
+
+
+.hero .brand{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero .brand b{font:600 22px var(--title);letter-spacing:.3em;margin-right:-.3em}
+.hero .brand span{font:500 10px var(--body);letter-spacing:.42em;margin-right:-.42em;color:var(--gold)}
+.lead p{margin:0 0 14px;color:#DCD3C7}
+.lead strong,.strong{display:block;font:italic 500 clamp(24px,5.5vw,30px)/1.3 var(--title);color:var(--gold2);margin-top:20px}
+/* Compte à rebours */
+.steps li.done-step::before{background:var(--gold)}
+.steps li.now{padding-top:2px}
+.steps li.now::before{width:21px;height:21px;left:1px;top:3px;background:var(--gold);box-shadow:0 0 0 6px rgba(205,168,107,.18)}
+.steps li.next::before{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(226,196,143,.12)}
+.steps .when{font:500 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.badge{display:inline-block;margin:0 0 6px 10px;padding:3px 10px;border-radius:999px;background:var(--gold);color:#17120A;font:500 12px var(--body);letter-spacing:.06em;vertical-align:middle}
+.steps li p{margin:2px 0 0}
+/* Listes simples */
+.bul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bul li{position:relative;padding-left:26px;color:#DCD3C7}
+.bul li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:var(--gold)}
+.bul li b{color:var(--text);font-weight:500}
+p.txt{color:#DCD3C7;margin:0 0 14px}
+/* Cartes */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.card .k{font:500 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:28px;font-style:italic;margin:6px 0 10px}
+.card p{margin:0;color:#DCD3C7;font-size:16px}
+.card.off{border-style:dashed;background:transparent}
+@media(max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
+.mood{display:grid;gap:14px}
+.box{margin-top:22px;border:1px solid var(--gold);border-radius:16px;padding:18px 20px;background:rgba(205,168,107,.06)}
+.box .k{font:500 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.box p{margin:0;color:#E9E0D2}
+/* Missions */
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.missions li{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px 14px;text-align:center}
+.missions .num{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:italic 500 34px var(--title);color:var(--gold2)}
+.missions p{margin:0;font-size:16px;line-height:1.45}
+@media(max-width:560px){.missions{grid-template-columns:minmax(0,1fr)}.missions li{display:flex;align-items:center;gap:16px;text-align:left;padding:16px}.missions .num{margin:0;flex:none;width:52px;height:52px;font-size:28px}}
+/* Formulaire : choix multiples */
+.yn{flex-wrap:wrap}
+.yn label{flex:1 1 auto;padding:12px 16px}
+.multi{display:grid;gap:10px}
+.multi label{display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer}
+.multi input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
+.formh{font:italic 500 26px var(--title);color:var(--gold2);margin:12px 0 -6px}
+.end p{color:#DCD3C7;margin:0 0 12px}
+.end .sign{font:italic 500 26px/1.3 var(--title);color:var(--text);margin-top:20px}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand" aria-label="CNNG Photography"><b>CNNG</b><span>PHOTOGRAPHY</span></div>
+  <img src="images/demande-oui.jpg" alt="" style="object-position:40% 30%">
+  <div class="wrap">
+    <div class="kick">Votre guide</div>
+    <h1>Votre demande en mariage avec CNNG</h1>
+  </div>
+</header>
+
+<main>
+<section class="lead" style="border-top:0;padding-top:24px">
+  <div class="wrap">
+    <p>Vous avez choisi de lui faire votre demande, et vous nous faites confiance pour ce moment. Merci.</p>
+    <p>Nous pensons ce moment de A à Z avec vous : l'idée, le lieu, le décor, le déroulé, jusqu'au « oui ».</p>
+    <strong>Votre seule mission : être là au bon moment. On s'occupe du reste.</strong>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Étape par étape</div>
+    <h2>Votre compte à rebours</h2>
+    <ol class="steps">
+      <li class="now"><div class="when">Maintenant <span class="badge">Vous êtes ici</span></div><p>L'acompte est reçu, votre date est réservée.</p></li>
+      <li class="next"><div class="when">Prochaine étape</div><p>Nos échanges. On fait le point sur vos réponses aux questions de ce guide, et on commence à imaginer votre moment.</p></li>
+      <li><div class="when">Ensuite</div><p>Le moodboard, le repérage du lieu et la coordination avec vos prestataires.</p></li>
+      <li><div class="when">J-7</div><p>Le règlement du solde, et on valide ensemble le déroulé final.</p></li>
+      <li><div class="when">J-3</div><p>La dernière vérification, avec la météo, l'horaire et le plan B si besoin.</p></li>
+      <li><div class="when">J-1</div><p>Un petit message pour vous rassurer. Préparez la bague.</p></li>
+      <li><div class="when">Jour J</div><p>Vous vivez le moment, nous le capturons.</p></li>
+      <li><div class="when">24 à 48 h après</div><p>2 à 3 photos en avant-première, à partager avec vos proches.</p></li>
+      <li><div class="when">Ensuite</div><p>Votre galerie complète, dans un délai défini ensemble.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Discrétion</div>
+    <h2>Garder le secret</h2>
+    <p class="txt">Votre partenaire pense venir à un shooting de couple, et c'en est vraiment un. On joue le jeu jusqu'au bout.</p>
+    <ul class="bul">
+      <li>Nous ne la contactons jamais directement.</li>
+      <li>Tout passe par vous, en toute discrétion.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">L'inspiration</div>
+    <h2>Les moodboards</h2>
+    <div class="mood">
+      <div class="card"><div class="k">Moodboard 1</div><h3>Le shooting de couple</h3><p>Vous pouvez le montrer à votre partenaire. C'est votre couverture.</p></div>
+      <div class="card off"><div class="k">Pas de moodboard</div><h3>La demande</h3><p>C'est une captation sur le vif, pour garder l'émotion telle qu'elle est.</p></div>
+      <div class="card"><div class="k">Moodboard 2</div><h3>Bague au doigt</h3><p>Les photos de couple, juste après le « oui ».</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Deux façons de faire</div>
+    <h2>Le shooting de couple</h2>
+    <div class="cards">
+      <div class="card"><h3>Le shooting complice</h3><p>Il est guidé par des petits jeux qu'on prépare ensemble en amont, pour un moment plus intime et plein de rires.</p></div>
+      <div class="card"><h3>Le shooting posé</h3><p>Le photographe vous guide pose par pose.</p></div>
+    </div>
+    <p class="txt" style="margin-top:18px">Vous pouvez aussi mélanger les deux.</p>
+    <span class="strong">Dans tous les cas, pas besoin de savoir poser. On vous guide du début à la fin.</span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Avant le jour J</div>
+    <h2>Le repérage</h2>
+    <p class="txt">Nous faisons le repérage du lieu, avec vous ou sans vous, selon vos disponibilités. C'est l'occasion de vous expliquer comment nous voyons le jour J : les emplacements, la lumière, le chemin jusqu'au décor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Le grand moment</div>
+    <h2>Le jour J</h2>
+    <ol class="steps">
+      <li><div class="when">D'abord</div><p>On commence par le vrai shooting de couple, pour que votre partenaire se détende.</p></li>
+      <li><div class="when">La surprise</div><p>En amont, on définit ensemble la stratégie pour passer vers le décor. Vous l'attendez à genoux quand elle ouvre les yeux.</p></li>
+      <li><div class="when">Après le « oui »</div><p>Vos photos de couple, bague au doigt.</p></li>
+    </ol>
+    <div class="box"><div class="k">Pour personnaliser le moment</div><p>Si vous le souhaitez : un discours, un mot, une musique, ou des photos de vous deux pour décorer le lieu (on peut même les intégrer dans un jeu).</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Après le jour J</div>
+    <h2>Vos photos</h2>
+    <ul class="bul">
+      <li><b>24 à 48 h après :</b> vous recevez 2 à 3 photos en avant-première, pour les partager avec vos proches.</li>
+      <li><b>Ensuite :</b> vous recevez votre galerie complète dans une galerie en ligne sécurisée, dans un délai que nous définissons ensemble.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">C'est tout</div>
+    <h2>Vos 3 seules missions</h2>
+    <ol class="missions">
+      <li><div class="num">1</div><p>Être à l'heure, avec votre partenaire.</p></li>
+      <li><div class="num">2</div><p>La bague.</p></li>
+      <li><div class="num">3</div><p>Nous prévenir si quelque chose change.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <div class="kick">Pour bien démarrer</div>
+    <h2>Quelques questions</h2>
+    <p class="intro">Vos réponses nous aident à préparer nos échanges. Elles nous arrivent directement sur WhatsApp.</p>
+    <form id="rep" novalidate>
+      <div class="f"><span class="lbl">Où en êtes-vous&nbsp;?</span>
+        <div class="multi">
+          <label><input type="checkbox" name="etat" value="La bague est prête">La bague est prête</label>
+          <label><input type="checkbox" name="etat" value="Le décor ou le brunch est réservé">Le décor ou le brunch est réservé</label>
+          <label><input type="checkbox" name="etat" value="Des proches sont au courant">Des proches sont au courant</label>
+          <label><input type="checkbox" name="etat" value="J'ai besoin de vous pour le reste">J'ai besoin de vous pour le reste</label>
+        </div></div>
+      <div class="f"><label for="presta">Vos prestataires sont-ils déjà réservés&nbsp;? Lesquels&nbsp;?</label><input type="text" id="presta" placeholder="Ex. décoratrice, brunch, fleuriste…"></div>
+      <div class="f"><span class="lbl">À quel moment de la journée souhaitez-vous faire votre demande&nbsp;?</span>
+        <div class="yn"><input type="radio" name="moment" id="moment0" value="Matin"><label for="moment0">Matin</label><input type="radio" name="moment" id="moment1" value="Midi"><label for="moment1">Midi</label><input type="radio" name="moment" id="moment2" value="Fin d'après-midi"><label for="moment2">Fin d'après-midi</label><input type="radio" name="moment" id="moment3" value="Coucher du soleil"><label for="moment3">Coucher du soleil</label><input type="radio" name="moment" id="moment4" value="Je ne sais pas encore, conseillez-moi"><label for="moment4">Je ne sais pas encore, conseillez-moi</label></div></div>
+      <div class="f"><span class="lbl">Votre partenaire a-t-elle déjà fait un shooting&nbsp;?</span><div class="yn"><input type="radio" name="deja" id="deja0" value="Oui"><label for="deja0">Oui</label><input type="radio" name="deja" id="deja1" value="Non"><label for="deja1">Non</label></div></div>
+      <div class="f"><span class="lbl">Est-elle à l'aise devant l'objectif&nbsp;?</span><div class="yn"><input type="radio" name="aise" id="aise0" value="Oui"><label for="aise0">Oui</label><input type="radio" name="aise" id="aise1" value="Un peu"><label for="aise1">Un peu</label><input type="radio" name="aise" id="aise2" value="Pas du tout"><label for="aise2">Pas du tout</label></div></div>
+      <div class="f"><span class="lbl">Quelle formule préférez-vous&nbsp;?</span><div class="yn"><input type="radio" name="formule" id="formule0" value="Complice"><label for="formule0">Complice</label><input type="radio" name="formule" id="formule1" value="Posée"><label for="formule1">Posée</label><input type="radio" name="formule" id="formule2" value="Un mélange des deux"><label for="formule2">Un mélange des deux</label><input type="radio" name="formule" id="formule3" value="Je ne sais pas encore"><label for="formule3">Je ne sais pas encore</label></div></div>
+      <div class="f"><span class="lbl">Des proches seront-ils présents&nbsp;?</span><div class="yn"><input type="radio" name="proches" id="proches0" value="Oui"><label for="proches0">Oui</label><input type="radio" name="proches" id="proches1" value="Non"><label for="proches1">Non</label><input type="radio" name="proches" id="proches2" value="Peut-être"><label for="proches2">Peut-être</label></div></div>
+      <div class="f"><label for="detail">Souhaitez-vous un discours, une musique ou un autre détail&nbsp;?</label><textarea id="detail"></textarea></div>
+      <div class="f"><label for="eviter">Y a-t-il quelque chose à éviter&nbsp;?</label><textarea id="eviter"></textarea></div>
+
+      <p class="formh">Vos photos et votre image</p>
+      <div class="f"><span class="lbl">Photos sur nos réseaux</span><div class="yn"><input type="radio" name="photos" id="photos0" value="Oui"><label for="photos0">Oui</label><input type="radio" name="photos" id="photos1" value="Non"><label for="photos1">Non</label></div></div>
+      <div class="f"><span class="lbl">Vidéos des coulisses</span><div class="yn"><input type="radio" name="videos" id="videos0" value="Oui"><label for="videos0">Oui</label><input type="radio" name="videos" id="videos1" value="Non"><label for="videos1">Non</label></div></div>
+      <div class="f"><span class="lbl">Identification sur nos réseaux</span><div class="yn"><input type="radio" name="ident" id="ident0" value="Oui"><label for="ident0">Oui</label><input type="radio" name="ident" id="ident1" value="Non"><label for="ident1">Non</label></div></div>
+      <div class="f"><span class="lbl">Recevoir nos offres</span><div class="yn"><input type="radio" name="offres" id="offres0" value="Oui, par email"><label for="offres0">Oui, par email</label><input type="radio" name="offres" id="offres1" value="Non"><label for="offres1">Non</label></div>
+        <div class="sub" id="subMail"><label for="email">Votre email</label><input type="email" id="email" autocomplete="email" placeholder="vous@exemple.com"></div></div>
+
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="btn">Envoyer mes réponses</button>
+      <p class="mention">Le message s'ouvre déjà rédigé dans WhatsApp, vous n'avez plus qu'à l'envoyer. Notre numéro : 0690 48 02 09.</p>
+      <div class="done" id="done"><p>Merci ! Si WhatsApp ne s'est pas ouvert :</p><a class="btn" id="again" href="#">Ouvrir WhatsApp</a></div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick">Bon à savoir</div>
+    <h2>Les petites règles</h2>
+    <ul class="bul">
+      <li>Le solde se règle 7 jours avant la séance.</li>
+      <li>Vos prestataires (décor, brunch…) : nous voyons ensemble leurs conditions en cas de pluie ou de report, pour que tout soit coordonné.</li>
+      <li>Le report est possible une fois, au moins une semaine avant.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="kick">Le mot de la fin</div>
+    <p style="margin-top:14px">Nous définirons ensemble chaque détail lors de nos échanges. Vous n'êtes pas seul : on est là à chaque étape.</p>
+    <p class="sign">À très vite,<br>L'équipe CNNG Photography</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">CNNG Photography · Photographe en Guadeloupe</div></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  document.querySelectorAll('input[name="offres"]').forEach(r => r.addEventListener("change", () => $("subMail").classList.toggle("on", val("offres") === "Oui, par email")));
+  let link = "";
+  $("rep").addEventListener("submit", e => {
+    e.preventDefault();
+    const err = $("err"); err.textContent = "";
+    if (!val("photos") || !val("videos") || !val("ident") || !val("offres")) { err.textContent = "Répondez aux quatre questions sur vos photos et votre image."; $("photos0").focus(); return; }
+    const mail = $("email").value.trim();
+    if (val("offres") === "Oui, par email" && !mail) { err.textContent = "Indiquez votre email pour recevoir nos offres."; $("email").focus(); return; }
+    const etat = [...document.querySelectorAll('input[name="etat"]:checked')].map(x => x.value).join(", ");
+    const t = id => $(id).value.trim();
+    const or = (v, d) => v || d;
+    const L = [
+      "Bonjour CNNG Photography ! Mes réponses pour ma demande en mariage :", "",
+      "• Où j'en suis : " + or(etat, "Rien de coché"),
+      "• Prestataires réservés : " + or(t("presta"), "Non précisé"),
+      "• Moment de la journée : " + or(val("moment"), "Non précisé"),
+      "• Elle a déjà fait un shooting : " + or(val("deja"), "Non précisé"),
+      "• À l'aise devant l'objectif : " + or(val("aise"), "Non précisé"),
+      "• Formule préférée : " + or(val("formule"), "Non précisé"),
+      "• Proches présents : " + or(val("proches"), "Non précisé"),
+      "• Discours, musique ou détail : " + or(t("detail"), "Rien de particulier"),
+      "• À éviter : " + or(t("eviter"), "Rien de particulier"),
+      "",
+      "Mes photos et mon image :",
+      "• Photos sur vos réseaux : " + val("photos"),
+      "• Vidéos des coulisses : " + val("videos"),
+      "• Identification sur vos réseaux : " + val("ident"),
+      "• Recevoir vos offres : " + (val("offres") === "Oui, par email" ? "Oui, par email (" + mail + ")" : "Non")
+    ];
+    link = "https://wa.me/590690480209?text=" + encodeURIComponent(L.join("\n"));
+    $("done").classList.add("on");
+    window.open(link, "_blank", "noopener");
+  });
+  $("again").addEventListener("click", e => { e.preventDefault(); if (link) window.open(link, "_blank", "noopener"); });
+})();
+</script>
+</body>
+</html>
