@@ -9,9 +9,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Souriez, c'est cadeau · CNNG Photography</title>
-<meta name="description" content="Jeu de fin d'année CNNG Photography : tente ta chance chaque jour jusqu'au 25 décembre. Des remises jusqu'à -30 % et un shooting solo à gagner.">
+<meta name="description" content="Jeu de fin d'année CNNG Photography : tente ta chance chaque jour jusqu'au 25 décembre. Bons d'achat, remises et un shooting solo à gagner.">
 <meta property="og:title" content="Souriez, c'est cadeau">
-<meta property="og:description" content="Tente ta chance chaque jour jusqu'au 25 décembre. Des remises jusqu'à -30 %… et un shooting solo à gagner !">
+<meta property="og:description" content="Tente ta chance chaque jour jusqu'au 25 décembre. Bons d'achat, remises… et un shooting solo à gagner !">
 <meta name="theme-color" content="#0A0908">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
       <h1>Souriez, c'est cadeau</h1>
       <div class="orn"><svg><use href="#star"/></svg></div>
       <p>Les fêtes, ce sont des retrouvailles, des rires partagés et des souvenirs qui restent. Cette année, on a eu envie de vous offrir un peu plus de sourires. Alors souriez : c'est peut-être votre jour de chance.</p>
-      <p class="sub">Tente ta chance chaque jour jusqu'au 25 décembre. Des remises jusqu'à -30 %… et un shooting solo à gagner !</p>
+      <p class="sub">Tente ta chance chaque jour jusqu'au 25 décembre. Bons d'achat, remises… et un shooting solo à gagner !</p>
     </section>
     <form id="form" novalidate>
       <div class="f"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" maxlength="40"></div>
@@ -181,7 +181,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
   <main id="before" class="state" hidden>
     <h1>Le jeu commence le 16 décembre !</h1>
     <div class="orn"><svg><use href="#star"/></svg></div>
-    <p>Souriez, c'est cadeau : des remises jusqu'à -30 %… et un shooting solo à gagner. Rendez-vous ici le 16 décembre.</p>
+    <p>Souriez, c'est cadeau : bons d'achat, remises… et un shooting solo à gagner. Rendez-vous ici le 16 décembre.</p>
     <a class="btn ghost" href="./?source=jeu#tarifs">Découvrir nos séances</a>
   </main>
 
@@ -286,11 +286,11 @@ form{display:grid;gap:16px;margin:30px 0 14px}
       if (!TEST) return { ok: false, erreur: "config" };
       // Démo du mode test, tant que le script Google n'est pas branché
       await wait(600);
-      const lots = { bon5: "Un bon d'achat de 5 €", remise20: "-20 % sur ta séance", remise30: "-30 % sur ta séance (cadeau de Noël)" };
+      const lots = { bon5: "Un bon d'achat de 5 €", bon10: "Un bon d'achat de 10 €", bon15: "Un bon d'achat de 15 €", remise20: "-20 % sur ta séance", remise30: "-30 % sur ta séance (cadeau de Noël)" };
       const r = Math.random();
-      let premier = r < .6 ? "aucun" : r < .92 ? "remise20" : "remise30", ticket = null;
+      let premier = r < .63 ? "aucun" : r < .83 ? "bon5" : r < .93 ? "bon10" : r < .98 ? "bon15" : "remise20", ticket = null;
       const f = params.get("force"); if (f && (f in lots || f === "aucun")) premier = f;
-      if (premier === "aucun") ticket = (params.get("ticket") === "gagne" || (!params.get("ticket") && Math.random() < 1/3)) ? "bon5" : "aucun";
+      if (premier === "aucun") ticket = (params.get("ticket") === "gagne" || (!params.get("ticket") && Math.random() < 1/4)) ? "bon5" : "aucun";
       const k = premier !== "aucun" ? premier : ticket === "bon5" ? "bon5" : "";
       return { ok: true, test: true, demo: true, premier, ticket, lot: k ? lots[k] : "", code: k ? "CNNG-TEST" : "" };
     }
@@ -342,7 +342,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
   });
 
   // ---------- L'appareil, la photo qui sort, le développement ----------
-  const SHORT = { bon5: "Bon d'achat de 5 €", remise20: "-20 % sur ta séance", remise30: "-30 % sur ta séance" };
+  const SHORT = { bon5: "Bon d'achat de 5 €", bon10: "Bon d'achat de 10 €", bon15: "Bon d'achat de 15 €", remise20: "-20 % sur ta séance", remise30: "-30 % sur ta séance" };
   async function run(r, prenom){
     const ov = $("ov"), cam = $("cam"), print = $("print"), pic = $("pic"), hw = $("hw"), slot = $("slot");
     ov.classList.add("on"); document.body.style.overflow = "hidden"; ov.scrollTop = 0;
