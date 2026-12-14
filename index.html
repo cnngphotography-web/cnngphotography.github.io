@@ -399,7 +399,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 <script>
 (() => {
   // Interrupteur : passer à true quand le jeu est validé
-  const JEU_ACTIF = true;
+  const JEU_ACTIF = false;
   if (!JEU_ACTIF) return;
   // 14–25 déc. : le jeu · 26 déc.–1er janv. : merci · dès le 2 janv. : rien (heure de Guadeloupe)
   const d = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
