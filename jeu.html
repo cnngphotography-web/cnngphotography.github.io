@@ -432,7 +432,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
            <p class="mail">Ton code t'a été envoyé par email. Pense à vérifier tes courriers indésirables.</p>`
         : `<h2>Presque !</h2>
            <p class="mail" style="font-size:17px">Pas de lot cette fois-ci.</p>`)
-      + `<div class="box"><p>Tu es inscrit(e) au grand tirage du 26 décembre</p>${gagne ? "" : "<p>Reviens demain pour retenter ta chance !</p>"}</div>
+      + `<div class="box"><p>Tu es inscrit(e) au grand tirage du 26 décembre</p>${gagne ? "<p>Reviens demain pour tenter de gagner un autre lot !</p><p style=\"font-size:13px;color:var(--muted)\">Attention : les lots ne sont pas cumulables, un seul code par séance.</p>" : "<p>Reviens demain pour retenter ta chance !</p>"}</div>
          <a class="btn" href="${seance}" data-track="jeu-decouvrir-seances">Découvrir nos séances</a>
          <p class="small" style="margin-top:16px"><a href="./" style="color:var(--muted)">Retour au site</a></p>`
       + (r.demo ? `<p class="small" style="color:#F08C7C">Démo du mode test : aucun email envoyé, rien n'est enregistré.</p>` : "");
