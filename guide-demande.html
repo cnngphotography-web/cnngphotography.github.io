@@ -126,6 +126,12 @@ p.txt{color:#DCD3C7;margin:0 0 14px}
 .multi{display:grid;gap:10px}
 .multi label{display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer}
 .multi input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
+.etat{display:grid;gap:10px}
+.etat .row{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.etat .row>span{font-size:16px}
+.etat .yn label{background:var(--bg)}
+.accord{margin-top:26px;padding-top:30px;border-top:1px solid var(--line)}
+.accord .formh{margin:8px 0 0;font-size:clamp(28px,6vw,36px)}
 .formh{font:italic 500 26px var(--title);color:var(--gold2);margin:12px 0 -6px}
 .end p{color:#DCD3C7;margin:0 0 12px}
 .end .sign{font:italic 500 26px/1.3 var(--title);color:var(--text);margin-top:20px}
@@ -257,27 +263,44 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     <h2>Quelques questions</h2>
     <p class="intro">Vos réponses nous aident à préparer nos échanges. Elles nous arrivent directement sur WhatsApp.</p>
     <form id="rep" novalidate>
-      <div class="f"><span class="lbl">Où en êtes-vous&nbsp;?</span>
-        <div class="multi">
-          <label><input type="checkbox" name="etat" value="La bague est prête">La bague est prête</label>
-          <label><input type="checkbox" name="etat" value="Le décor ou le brunch est réservé">Le décor ou le brunch est réservé</label>
-          <label><input type="checkbox" name="etat" value="Des proches sont au courant">Des proches sont au courant</label>
-          <label><input type="checkbox" name="etat" value="J'ai besoin de vous pour le reste">J'ai besoin de vous pour le reste</label>
+      <div class="f"><span class="lbl">1. Où en êtes-vous dans votre organisation&nbsp;?</span>
+        <div class="etat">
+          <div class="row"><span>Le lieu est choisi et confirmé</span><div class="yn"><input type="radio" name="e_lieu" id="e_lieu0" value="C'est fait"><label for="e_lieu0">C'est fait</label><input type="radio" name="e_lieu" id="e_lieu1" value="Pas encore"><label for="e_lieu1">Pas encore</label></div></div>
+          <div class="row"><span>Le repérage du lieu est fait</span><div class="yn"><input type="radio" name="e_reperage" id="e_reperage0" value="C'est fait"><label for="e_reperage0">C'est fait</label><input type="radio" name="e_reperage" id="e_reperage1" value="Pas encore"><label for="e_reperage1">Pas encore</label></div></div>
+          <div class="row"><span>La bague est prête</span><div class="yn"><input type="radio" name="e_bague" id="e_bague0" value="C'est fait"><label for="e_bague0">C'est fait</label><input type="radio" name="e_bague" id="e_bague1" value="Pas encore"><label for="e_bague1">Pas encore</label></div></div>
+          <div class="row"><span>Le décor ou les prestataires sont réservés</span><div class="yn"><input type="radio" name="e_deco" id="e_deco0" value="C'est fait"><label for="e_deco0">C'est fait</label><input type="radio" name="e_deco" id="e_deco1" value="Pas encore"><label for="e_deco1">Pas encore</label></div></div>
+          <div class="row"><span>Elle sait qu'elle vient à un shooting</span><div class="yn"><input type="radio" name="e_sait" id="e_sait0" value="C'est fait"><label for="e_sait0">C'est fait</label><input type="radio" name="e_sait" id="e_sait1" value="Pas encore"><label for="e_sait1">Pas encore</label></div></div>
         </div></div>
-      <div class="f"><label for="presta">Vos prestataires sont-ils déjà réservés&nbsp;? Lesquels&nbsp;?</label><input type="text" id="presta" placeholder="Ex. décoratrice, brunch, fleuriste…"></div>
-      <div class="f"><span class="lbl">À quel moment de la journée souhaitez-vous faire votre demande&nbsp;?</span>
-        <div class="yn"><input type="radio" name="moment" id="moment0" value="Matin"><label for="moment0">Matin</label><input type="radio" name="moment" id="moment1" value="Midi"><label for="moment1">Midi</label><input type="radio" name="moment" id="moment2" value="Fin d'après-midi"><label for="moment2">Fin d'après-midi</label><input type="radio" name="moment" id="moment3" value="Coucher du soleil"><label for="moment3">Coucher du soleil</label><input type="radio" name="moment" id="moment4" value="Je ne sais pas encore, conseillez-moi"><label for="moment4">Je ne sais pas encore, conseillez-moi</label></div></div>
-      <div class="f"><span class="lbl">Votre partenaire a-t-elle déjà fait un shooting&nbsp;?</span><div class="yn"><input type="radio" name="deja" id="deja0" value="Oui"><label for="deja0">Oui</label><input type="radio" name="deja" id="deja1" value="Non"><label for="deja1">Non</label></div></div>
-      <div class="f"><span class="lbl">Est-elle à l'aise devant l'objectif&nbsp;?</span><div class="yn"><input type="radio" name="aise" id="aise0" value="Oui"><label for="aise0">Oui</label><input type="radio" name="aise" id="aise1" value="Un peu"><label for="aise1">Un peu</label><input type="radio" name="aise" id="aise2" value="Pas du tout"><label for="aise2">Pas du tout</label></div></div>
-      <div class="f"><span class="lbl">Quelle formule préférez-vous&nbsp;?</span><div class="yn"><input type="radio" name="formule" id="formule0" value="Complice"><label for="formule0">Complice</label><input type="radio" name="formule" id="formule1" value="Posée"><label for="formule1">Posée</label><input type="radio" name="formule" id="formule2" value="Un mélange des deux"><label for="formule2">Un mélange des deux</label><input type="radio" name="formule" id="formule3" value="Je ne sais pas encore"><label for="formule3">Je ne sais pas encore</label></div></div>
-      <div class="f"><span class="lbl">Des proches seront-ils présents&nbsp;?</span><div class="yn"><input type="radio" name="proches" id="proches0" value="Oui"><label for="proches0">Oui</label><input type="radio" name="proches" id="proches1" value="Non"><label for="proches1">Non</label><input type="radio" name="proches" id="proches2" value="Peut-être"><label for="proches2">Peut-être</label></div></div>
-      <div class="f"><label for="detail">Souhaitez-vous un discours, une musique ou un autre détail&nbsp;?</label><textarea id="detail"></textarea></div>
-      <div class="f"><label for="eviter">Y a-t-il quelque chose à éviter&nbsp;?</label><textarea id="eviter"></textarea></div>
+      <div class="f"><label for="presta">Lesquels de vos prestataires sont déjà réservés&nbsp;?</label><input type="text" id="presta" placeholder="Ex. décoratrice, brunch, fleuriste…"></div>
+      <div class="f"><span class="lbl">2. À quel horaire souhaitez-vous faire votre demande&nbsp;?</span>
+        <div class="yn"><input type="radio" name="horaire" id="horaire0" value="Le matin (8 h – 10 h)"><label for="horaire0">Le matin (8 h – 10 h)</label><input type="radio" name="horaire" id="horaire1" value="En fin d'après-midi (15 h – 17 h)"><label for="horaire1">En fin d'après-midi (15 h – 17 h)</label><input type="radio" name="horaire" id="horaire2" value="Au coucher du soleil"><label for="horaire2">Au coucher du soleil</label><input type="radio" name="horaire" id="horaire3" value="Pas encore décidé"><label for="horaire3">Pas encore décidé</label></div></div>
+      <div class="f"><span class="lbl">3. Avez-vous déjà fait un shooting photo&nbsp;?</span>
+        <div class="etat"><div class="row"><span>Vous</span><div class="yn"><input type="radio" name="dejaLui" id="dejaLui0" value="Oui"><label for="dejaLui0">Oui</label><input type="radio" name="dejaLui" id="dejaLui1" value="Non"><label for="dejaLui1">Non</label></div></div><div class="row"><span>Votre partenaire</span><div class="yn"><input type="radio" name="dejaElle" id="dejaElle0" value="Oui"><label for="dejaElle0">Oui</label><input type="radio" name="dejaElle" id="dejaElle1" value="Non"><label for="dejaElle1">Non</label></div></div></div></div>
+      <div class="f"><span class="lbl">4. Quelle formule préférez-vous&nbsp;?</span><div class="yn"><input type="radio" name="formule" id="formule0" value="Complice"><label for="formule0">Complice</label><input type="radio" name="formule" id="formule1" value="Posée"><label for="formule1">Posée</label><input type="radio" name="formule" id="formule2" value="Un mélange des deux"><label for="formule2">Un mélange des deux</label><input type="radio" name="formule" id="formule3" value="Pas encore décidé"><label for="formule3">Pas encore décidé</label></div></div>
+      <div class="f"><span class="lbl">5. Quelle ambiance imaginez-vous&nbsp;?</span><div class="yn"><input type="radio" name="ambiance" id="ambiance0" value="Intime"><label for="ambiance0">Intime</label><input type="radio" name="ambiance" id="ambiance1" value="Romantique"><label for="ambiance1">Romantique</label><input type="radio" name="ambiance" id="ambiance2" value="Festive"><label for="ambiance2">Festive</label></div></div>
+      <div class="f"><span class="lbl">6. Des proches seront-ils présents&nbsp;?</span><div class="yn"><input type="radio" name="proches" id="proches0" value="Oui"><label for="proches0">Oui</label><input type="radio" name="proches" id="proches1" value="Non"><label for="proches1">Non</label><input type="radio" name="proches" id="proches2" value="Peut-être"><label for="proches2">Peut-être</label></div>
+        <div class="sub" id="subProches">
+          <span class="lbl">Quel sera leur rôle&nbsp;?</span>
+          <div class="multi">
+            <label><input type="radio" name="role" value="Ils découvrent la surprise en même temps qu'elle">Ils découvrent la surprise en même temps qu'elle</label>
+            <label><input type="radio" name="role" value="Ils sont cachés et apparaissent après le « oui »">Ils sont cachés et apparaissent après le «&nbsp;oui&nbsp;»</label>
+            <label><input type="radio" name="role" value="Ils m'aident à organiser">Ils m'aident à organiser</label>
+          </div>
+          <span class="lbl" style="margin-top:8px">Faut-il prévoir des photos avec eux&nbsp;?</span><div class="yn"><input type="radio" name="photosProches" id="photosProches0" value="Oui"><label for="photosProches0">Oui</label><input type="radio" name="photosProches" id="photosProches1" value="Non"><label for="photosProches1">Non</label></div>
+        </div></div>
+      <div class="f"><label for="detail">7. Avez-vous déjà pensé à un détail pour personnaliser le moment&nbsp;?</label><small>Un discours, une musique, des photos de vous deux…</small><textarea id="detail"></textarea></div>
+      <div class="f"><label for="eviter">8. Y a-t-il quelque chose qu'elle n'aimerait surtout pas&nbsp;?</label><textarea id="eviter"></textarea></div>
 
-      <p class="formh">Vos photos et votre image</p>
-      <div class="f"><span class="lbl">Photos sur nos réseaux</span><div class="yn"><input type="radio" name="photos" id="photos0" value="Oui"><label for="photos0">Oui</label><input type="radio" name="photos" id="photos1" value="Non"><label for="photos1">Non</label></div></div>
-      <div class="f"><span class="lbl">Vidéos des coulisses</span><div class="yn"><input type="radio" name="videos" id="videos0" value="Oui"><label for="videos0">Oui</label><input type="radio" name="videos" id="videos1" value="Non"><label for="videos1">Non</label></div></div>
-      <div class="f"><span class="lbl">Identification sur nos réseaux</span><div class="yn"><input type="radio" name="ident" id="ident0" value="Oui"><label for="ident0">Oui</label><input type="radio" name="ident" id="ident1" value="Non"><label for="ident1">Non</label></div></div>
+      <div class="accord">
+        <div class="kick">Votre accord</div>
+        <p class="formh">Vos photos et nos réseaux</p>
+        <p class="txt" style="margin:14px 0 0">Nous aimons montrer sur nos réseaux les moments vécus avec nos clients. Mais c'est vous qui décidez.</p>
+      </div>
+      <div class="f"><span class="lbl">Acceptez-vous que nous publiions vos photos sur nos réseaux&nbsp;?</span><div class="yn"><input type="radio" name="photos" id="photos0" value="Oui"><label for="photos0">Oui</label><input type="radio" name="photos" id="photos1" value="Non"><label for="photos1">Non</label></div></div>
+      <div class="f"><span class="lbl">Acceptez-vous que nous publiions des vidéos des coulisses de votre séance&nbsp;?</span><div class="yn"><input type="radio" name="videos" id="videos0" value="Oui"><label for="videos0">Oui</label><input type="radio" name="videos" id="videos1" value="Non"><label for="videos1">Non</label></div></div>
+      <div class="f"><span class="lbl">Souhaitez-vous être identifiés&nbsp;?</span><div class="yn"><input type="radio" name="ident" id="ident0" value="Oui"><label for="ident0">Oui</label><input type="radio" name="ident" id="ident1" value="Non"><label for="ident1">Non</label></div>
+        <div class="sub" id="subIdent"><label for="compte">Votre compte Instagram ou TikTok</label><input type="text" id="compte" placeholder="@votrecompte"></div></div>
+      <div class="f"><label for="precision">Une précision (facultatif)</label><textarea id="precision"></textarea></div>
       <div class="f"><span class="lbl">Recevoir nos offres</span><div class="yn"><input type="radio" name="offres" id="offres0" value="Oui, par email"><label for="offres0">Oui, par email</label><input type="radio" name="offres" id="offres1" value="Non"><label for="offres1">Non</label></div>
         <div class="sub" id="subMail"><label for="email">Votre email</label><input type="email" id="email" autocomplete="email" placeholder="vous@exemple.com"></div></div>
 
@@ -316,35 +339,44 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
 (() => {
   const $ = id => document.getElementById(id);
   const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
-  document.querySelectorAll('input[name="offres"]').forEach(r => r.addEventListener("change", () => $("subMail").classList.toggle("on", val("offres") === "Oui, par email")));
+  const tog = (n, id, ok) => document.querySelectorAll(`input[name="${n}"]`).forEach(r => r.addEventListener("change", () => $(id).classList.toggle("on", ok(val(n)))));
+  tog("offres", "subMail", v => v === "Oui, par email");
+  tog("proches", "subProches", v => v === "Oui" || v === "Peut-être");
+  tog("ident", "subIdent", v => v === "Oui");
   let link = "";
   $("rep").addEventListener("submit", e => {
     e.preventDefault();
     const err = $("err"); err.textContent = "";
-    if (!val("photos") || !val("videos") || !val("ident") || !val("offres")) { err.textContent = "Répondez aux quatre questions sur vos photos et votre image."; $("photos0").focus(); return; }
+    if (!val("photos") || !val("videos") || !val("ident") || !val("offres")) { err.textContent = "Répondez aux questions sur vos photos et nos réseaux."; $("photos0").focus(); return; }
     const mail = $("email").value.trim();
     if (val("offres") === "Oui, par email" && !mail) { err.textContent = "Indiquez votre email pour recevoir nos offres."; $("email").focus(); return; }
-    const etat = [...document.querySelectorAll('input[name="etat"]:checked')].map(x => x.value).join(", ");
     const t = id => $(id).value.trim();
     const or = (v, d) => v || d;
+    const NP = "Non précisé";
+    const etapes = [["e_lieu","Le lieu"],["e_reperage","Le repérage"],["e_bague","La bague"],["e_deco","Le décor / les prestataires"],["e_sait","Elle sait qu'elle vient à un shooting"]];
     const L = [
       "Bonjour CNNG Photography ! Mes réponses pour ma demande en mariage :", "",
-      "• Où j'en suis : " + or(etat, "Rien de coché"),
-      "• Prestataires réservés : " + or(t("presta"), "Non précisé"),
-      "• Moment de la journée : " + or(val("moment"), "Non précisé"),
-      "• Elle a déjà fait un shooting : " + or(val("deja"), "Non précisé"),
-      "• À l'aise devant l'objectif : " + or(val("aise"), "Non précisé"),
-      "• Formule préférée : " + or(val("formule"), "Non précisé"),
-      "• Proches présents : " + or(val("proches"), "Non précisé"),
-      "• Discours, musique ou détail : " + or(t("detail"), "Rien de particulier"),
-      "• À éviter : " + or(t("eviter"), "Rien de particulier"),
-      "",
-      "Mes photos et mon image :",
-      "• Photos sur vos réseaux : " + val("photos"),
-      "• Vidéos des coulisses : " + val("videos"),
-      "• Identification sur vos réseaux : " + val("ident"),
-      "• Recevoir vos offres : " + (val("offres") === "Oui, par email" ? "Oui, par email (" + mail + ")" : "Non")
+      "Où j'en suis :",
+      ...etapes.map(([n, l]) => "• " + l + " : " + or(val(n), NP)),
+      "• Prestataires réservés : " + or(t("presta"), NP), "",
+      "• Horaire : " + or(val("horaire"), NP),
+      "• Déjà fait un shooting : moi " + or(val("dejaLui"), NP).toLowerCase() + ", elle " + or(val("dejaElle"), NP).toLowerCase(),
+      "• Formule : " + or(val("formule"), NP),
+      "• Ambiance : " + or(val("ambiance"), NP),
+      "• Proches présents : " + or(val("proches"), NP)
     ];
+    if (val("proches") === "Oui" || val("proches") === "Peut-être") {
+      L.push("  – Leur rôle : " + or(val("role"), NP));
+      L.push("  – Photos avec eux : " + or(val("photosProches"), NP));
+    }
+    L.push("• Détail pour personnaliser : " + or(t("detail"), "Rien de particulier"));
+    L.push("• Ce qu'elle n'aimerait surtout pas : " + or(t("eviter"), "Rien de particulier"));
+    L.push("", "Mes photos et vos réseaux :");
+    L.push("• Photos sur vos réseaux : " + val("photos"));
+    L.push("• Vidéos des coulisses : " + val("videos"));
+    L.push("• Identification : " + (val("ident") === "Oui" ? "Oui" + (t("compte") ? " (" + t("compte") + ")" : "") : "Non"));
+    if (t("precision")) L.push("• Précision : " + t("precision"));
+    L.push("• Recevoir vos offres : " + (val("offres") === "Oui, par email" ? "Oui, par email (" + mail + ")" : "Non"));
     link = "https://wa.me/590690480209?text=" + encodeURIComponent(L.join("\n"));
     $("done").classList.add("on");
     window.open(link, "_blank", "noopener");
