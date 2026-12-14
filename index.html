@@ -404,7 +404,7 @@ body.onhero .help{opacity:0;pointer-events:none}
   // 14–25 déc. : le jeu · 26 déc.–1er janv. : merci · dès le 2 janv. : rien (heure de Guadeloupe)
   const d = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
   const p = document.getElementById("promo");
-  if (d >= "2026-12-14" && d <= "2026-12-25") {
+  if (d >= "2026-12-16" && d <= "2026-12-25") {
     p.href = "jeu.html"; p.innerHTML = "<span><b>Souriez, c'est cadeau</b> : tente ta chance chaque jour jusqu'au 25 décembre</span>";
     p.setAttribute("data-goatcounter-click", "bandeau-jeu"); p.hidden = false;
   } else if (d >= "2026-12-26" && d <= "2027-01-01") {
