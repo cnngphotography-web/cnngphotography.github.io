@@ -24,3 +24,14 @@ const PRESTATIONS = [
 ];
 const OPTIONS = [["Séance en studio",55],["Heure supplémentaire",60]];
 const SUR_DEVIS = ["Photos supplémentaires","Photos non retouchées","Création de contenu","Vidéaste","Appareil photo instantané","Déplacement","Tirages photo","Album","Cadre"];
+
+/* SUIVI DES DEMANDES : chaque clic sur « WhatsApp » ou « E-mail » d'un formulaire est noté
+   dans le tableau Google (onglet « Demandes »), avec une alerte par e-mail. */
+const SUIVI_URL = "https://script.google.com/macros/s/AKfycbwD2aQGvXZ-Rp08_VcIW6AsAY51RZeLkZCOlEIXuAZR2ygNYvqL1BQ-IWWMZaPxLnIJzA/exec";
+function noterDemande(d){
+  try {
+    const tel = d.tel || (document.getElementById("tel") || {}).value || "";
+    fetch(SUIVI_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: "demande", canal: d.canal === "wa" ? "WhatsApp" : "E-mail", sujet: d.sujet || document.title, prenom: d.prenom || "", tel, message: String(d.message || "").slice(0, 3000), conv: window.CNNG_CONV || "", page: location.pathname }) }).catch(() => {});
+  } catch(e) {}
+}

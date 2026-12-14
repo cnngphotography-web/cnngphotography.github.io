@@ -489,6 +489,7 @@ footer a{color:var(--muted)}
     const url = via === "wa"
       ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
       : `mailto:${EMAIL}?subject=${encodeURIComponent("Demande en mariage – devis")}&body=${encodeURIComponent(text)}`;
+    if (typeof noterDemande === "function") noterDemande({ canal: via, message: text });
     track("demande-devis-envoye-" + via, "Devis demande envoyé");
     form.style.display = "none"; $("sent").classList.add("on");
     if (via === "wa") window.open(url, "_blank", "noopener"); else location.href = url;

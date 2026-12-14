@@ -624,7 +624,8 @@ const calOpen = o => { $("#cal").hidden = !o; $("#pick").setAttribute("aria-expa
 const pickLabel = () => { const b = $("#pick"); if (!b) return; b.classList.toggle("set", !!slot.d);
   b.textContent = slot.d === "autre" ? "Autre date (précise-la plus bas)" : slot.d ? new Date(slot.d + "T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"") + (slot.h ? " à " + slot.h : " · choisis l’heure") : "Choisir un jour et une heure"; };
 const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
-  ${datePh ? `<div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div>` : ""}</div>
+  <div class="f"><label for="cTel">Ton numéro *</label><input id="cTel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div></div>
+  ${datePh ? `<div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div>` : ""}
   <div class="f"><label for="cPrec">Une précision ?</label><textarea id="cPrec" placeholder="Lieu, ambiance, nombre de personnes, une question…"></textarea></div>`;
 const sendBar = withTot => `<p class="small">Ton message s’ouvre déjà rédigé, tu n’as plus qu’à l’envoyer.</p><div class="sfoot">${withTot ? `<div class="tot" aria-live="polite">Prix estimé <b id="tot"></b><span id="aco"></span></div>` : ""}<p class="err" id="cErr" role="alert"></p><div class="send"><a class="btn wa" id="goWa" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="btn gold" id="goMail" href="#">E-mail</a></div>
   <p class="small" id="mailNote" hidden></p></div>`;
@@ -634,18 +635,20 @@ const fmtD = v => v ? new Date(v + "T12:00").toLocaleDateString("fr-FR",{weekday
 let lastText = "";
 function wire(subject, lines, tag, label){
   const build = () => {
-    const L = lines().filter(Boolean);
+    const L = lines().filter(Boolean); if (val("cTel")) L.push(`• Mon numéro : ${val("cTel")}`);
     const text = `Bonjour CNNG Photography !\n\n${L.join("\n")}\n\nMerci !`;
     $("#goWa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     $("#goMail").href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(text)}`;
     lastText = text;
   };
-  sheet.oninput = () => { if (val("cPre")) $("#cErr").textContent = ""; build(); }; sheet.onchange = build; build();
+  sheet.oninput = () => { if (val("cPre") && val("cTel")) $("#cErr").textContent = ""; build(); }; sheet.onchange = build; build();
   sheet.onclick = e => {
     if (slotClicks(e)) return;
     const b = e.target.closest("#goWa,#goMail"); if (!b) return;
     if (!val("cPre")){ e.preventDefault(); $("#cErr").textContent = "Indique ton prénom pour que l’on sache à qui répondre."; $("#cPre").focus(); return; }
+    if (val("cTel").replace(/\D/g, "").length < 9){ e.preventDefault(); $("#cErr").textContent = "Indique ton numéro pour que l’on puisse te recontacter."; $("#cTel").focus(); return; }
     $("#cErr").textContent = ""; track((b.id === "goWa" ? "whatsapp-" : "email-") + tag, label);
+    build(); if (typeof noterDemande === "function") noterDemande({ canal: b.id === "goWa" ? "wa" : "mail", sujet: subject(), prenom: val("cPre"), tel: val("cTel"), message: lastText });
     if (b.id === "goMail"){
       const note = $("#mailNote");
       const show = ok => { note.hidden = false; note.textContent = (ok ? "Ton message est aussi copié. " : "") + "Si ta messagerie ne s’ouvre pas, colle-le dans un e-mail à " + EMAIL + "."; };
@@ -1038,7 +1041,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   const $ = id => document.getElementById(id), cb = $("cb"), log = $("cbLog"), chips = $("cbChips");
   const t = (p, n) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: p, title: n || p, event: true }); } catch(e) {} };
   const API = "https://script.google.com/macros/s/AKfycbwD2aQGvXZ-Rp08_VcIW6AsAY51RZeLkZCOlEIXuAZR2ygNYvqL1BQ-IWWMZaPxLnIJzA/exec";
-  const conv = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const conv = Math.random().toString(36).slice(2, 8).toUpperCase(); window.CNNG_CONV = conv;
   const note = (q, r) => { try { fetch(API, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "chat", id: conv, q, r, page: location.pathname }) }).catch(() => {}); } catch(e) {} };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const PR = id => (typeof PRESTATIONS !== "undefined" ? PRESTATIONS.find(p => p.id === id) : null);
@@ -1084,6 +1087,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     mariage: "Les moments importants de votre journée, capturés sans que vous ayez à y penser.",
     ceremonie: "Les moments importants de la cérémonie, capturés sans que vous ayez à y penser."
   };
+  const pid = () => P.occ === "moi" ? "portrait" : P.occ;   // l'occasion « Pour moi » = séance portrait
   const formule = () => {
     switch (P.occ) {
       case "grossesse": return P.lieu === "En studio" ? 1 : 0;
@@ -1121,11 +1125,11 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     await dit([TXT[e]()]); poser();
   }
   async function reco(){
-    const fi = formule(), p = PR(P.occ);
-    const lignes = [RASSURE[P.prio], "Pour ton projet, je te conseille : " + nomF(P.occ, fi) + ", " + prixF(P.occ, fi) + ".", BENEF[P.occ]];
+    const fi = formule();
+    const lignes = [RASSURE[P.prio], "Pour ton projet, je te conseille : " + nomF(pid(), fi) + ", " + prixF(pid(), fi) + ".", BENEF[P.occ]];
     if (P.occ === "demande" && fi === 1) lignes.push("Avec cette formule, on s'occupe aussi de la surprise : le repérage, la mise en scène et la coordination.");
     lignes.push(P.quand === "Ce mois-ci" ? "Pour ce mois-ci, réserve vite : les créneaux partent rapidement." : "Tu peux déjà bloquer ta date : il te suffit d'envoyer ta demande, on te répond sous 48 h.");
-    note(resume(), "conseil : " + nomF(P.occ, fi)); t("chat-conseil-" + P.occ, "Chat : conseil " + P.occ);
+    note(resume(), "conseil : " + nomF(pid(), fi)); t("chat-conseil-" + P.occ, "Chat : conseil " + P.occ);
     await dit(lignes);
     etape = "fin";
     actions(["reserver", "rappel"]);
@@ -1181,7 +1185,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     setTimeout(() => { const pr = document.getElementById("cPrec"); if (pr && !pr.value) pr.value = resume() + " (via le chat)"; }, 120);
   };
   const ACT = {
-    reserver: { l: "Je réserve ma séance", f: () => { note(resume(), "formulaire ouvert"); fermer(); const p = PR(P.occ); if (p && typeof openPresta === "function") { openPresta(p, formule()); ouvrirForm(); } else if (typeof popPick === "function") { popPick(); popOpen(); } } },
+    reserver: { l: "Je réserve ma séance", f: () => { note(resume(), "formulaire ouvert"); fermer(); const p = PR(pid()); if (p && typeof openPresta === "function") { openPresta(p, formule()); ouvrirForm(); } else if (typeof popPick === "function") { popPick(); popOpen(); } } },
     offrir:   { l: "J'offre une séance", f: () => { note("carte cadeau", "formulaire ouvert"); fermer(); if (typeof openCadeau === "function") openCadeau(); } },
     devispro: { l: "Je demande mon devis", f: () => { note("événement pro", "formulaire ouvert"); fermer(); if (typeof openPro === "function") openPro(); } },
     rappel:   { l: "Je préfère être rappelé(e)", f: () => demanderContact() },
@@ -1264,7 +1268,8 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     if (s && (!k || k === "prix")) {
       // La personne parle d'une séance : on enchaîne sur la découverte de son projet
       note(txt, "séance citée : " + s.id); occupe = false;
-      if (PR(s.id) && DETAIL[s.id] && etape === "occ") { P.occ = s.id; await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Je te pose 3 petites questions pour te conseiller la bonne formule."]); return suite("det"); }
+      const occ = s.id === "portrait" ? "moi" : s.id;
+      if (DETAIL[occ] && etape === "occ") { P.occ = occ; await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Je te pose 3 petites questions pour te conseiller la bonne formule."]); return suite("det"); }
       await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Tu vois toutes les formules sur la page Tarifs."]); return apresQuestion();
     }
     if (k === "salut") { note(txt, "salut"); occupe = false; await dit(["Bonjour ! Dis-moi, c'est pour quel projet ?"]); etape = "occ"; return poser(); }
@@ -1287,6 +1292,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   if (/[?&]chat=1/.test(location.search)) setTimeout(ouvrir, 300);
 })();
 </script>
+
 
 
 
