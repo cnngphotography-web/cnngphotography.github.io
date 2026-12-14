@@ -25,13 +25,43 @@ const PRESTATIONS = [
 const OPTIONS = [["Séance en studio",55],["Heure supplémentaire",60]];
 const SUR_DEVIS = ["Photos supplémentaires","Photos non retouchées","Création de contenu","Vidéaste","Appareil photo instantané","Déplacement","Tirages photo","Album","Cadre"];
 
-/* SUIVI DES DEMANDES : chaque clic sur « WhatsApp » ou « E-mail » d'un formulaire est noté
-   dans le tableau Google (onglet « Demandes »), avec une alerte par e-mail. */
+
+/* DEMANDES : le bouton « Envoyer ma demande » enregistre la demande dans le tableau Google
+   (onglet « Demandes ») et prévient CNNG par e-mail. Ensuite, la personne peut continuer sur WhatsApp. */
 const SUIVI_URL = "https://script.google.com/macros/s/AKfycbwD2aQGvXZ-Rp08_VcIW6AsAY51RZeLkZCOlEIXuAZR2ygNYvqL1BQ-IWWMZaPxLnIJzA/exec";
-function noterDemande(d){
+const lienWhatsApp = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const lienEmail = (sujet, text) => `mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(text)}`;
+function suiviDemande(ref, canal){
+  try { fetch(SUIVI_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "suivi", ref, canal }) }).catch(() => {}); } catch(e) {}
+}
+// o = { message, sujet, prenom, tel, box (où afficher la réponse), bouton, classeWa, avant (fonction appelée si c'est bon) }
+async function envoyerDemande(o){
+  const e = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
+  if (o.bouton) { o.bouton.disabled = true; o.bouton.dataset.txt = o.bouton.textContent; o.bouton.textContent = "Envoi en cours…"; }
+  let ok = false;
   try {
-    const tel = d.tel || (document.getElementById("tel") || {}).value || "";
-    fetch(SUIVI_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ type: "demande", canal: d.canal === "wa" ? "WhatsApp" : "E-mail", sujet: d.sujet || document.title, prenom: d.prenom || "", tel, message: String(d.message || "").slice(0, 3000), conv: window.CNNG_CONV || "", page: location.pathname }) }).catch(() => {});
-  } catch(e) {}
+    const r = await fetch(SUIVI_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: "demande", ref, canal: "Formulaire", sujet: o.sujet || document.title, prenom: o.prenom || "", tel: o.tel || "", message: String(o.message || "").slice(0, 3000), conv: window.CNNG_CONV || "", page: location.pathname }) });
+    const j = await r.json(); ok = !!(j && j.ok);
+  } catch(err) { ok = false; }
+  if (o.bouton) { o.bouton.disabled = false; o.bouton.textContent = o.bouton.dataset.txt; }
+  const texteWa = o.message + "\n\n(Réf. de ma demande : " + ref + ")";
+  if (ok) {
+    if (o.avant) o.avant();
+    o.box.innerHTML = `<h3>Merci${o.prenom ? " " + e(o.prenom) : ""} !</h3>
+      <p>Ta demande est bien reçue. On te recontacte sous 48 h${o.tel ? " au " + e(o.tel) : ""}.</p>
+      <p style="margin-top:18px">Envie d'échanger plus vite ? Envoie-nous aussi ton message sur WhatsApp : tu pourras nous montrer tes idées, et on te répond directement.</p>
+      <a class="${o.classeWa || "btn"}" id="suiteWa" href="${lienWhatsApp(texteWa)}" target="_blank" rel="noopener" style="width:100%;margin-top:8px">Continuer sur WhatsApp</a>`;
+    o.box.querySelector("#suiteWa").addEventListener("click", () => suiviDemande(ref, "Formulaire + WhatsApp"));
+    o.box.hidden = false; o.box.classList.add("on");
+    o.box.scrollIntoView({ behavior: "smooth", block: "center" });
+    return true;
+  }
+  // Pas de connexion au tableau : on propose l'envoi direct, comme avant
+  const err = o.erreur || o.box;
+  err.hidden = false;
+  err.innerHTML = `<p>Oups, ta demande n'a pas pu être enregistrée (connexion). Envoie-la directement :</p>
+    <div class="send" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"><a class="${o.classeWa || "btn"}" href="${lienWhatsApp(o.message)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="${lienEmail(o.sujet || document.title, o.message)}">E-mail</a></div>`;
+  return false;
 }

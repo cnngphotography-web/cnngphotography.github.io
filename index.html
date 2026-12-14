@@ -330,6 +330,7 @@ footer .soc a{background:var(--bg2)}
 .sheet .btn{width:100%}
 .send{display:grid;gap:10px}
 .wa{background:#1F7A4D;color:#fff}.wa:hover{background:#25925C}
+.sentbox{text-align:center;padding:8px 0 4px}.sentbox h3{font-size:30px;margin:0 0 6px}.sentbox p{margin:0;color:var(--text);font-weight:300}
 .err{color:#F09A8F;font-size:14px;margin:0;min-height:1em}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .small{font-size:13px;color:var(--muted);text-align:center;margin:0}
@@ -434,7 +435,7 @@ body.onhero .help{opacity:0;pointer-events:none}
   <div class="wrap">
     <small>Photographe en Guadeloupe · @cnng_photography</small>
     <h1>Un moment à vivre. Un souvenir à garder.</h1>
-    <p>Tous nos tarifs, en toute transparence. Touche une prestation, compose ta séance, vois ton prix et envoie ta demande par e-mail ou WhatsApp.</p>
+    <p>Tous nos tarifs, en toute transparence. Touche une prestation, compose ta séance, vois ton prix et envoie ta demande en 1 minute.</p>
     <div class="cta"><button type="button" class="btn gold" data-choose="haut">Réserver ma séance</button><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div>
   </div>
 </section>
@@ -498,7 +499,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 <section id="comment"><div class="wrap">
   <div class="head"><div><h2>Comment ça se passe</h2></div></div>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>J’envoie ma demande</h3><p>Sur WhatsApp ou par e-mail, déjà rédigée en 1 minute.</p></div></div>
+    <div class="step"><div class="n">1</div><div><h3>J’envoie ma demande</h3><p>En 1 minute, directement depuis le site.</p></div></div>
     <div class="step"><div class="n">2</div><div><h3>Je reçois mon devis</h3><p>Une proposition sur mesure sous 48 h, sans engagement.</p></div></div>
     <div class="step"><div class="n">3</div><div><h3>Je réserve ma date</h3><p>Ta date est bloquée dès l’acompte de 30 %.</p></div></div>
   </div>
@@ -627,8 +628,8 @@ const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">T
   <div class="f"><label for="cTel">Ton numéro *</label><input id="cTel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div></div>
   ${datePh ? `<div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div>` : ""}
   <div class="f"><label for="cPrec">Une précision ?</label><textarea id="cPrec" placeholder="Lieu, ambiance, nombre de personnes, une question…"></textarea></div>`;
-const sendBar = withTot => `<p class="small">Ton message s’ouvre déjà rédigé, tu n’as plus qu’à l’envoyer.</p><div class="sfoot">${withTot ? `<div class="tot" aria-live="polite">Prix estimé <b id="tot"></b><span id="aco"></span></div>` : ""}<p class="err" id="cErr" role="alert"></p><div class="send"><a class="btn wa" id="goWa" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="btn gold" id="goMail" href="#">E-mail</a></div>
-  <p class="small" id="mailNote" hidden></p></div>`;
+const sendBar = withTot => `<p class="small">Ta demande nous arrive directement : on te répond sous 48 h.</p><div class="sfoot">${withTot ? `<div class="tot" aria-live="polite">Prix estimé <b id="tot"></b><span id="aco"></span></div>` : ""}<p class="err" id="cErr" role="alert"></p><div class="send" id="sendRow" style="grid-template-columns:1fr"><button type="button" class="btn gold" id="goSend">Envoyer ma demande</button></div>
+  <div class="sentbox" id="sentBox" hidden></div></div>`;
 const sendBtns = sendBar(false);
 const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
 const fmtD = v => v ? new Date(v + "T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : "";
@@ -637,23 +638,17 @@ function wire(subject, lines, tag, label){
   const build = () => {
     const L = lines().filter(Boolean); if (val("cTel")) L.push(`• Mon numéro : ${val("cTel")}`);
     const text = `Bonjour CNNG Photography !\n\n${L.join("\n")}\n\nMerci !`;
-    $("#goWa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-    $("#goMail").href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(text)}`;
     lastText = text;
   };
   sheet.oninput = () => { if (val("cPre") && val("cTel")) $("#cErr").textContent = ""; build(); }; sheet.onchange = build; build();
   sheet.onclick = e => {
     if (slotClicks(e)) return;
-    const b = e.target.closest("#goWa,#goMail"); if (!b) return;
-    if (!val("cPre")){ e.preventDefault(); $("#cErr").textContent = "Indique ton prénom pour que l’on sache à qui répondre."; $("#cPre").focus(); return; }
-    if (val("cTel").replace(/\D/g, "").length < 9){ e.preventDefault(); $("#cErr").textContent = "Indique ton numéro pour que l’on puisse te recontacter."; $("#cTel").focus(); return; }
-    $("#cErr").textContent = ""; track((b.id === "goWa" ? "whatsapp-" : "email-") + tag, label);
-    build(); if (typeof noterDemande === "function") noterDemande({ canal: b.id === "goWa" ? "wa" : "mail", sujet: subject(), prenom: val("cPre"), tel: val("cTel"), message: lastText });
-    if (b.id === "goMail"){
-      const note = $("#mailNote");
-      const show = ok => { note.hidden = false; note.textContent = (ok ? "Ton message est aussi copié. " : "") + "Si ta messagerie ne s’ouvre pas, colle-le dans un e-mail à " + EMAIL + "."; };
-      try { navigator.clipboard.writeText(lastText).then(() => show(true), () => show(false)); } catch(err){ show(false); }
-    }
+    const b = e.target.closest("#goSend"); if (!b || b.disabled) return;
+    if (!val("cPre")){ $("#cErr").textContent = "Indique ton prénom pour que l’on sache à qui répondre."; $("#cPre").focus(); return; }
+    if (val("cTel").replace(/\D/g, "").length < 9){ $("#cErr").textContent = "Indique ton numéro pour que l’on puisse te recontacter."; $("#cTel").focus(); return; }
+    $("#cErr").textContent = ""; build(); track("demande-" + tag, label);
+    envoyerDemande({ message: lastText, sujet: subject(), prenom: val("cPre"), tel: val("cTel"), box: $("#sentBox"), bouton: b, classeWa: "btn wa",
+      avant: () => { const sb = sheet.querySelector(".sh-b"), box = $("#sentBox"); if (!sb) return; sb.appendChild(box); [...sb.children].forEach(c => { if (c !== box) c.remove(); }); sheet.scrollTop = 0; } });
   };
 }
 
@@ -705,7 +700,7 @@ function openCadeau(){
     val("cPrec") ? `• Précision : ${val("cPrec")}` : ""], "carte-cadeau", "Carte cadeau");
 }
 function openPro(){
-  open(head("images/aea2.jpg", "Votre événement") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
+  open(head("images/aea2.jpg", "Votre événement") + `<p class="small" style="text-align:left">Quelques infos, et on te prépare ton devis.</p>
     <div class="f"><label for="pS">Structure ou entreprise</label><input id="pS" autocomplete="organization" placeholder="Nom de ta structure"></div>
     <div class="f"><label for="pT">Type d’événement</label><select id="pT"><option>Concours de beauté</option><option>Gala ou spectacle</option><option>Conférence ou séminaire</option><option>After work ou soirée</option><option>Lieu, villa ou hôtel</option><option>Lancement de marque</option><option>Autre</option></select></div>
     <div class="f"><label for="pL">Lieu et durée</label><input id="pL" placeholder="Ex. Le Gosier, 19h-23h"></div>
@@ -720,7 +715,7 @@ function openPro(){
 }
 
 function openImmo(){
-  open(head("images/immo-villa.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et ton message s’ouvre déjà rédigé.</p>
+  open(head("images/immo-villa.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et on te prépare ton devis.</p>
     <div class="f"><label for="iT">Type de bien</label><select id="iT"><option>Location saisonnière</option><option>Maison à vendre</option><option>Appartement à vendre</option><option>Hôtel ou gîte</option><option>Local professionnel</option><option>Autre</option></select></div>
     <div class="f"><label for="iL">Commune et surface</label><input id="iL" placeholder="Ex. Sainte-Anne, villa 4 chambres"></div>
     ${contact("Date souhaitée")}${sendBtns}</div>`);

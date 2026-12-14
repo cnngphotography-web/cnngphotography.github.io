@@ -368,9 +368,8 @@ footer a{color:var(--muted)}
       <div class="f"><label for="tel">Votre téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div>
       <div class="f"><label for="msg">Votre événement en quelques mots <small>(facultatif)</small></label><textarea id="msg" placeholder="Le programme, les temps forts, vos attentes…"></textarea></div>
       <p class="err" id="err" role="alert"></p>
-      <div class="send">
-        <button type="submit" class="btn" data-via="wa">Envoyer sur WhatsApp</button>
-        <button type="submit" class="btn ghost" data-via="mail">Envoyer par email</button>
+      <div class="send" style="grid-template-columns:minmax(0,1fr)">
+        <button type="submit" class="btn" data-via="form">Envoyer ma demande</button>
       </div>
     </form>
     <div class="sent" id="sent"><h3>Merci !</h3><p>Votre message est prêt dans WhatsApp ou votre messagerie : il ne reste qu'à appuyer sur Envoyer.</p><button type="button" class="btn ghost" id="back">Fermer</button></div>
@@ -436,10 +435,9 @@ footer a{color:var(--muted)}
     const url = via === "wa"
       ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
       : `mailto:${EMAIL}?subject=${encodeURIComponent("Événement – demande de devis")}&body=${encodeURIComponent(text)}`;
-    if (typeof noterDemande === "function") noterDemande({ canal: via, message: text });
-    track(KEY + "-devis-envoye-" + via, "Devis envoyé : " + KEY);
-    form.style.display = "none"; $("sent").classList.add("on");
-    if (via === "wa") window.open(url, "_blank", "noopener"); else location.href = url;
+    track(KEY + "-devis-envoye-formulaire", "Devis envoyé : " + KEY);
+    const btn = form.querySelector("[data-via]"), prenom = (form.querySelector("input:not([type=radio]):not([type=checkbox]):not([type=tel])") || {}).value || "";
+    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
   });
 })();
 </script>
