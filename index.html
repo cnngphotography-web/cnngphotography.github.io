@@ -1025,10 +1025,10 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
 </style>
 <button type="button" class="cb-btn" id="cbBtn" aria-controls="cb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Une question&nbsp;?</button>
 <div class="cb" id="cb" role="dialog" aria-label="Questions fréquentes">
-  <div class="cb-head"><div class="cb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></div><div><b>CNNG Photography</b><small>Les réponses à tes questions</small></div><button type="button" class="cb-x" id="cbX" aria-label="Fermer">×</button></div>
+  <div class="cb-head"><div class="cb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></div><div><b>CNNG Photography</b><small>On trouve ta séance ensemble</small></div><button type="button" class="cb-x" id="cbX" aria-label="Fermer">×</button></div>
   <div class="cb-log" id="cbLog" aria-live="polite"></div>
   <div class="cb-chips" id="cbChips"></div>
-  <form class="cb-form" id="cbForm" autocomplete="off"><input id="cbIn" type="text" maxlength="300" placeholder="Écris ta question…" aria-label="Ta question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+  <form class="cb-form" id="cbForm" autocomplete="off"><input id="cbIn" type="text" maxlength="300" placeholder="Écris ton message…" aria-label="Ta question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
   <p class="cb-note">Tes messages sont enregistrés par CNNG Photography pour te répondre et améliorer nos réponses.</p>
 </div>
 <script>
@@ -1037,90 +1037,176 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   const jeu = d >= "2026-12-14" && d <= "2026-12-25";
   const $ = id => document.getElementById(id), cb = $("cb"), log = $("cbLog"), chips = $("cbChips");
   const t = (p, n) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: p, title: n || p, event: true }); } catch(e) {} };
-
-  // Les actions proposées à la fin de chaque réponse
-  const ACT = {
-    tarifs:   { l: "Voir les tarifs", f: () => { fermer(); const s = document.getElementById("tarifs"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
-    reserver: { l: "Réserver ma séance", f: () => { fermer(); if (typeof popPick === "function") { popPick(); popOpen(); } else location.href = "./#reserver"; } },
-    rappel:   { l: "Être rappelé(e)", f: () => repondre("rappel") },
-    insta:    { l: "Voir nos réalisations", url: () => "https://www.instagram.com/cnng_photography" },
-    jeu:      { l: "Je tente ma chance", url: () => "jeu.html" },
-    choisir:  { l: "M'aider à choisir", f: () => { fermer(); if (typeof showQuiz === "function") showQuiz(false); } }
-  };
-  // Les questions et leurs réponses
-  const Q = {
-    prix:     { q: "Les prix", r: ["Nos tarifs démarrent à 120 €. Toutes les formules sont sur la page Tarifs."], a: ["tarifs", "choisir"] },
-    choisir:  { q: "Quelle séance choisir ?", r: ["Réponds à 2 petites questions, je te dis laquelle est faite pour toi."], a: ["choisir"] },
-    deroule:  { q: "Comment se passe une séance ?", r: ["Après ton acompte, tu reçois ton guide. On échange ensemble sur le lieu, l'heure et les tenues, et tu reçois un moodboard pour visualiser l'ambiance.", "Le jour J, pas besoin de savoir poser : le photographe te guide du début à la fin. Pour les couples, on passe aussi par des petits jeux de complicité, pour des photos naturelles."], a: ["reserver", "tarifs"] },
-    delai:    { q: "Quand je reçois mes photos ?", r: ["2 à 3 photos en avant-première sous 24 à 48 h, puis ta galerie en ligne sécurisée sous 14 jours ouvrés.", "Réserve vite, les créneaux partent rapidement."], a: ["reserver"] },
-    lieux:    { q: "Où se passent les séances ?", r: ["En extérieur, partout en Guadeloupe, y compris aux Saintes et à Marie-Galante, ou en studio.", "Indique ton lieu dans le formulaire, on t'envoie le prix exact du déplacement."], a: ["reserver"] },
-    resa:     { q: "Comment réserver ?", r: ["Un acompte de 30 % bloque ta date. Remplis le formulaire de réservation, on te répond sous 48 h et on s'occupe du reste."], a: ["reserver"] },
-    cadeau:   { q: "Carte cadeau", r: ["Oui, tu peux offrir la prestation de son choix. Laisse-nous ton prénom et ton numéro, on te rappelle pour l'organiser."], a: ["rappel"] },
-    duree:    { q: "Combien de temps dure une séance ?", r: ["Portrait : 1 h ou 2 h. Couple : environ 1 h à 1 h 30. Famille et grossesse : environ 1 h."], a: ["reserver", "tarifs"] },
-    photos:   { q: "Combien de photos ?", r: ["Tu reçois une sélection retouchée dans une galerie en ligne sécurisée, avec 2 à 3 photos en avant-première sous 24 à 48 h.", "Envie de découvrir les tiennes ? Réserve ta séance."], a: ["reserver"] },
-    tenues:   { q: "Les tenues", r: ["Oui, tu peux te changer pendant la séance : on conseille 2 tenues maximum pour 1 h. On t'aide à les choisir avant la séance."], a: ["reserver"] },
-    enfants:  { q: "Enfants et animaux", r: ["Les enfants sont les bienvenus, c'est tout le principe de la séance famille. Les animaux aussi, préviens-nous juste à l'avance."], a: ["tarifs"] },
-    pluie:    { q: "Et s'il pleut ?", r: ["On surveille la météo ensemble. S'il pleut, on te propose un plan B ou un report sans frais.", "Aucun risque pour toi : réserve l'esprit tranquille."], a: ["reserver"] },
-    photogen: { q: "Je ne suis pas photogénique", r: ["C'est justement notre spécialité : pas besoin de savoir poser, on te guide. Offre-toi ce moment."], a: ["reserver"] },
-    retouche: { q: "Les photos sont retouchées ?", r: ["Oui, en restant naturel. Découvre nos réalisations sur Instagram."], a: ["insta", "reserver"] },
-    report:   { q: "Et si je dois décaler ?", r: ["Tu peux reporter une fois gratuitement, si tu préviens au moins 7 jours avant. Tu peux réserver sans stress."], a: ["reserver"] },
-    jeu:      { q: "Le jeu de Noël", r: ["Jusqu'au 25 décembre, joue une fois par jour pour gagner des bons d'achat, des remises… et participer au grand tirage d'un shooting solo."], a: ["jeu"] },
-    rappel:   { q: "Être rappelé(e)", r: ["Avec plaisir ! Écris ton prénom et ton numéro (ou ton email), et dis-nous en un mot ce que tu veux : on te recontacte très vite."], a: [] },
-    humain:   { q: "Être rappelé(e)", r: [], a: [] }
-  };
-  const MENU = (jeu ? ["jeu"] : []).concat(["prix", "choisir", "deroule", "delai", "lieux", "resa", "cadeau", "plus", "rappel"]);
-  const PLUS = ["duree", "photos", "tenues", "enfants", "pluie", "photogen", "retouche", "report", "rappel"];
-
-  // Enregistrement des conversations dans le tableau Google (onglet « Chat »)
   const API = "https://script.google.com/macros/s/AKfycbwD2aQGvXZ-Rp08_VcIW6AsAY51RZeLkZCOlEIXuAZR2ygNYvqL1BQ-IWWMZaPxLnIJzA/exec";
   const conv = Math.random().toString(36).slice(2, 8).toUpperCase();
   const note = (q, r) => { try { fetch(API, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "chat", id: conv, q, r, page: location.pathname }) }).catch(() => {}); } catch(e) {} };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const PR = id => (typeof PRESTATIONS !== "undefined" ? PRESTATIONS.find(p => p.id === id) : null);
+  const prixF = (id, fi) => { const p = PR(id); if (!p) return ""; const f = p.formules[fi] || p.formules[0]; return (f[2] ? "à partir de " : "") + f[1] + " €"; };
+  const nomF = (id, fi) => { const p = PR(id); if (!p) return ""; const f = p.formules[fi] || p.formules[0]; return p.formules.length > 1 ? p.nom + " · " + f[0] : p.nom; };
 
-  // Compréhension des messages écrits : mots-clés (sans accents, en minuscules)
-  const norm = x => " " + String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9€]+/g, " ") + " ";
+  /* ===== 1. La découverte du projet (questions de qualification) ===== */
+  const P = {};                                   // les réponses du visiteur
+  const OCCASION = [
+    ["moi", "Pour moi"], ["couple", "En couple"], ["grossesse", "Grossesse"], ["famille", "En famille"],
+    ["demande", "Demande en mariage"], ["mariage", "Mariage"], ["ceremonie", "Baptême, communion"],
+    ["cadeau", "Offrir une séance"], ["pro", "Événement pro"], ["question", "J'ai juste une question"]
+  ];
+  const DETAIL = {
+    moi:       { q: "Super ! C'est pour quelle occasion ?", o: ["Un anniversaire", "Mon image pro", "Me faire plaisir", "Autre"] },
+    couple:    { q: "Trop bien ! Qu'est-ce que vous fêtez ?", o: ["Un anniversaire de couple", "Juste pour nous", "Des fiançailles", "Autre"] },
+    grossesse: { q: "Félicitations ! Tu en es à quel mois ?", o: ["Moins de 6 mois", "6 ou 7 mois", "8 mois et plus"] },
+    famille:   { q: "Avec plaisir ! Vous serez qui ?", o: ["Parents et enfants", "Avec un bébé", "Toute la famille, grands-parents compris", "Autre"] },
+    demande:   { q: "Quelle belle surprise ! Tu as déjà une idée de comment tu veux faire ?", o: ["Oui, j'ai mon idée", "Pas encore, j'ai besoin d'aide"] },
+    mariage:   { q: "Félicitations ! Qu'est-ce que tu veux qu'on photographie ?", o: ["La mairie ou l'église", "Toute la journée"] },
+    ceremonie: { q: "Avec plaisir ! Tu veux des photos de quoi ?", o: ["La cérémonie", "La cérémonie et la réception"] }
+  };
+  const QUAND = ["Ce mois-ci", "Dans 1 à 3 mois", "Plus tard", "Je ne sais pas encore"];
+  const LIEU = ["À la plage", "Nature, cascade", "En ville", "En studio", "Je ne sais pas encore"];
+  const PRIO = [
+    ["aise", "Être à l'aise devant l'objectif"], ["unique", "Des photos qui me ressemblent"],
+    ["budget", "Le budget"], ["vite", "Recevoir vite mes photos"]
+  ];
+  // Réponse adaptée à ce qui compte pour la personne (sécurité, orgueil, argent, confort)
+  const RASSURE = {
+    aise:   "Pas besoin de savoir poser : le photographe te guide du début à la fin. Avant la séance, on prépare ensemble le lieu, l'heure et les tenues, avec un moodboard pour visualiser l'ambiance.",
+    unique: "Chaque séance est préparée avec toi : moodboard, lieu, tenues. Tu reçois une sélection de photos retouchées, en restant naturel.",
+    budget: "Le prix est clair dès le départ : tu le vois avant d'envoyer ta demande, et ta date est bloquée avec un acompte de 30 %. Si tu dois décaler, tu peux reporter une fois gratuitement, au moins 7 jours avant.",
+    vite:   "Tu reçois 2 à 3 photos en avant-première sous 24 à 48 h, puis ta galerie en ligne sous 14 jours ouvrés."
+  };
+  // Ce que la séance apporte, selon le projet
+  const BENEF = {
+    moi: "Un portrait qui te met en valeur, pour toi ou pour ton image.",
+    couple: "Des photos naturelles de votre complicité : on passe aussi par des petits jeux pour que vous soyez vous-mêmes.",
+    grossesse: "Un souvenir de ce moment unique, que tu garderas toute ta vie.",
+    famille: "Toute la famille réunie sur des photos que vous garderez longtemps.",
+    demande: "On capte le moment où elle dit oui, discrètement, sans rien rater.",
+    mariage: "Les moments importants de votre journée, capturés sans que vous ayez à y penser.",
+    ceremonie: "Les moments importants de la cérémonie, capturés sans que vous ayez à y penser."
+  };
+  const formule = () => {
+    switch (P.occ) {
+      case "grossesse": return P.lieu === "En studio" ? 1 : 0;
+      case "demande": return P.det === "Pas encore, j'ai besoin d'aide" ? 1 : 0;
+      case "mariage": return P.det === "Toute la journée" ? 1 : 0;
+      case "ceremonie": return P.det === "La cérémonie et la réception" ? 1 : 0;
+      default: return 0;
+    }
+  };
+  const resume = () => [
+    "Projet : " + (OCCASION.find(o => o[0] === P.occ) || ["", ""])[1].toLowerCase() + (P.det ? ", " + P.det.toLowerCase() : ""),
+    P.quand ? "Quand : " + P.quand.toLowerCase() : "",
+    P.lieu ? "Lieu : " + P.lieu.toLowerCase() : "",
+    P.prio ? "Important : " + (PRIO.find(p => p[0] === P.prio) || ["", ""])[1].toLowerCase() : ""
+  ].filter(Boolean).join(" · ");
+
+  let etape = "occ";                              // étape en cours, pour reprendre après une question
+  function poser(){
+    if (etape === "occ") return choix(OCCASION, (k, l) => { P.occ = k; note(l, "projet"); return k === "question" ? faq() : k === "cadeau" ? cadeau() : k === "pro" ? pro() : suite("det"); });
+    if (etape === "det") return choix(DETAIL[P.occ].o.map(o => [o, o]), (k) => { P.det = k; note(k, "détail"); suite("quand"); });
+    if (etape === "quand") return choix(QUAND.map(o => [o, o]), (k) => { P.quand = k; note(k, "quand"); suite(["mariage", "ceremonie", "demande"].includes(P.occ) ? "prio" : "lieu"); });
+    if (etape === "lieu") return choix(LIEU.map(o => [o, o]), (k) => { P.lieu = k; note(k, "lieu"); suite("prio"); });
+    if (etape === "prio") return choix(PRIO, (k, l) => { P.prio = k; note(l, "important"); suite("reco"); });
+    if (etape === "fin") return menu(["reserver", "rappel", "autre"]);
+  }
+  const TXT = {
+    det: () => DETAIL[P.occ].q,
+    quand: () => "C'est pour quand, à peu près ?",
+    lieu: () => "Tu te vois plutôt où ?",
+    prio: () => "Dernière question : qu'est-ce qui compte le plus pour toi ?"
+  };
+  async function suite(e){
+    etape = e;
+    if (e === "reco") return reco();
+    await dit([TXT[e]()]); poser();
+  }
+  async function reco(){
+    const fi = formule(), p = PR(P.occ);
+    const lignes = [RASSURE[P.prio], "Pour ton projet, je te conseille : " + nomF(P.occ, fi) + ", " + prixF(P.occ, fi) + ".", BENEF[P.occ]];
+    if (P.occ === "demande" && fi === 1) lignes.push("Avec cette formule, on s'occupe aussi de la surprise : le repérage, la mise en scène et la coordination.");
+    lignes.push(P.quand === "Ce mois-ci" ? "Pour ce mois-ci, réserve vite : les créneaux partent rapidement." : "Tu peux déjà bloquer ta date : il te suffit d'envoyer ta demande, on te répond sous 48 h.");
+    note(resume(), "conseil : " + nomF(P.occ, fi)); t("chat-conseil-" + P.occ, "Chat : conseil " + P.occ);
+    await dit(lignes);
+    etape = "fin";
+    actions(["reserver", "rappel"]);
+    menu(["autre"]);
+  }
+  async function cadeau(){ await dit(["Bonne idée ! La personne choisit sa séance et sa date quand elle le souhaite.", "Remplis le formulaire, et on prépare la carte ensemble."]); etape = "fin"; actions(["offrir", "rappel"]); menu(["autre"]); }
+  async function pro(){ await dit(["Avec plaisir ! Chaque événement est unique : dis-nous en un peu plus dans le formulaire, et on t'envoie ton devis."]); etape = "fin"; actions(["devispro", "rappel"]); menu(["autre"]); }
+
+  /* ===== 2. Les questions fréquentes ===== */
+  const Q = {
+    prix:     { q: "Les prix", r: ["Nos tarifs démarrent à 120 €. Toutes les formules sont sur la page Tarifs."] },
+    deroule:  { q: "Comment se passe une séance ?", r: ["Après ton acompte, tu reçois ton guide. On échange ensemble sur le lieu, l'heure et les tenues, et tu reçois un moodboard pour visualiser l'ambiance.", "Le jour J, pas besoin de savoir poser : le photographe te guide du début à la fin."] },
+    delai:    { q: "Quand je reçois mes photos ?", r: ["2 à 3 photos en avant-première sous 24 à 48 h, puis ta galerie en ligne sécurisée sous 14 jours ouvrés."] },
+    lieux:    { q: "Où se passent les séances ?", r: ["En extérieur, partout en Guadeloupe, y compris aux Saintes et à Marie-Galante, ou en studio. Indique ton lieu dans le formulaire, on t'envoie le prix exact du déplacement."] },
+    resa:     { q: "Comment réserver ?", r: ["Un acompte de 30 % bloque ta date. Remplis le formulaire de réservation, on te répond sous 48 h et on s'occupe du reste."] },
+    duree:    { q: "Combien de temps ?", r: ["Portrait : 1 h ou 2 h. Couple : environ 1 h à 1 h 30. Famille et grossesse : environ 1 h."] },
+    photos:   { q: "Combien de photos ?", r: ["Tu reçois une sélection retouchée dans une galerie en ligne sécurisée, avec 2 à 3 photos en avant-première sous 24 à 48 h."] },
+    tenues:   { q: "Les tenues", r: ["Oui, tu peux te changer pendant la séance : on conseille 2 tenues maximum pour 1 h. On t'aide à les choisir avant la séance."] },
+    enfants:  { q: "Enfants et animaux", r: ["Les enfants sont les bienvenus, c'est tout le principe de la séance famille. Les animaux aussi, préviens-nous juste à l'avance."] },
+    pluie:    { q: "Et s'il pleut ?", r: ["On surveille la météo ensemble. S'il pleut, on te propose un plan B ou un report sans frais. Aucun risque pour toi."] },
+    photogen: { q: "Je ne suis pas photogénique", r: ["C'est justement notre spécialité : pas besoin de savoir poser, on te guide du début à la fin."] },
+    retouche: { q: "Les retouches", r: ["Oui, les photos sont retouchées, en restant naturel. Tu peux voir nos réalisations sur Instagram."] },
+    report:   { q: "Et si je dois décaler ?", r: ["Tu peux reporter une fois gratuitement, si tu préviens au moins 7 jours avant."] },
+    cadeau:   { q: "Carte cadeau", r: ["Oui, tu peux offrir la séance de son choix : la personne choisit sa date quand elle le souhaite."], a: ["offrir"] },
+    jeu:      { q: "Le jeu de Noël", r: ["Jusqu'au 25 décembre, joue une fois par jour pour gagner des bons d'achat, des remises… et participer au grand tirage d'un shooting solo."], a: ["jeu"] }
+  };
+  const FAQ = (jeu ? ["jeu"] : []).concat(["prix", "deroule", "delai", "lieux", "resa", "duree", "photos", "tenues", "enfants", "pluie", "photogen", "retouche", "report", "cadeau"]);
   const MOTS = [
     ["photos", ["combien de photos", "nombre de photos", "combien d images"]],
     ["duree", ["combien de temps dure", "duree", " dure ", "combien d heure", "longtemps"]],
-    ["delai", ["delai", "quand est ce que je recois", "quand je recois", "recevoir", "recoit", "livraison", "livre ", "attendre", "combien de temps pour"]],
+    ["delai", ["delai", "quand est ce que je recois", "quand je recois", "recevoir", "recoit", "livraison", "attendre", "combien de temps pour"]],
     ["jeu", [" jeu ", "concours", "gagner", "gagne", " code ", "bon d achat", "tirage"]],
     ["cadeau", ["cadeau", "offrir", " carte "]],
     ["pluie", ["pluie", " pleut", "meteo", "cyclone", "mauvais temps", "intemperie"]],
     ["tenues", ["tenue", "habit", "vetement", " robe", "habiller", "look", "maquillage"]],
-    ["enfants", ["enfant", "bebe", " chien", " chat ", "animal", "animaux", " fils", " fille"]],
-    ["photogen", ["photogenique", "timide", "pas a l aise", "mal a l aise", "complexe", "stress", "je sais pas poser", "pas poser"]],
+    ["enfants", ["enfant", "bebe", " chien", " chat ", "animal", "animaux"]],
+    ["photogen", ["photogenique", "timide", "pas a l aise", "mal a l aise", "complexe", "stress", "sais pas poser", "pas poser"]],
     ["retouche", ["retouch", "photoshop", "naturel", "filtre"]],
     ["report", ["report", "decaler", "annul", "changer de date", "empechement"]],
+    ["rappel", ["rappel", "rappeler", "devis", "me contacter", "recontact", "mon numero", "parler", "quelqu un", "humain", "whatsapp", "telephone", "appeler", "contacter"]],
     ["resa", ["reserv", "acompte", "dispo", "creneau", " rdv", "rendez", "bloquer", "payer", "paiement"]],
-    ["lieux", ["lieu", " ou ", "endroit", "plage", "studio", "deplac", "saintes", "marie galante", "desirade", "commune", "basse terre", "grande terre", "cascade"]],
-    ["deroule", ["deroul", "se passe", "comment ca marche", "fonctionne", "moodboard", "guide", "poser", " pose"]],
-    ["prix", ["prix", "tarif", "combien", "cout", " cher", "budget", "€", " euro"]],
-    ["choisir", ["choisir", "quelle seance", "conseil", "hesite", "laquelle", "recommand"]],
-    ["rappel", ["rappel", "rappeler", "devis", "me contacter", "recontact", "mon numero", "mon mail", "parler", "quelqu un", "humain", "whatsapp", "telephone", "appeler", "contacter", "numero"]]
+    ["lieux", ["lieu", " ou ", "endroit", "plage", "studio", "deplac", "saintes", "marie galante", "desirade", "commune", "cascade"]],
+    ["deroule", ["deroul", "se passe", "comment ca marche", "fonctionne", "moodboard", "poser", " pose"]],
+    ["prix", ["prix", "tarif", "combien", "cout", " cher", "budget", "€", " euro"]]
   ];
-  const SALUT = ["bonjour", "salut", "coucou", "bonsoir", "hello", "yo "];
-  const comprendre = txt => { const n = norm(txt); for (const [k, ms] of MOTS) if (ms.some(m => n.includes(m))) return k; return SALUT.some(m => n.includes(m)) ? "salut" : ""; };
-  // Prix d'une séance précise (« prix mariage ? »), à partir des réglages du site
-  const prixSeance = txt => {
-    if (typeof PRESTATIONS === "undefined") return "";
-    const n = norm(txt), p = PRESTATIONS.find(p => n.includes(norm(p.nom).trim().split(" ")[0]) || n.includes(" " + p.id));
-    if (!p) return "";
-    const m = Math.min(...p.formules.map(f => f[1])), des = p.formules.some(f => f[2]) ? "à partir de " : "dès ";
-    return "La séance " + p.nom.toLowerCase() + " est " + des + m + " €." + (p.formules.length > 1 ? " Plusieurs formules existent, tu les vois toutes sur la page Tarifs." : "");
-  };
+  const norm = x => " " + String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9€]+/g, " ") + " ";
+  const comprendre = txt => { const n = norm(txt); for (const [k, ms] of MOTS) if (ms.some(m => n.includes(m))) return k; return ["bonjour", "salut", "coucou", "bonsoir", "hello"].some(m => n.includes(m)) ? "salut" : ""; };
+  const seanceCitee = txt => { if (typeof PRESTATIONS === "undefined") return null; const n = norm(txt); return PRESTATIONS.find(p => n.includes(" " + norm(p.nom).trim().split(" ")[0]) || n.includes(" " + p.id)) || null; };
 
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+  /* ===== 3. Les actions (vers le formulaire du site) ===== */
+  const ouvrirForm = () => {
+    // On pré-remplit « Précision » avec ce que la personne a dit dans le chat
+    setTimeout(() => { const pr = document.getElementById("cPrec"); if (pr && !pr.value) pr.value = resume() + " (via le chat)"; }, 120);
+  };
+  const ACT = {
+    reserver: { l: "Je réserve ma séance", f: () => { note(resume(), "formulaire ouvert"); fermer(); const p = PR(P.occ); if (p && typeof openPresta === "function") { openPresta(p, formule()); ouvrirForm(); } else if (typeof popPick === "function") { popPick(); popOpen(); } } },
+    offrir:   { l: "J'offre une séance", f: () => { note("carte cadeau", "formulaire ouvert"); fermer(); if (typeof openCadeau === "function") openCadeau(); } },
+    devispro: { l: "Je demande mon devis", f: () => { note("événement pro", "formulaire ouvert"); fermer(); if (typeof openPro === "function") openPro(); } },
+    rappel:   { l: "Je préfère être rappelé(e)", f: () => demanderContact() },
+    jeu:      { l: "Je tente ma chance", url: "jeu.html" }
+  };
+  let attendContact = false;
+  const estContact = x => x.replace(/\D/g, "").length >= 9 || /\S+@\S+\.\S+/.test(x);
+  async function demanderContact(){
+    chips.innerHTML = ""; attendContact = true; note("demande à être rappelé", "clic rappel");
+    await dit(["Avec plaisir ! Écris ton prénom et ton numéro (ou ton email) juste en dessous, et on te rappelle très vite."]); $("cbIn").focus();
+  }
+
+  /* ===== 4. L'affichage ===== */
   const bulle = (txt, cls) => { const m = document.createElement("div"); m.className = "cb-m " + cls; m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; };
   async function dit(lignes){
     for (const l of lignes) {
       const dots = document.createElement("div"); dots.className = "cb-dots"; dots.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(dots); log.scrollTop = log.scrollHeight;
-      await wait(Math.min(1300, 450 + l.length * 8)); dots.remove(); bulle(l, "bot");
+      await wait(Math.min(1400, 450 + l.length * 8)); dots.remove(); bulle(l, "bot");
     }
   }
   function actions(keys){
     const box = document.createElement("div"); box.className = "cb-acts";
     keys.forEach((k, i) => {
       const a = ACT[k]; let el;
-      if (a.url) { el = document.createElement("a"); el.href = a.url(); if (!a.url().startsWith("jeu")) { el.target = "_blank"; el.rel = "noopener"; } }
+      if (a.url) { el = document.createElement("a"); el.href = a.url; }
       else { el = document.createElement("button"); el.type = "button"; el.className = "cta"; el.addEventListener("click", a.f); }
       if (i > 0) el.classList.add("alt");
       el.textContent = a.l; el.addEventListener("click", () => t("chat-action-" + k, "Chat : " + a.l));
@@ -1128,64 +1214,72 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     });
     log.appendChild(box); log.scrollTop = log.scrollHeight;
   }
+  let occupe = false;
+  function choix(liste, cb2){
+    chips.innerHTML = "";
+    liste.forEach(([k, l]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = l;
+      b.addEventListener("click", async () => { if (occupe) return; occupe = true; chips.innerHTML = ""; bulle(l, "me"); await wait(250); occupe = false; cb2(k, l); });
+      chips.appendChild(b);
+    });
+  }
   function menu(liste){
     chips.innerHTML = "";
     liste.forEach(k => {
       const b = document.createElement("button"); b.type = "button";
-      if (k === "autre") { b.textContent = "Poser une autre question"; b.className = "hl"; b.addEventListener("click", () => menu(MENU)); }
-      else if (k === "plus") { b.textContent = "Autres questions"; b.addEventListener("click", () => menu(PLUS.concat(["retour"]))); }
-      else if (k === "retour") { b.textContent = "Retour"; b.addEventListener("click", () => menu(MENU)); }
+      if (k === "autre") { b.textContent = "J'ai une autre question"; b.addEventListener("click", faq); }
+      else if (k === "reprendre") { b.textContent = "On reprend mon projet"; b.className = "hl"; b.addEventListener("click", async () => { if (etape === "fin") { menu(["reserver", "rappel", "autre"]); return; } await dit([etape === "occ" ? "C'est pour quel projet ?" : TXT[etape]()]); poser(); }); }
+      else if (ACT[k]) { b.textContent = ACT[k].l; b.className = "hl"; b.addEventListener("click", ACT[k].f || (() => location.href = ACT[k].url)); }
       else { b.textContent = Q[k].q; if (k === "jeu") b.className = "hl"; b.addEventListener("click", () => repondre(k)); }
       chips.appendChild(b);
     });
   }
-  let occupe = false;
-  async function repondre(k){
+  async function faq(){ chips.innerHTML = ""; await dit(["Pose-moi ta question, ou choisis-en une :"]); menu(FAQ.concat(etape === "occ" ? [] : ["reprendre"])); }
+  async function repondre(k, dejaEcrit){
     if (occupe) return; occupe = true; chips.innerHTML = "";
-    if (k === "rappel") { note(Q[k].q, "clic rappel"); bulle(Q[k].q, "me"); await dit(Q[k].r); attendContact = true; occupe = false; $("cbIn").focus(); return; }
-    t("chat-question-" + k, "Chat : " + Q[k].q); note(Q[k].q, k);
-    bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a);
-    await wait(300); occupe = false; menu(["autre", "rappel"]);
+    if (!dejaEcrit) bulle(Q[k].q, "me");
+    note(Q[k].q, k); t("chat-question-" + k, "Chat : " + Q[k].q);
+    await dit(Q[k].r); if (Q[k].a) actions(Q[k].a);
+    await wait(250); occupe = false; apresQuestion();
   }
-  let lance = false;
-  async function ouvrir(){
-    cb.classList.add("on"); $("cbBtn").setAttribute("aria-expanded", "true"); t("chat-ouvert", "Chat ouvert");
-    if (!lance) { lance = true; await dit(["Bonjour ! Je réponds à tes questions sur nos séances photo.", "Écris ta question, ou choisis-en une :"]); menu(MENU); }
-  }
-  let attendContact = false;
-  const estContact = x => x.replace(/\D/g, "").length >= 9 || /\S+@\S+\.\S+/.test(x);
+  function apresQuestion(){ menu(etape === "fin" ? ["reserver", "rappel", "autre"] : etape === "occ" ? ["autre"] : ["reprendre", "autre"]); if (etape === "occ") { const b = document.createElement("button"); b.type = "button"; b.className = "hl"; b.textContent = "Trouver ma séance"; b.addEventListener("click", async () => { await dit(["C'est pour quel projet ?"]); poser(); }); chips.prepend(b); } }
+
+  /* ===== 5. Ce que la personne écrit ===== */
   async function ecrit(txt){
     if (occupe) return; occupe = true; chips.innerHTML = "";
     bulle(txt, "me");
     if (attendContact) {
       if (estContact(txt)) {
-        attendContact = false; note(txt, "rappel"); t("chat-rappel-envoye", "Chat : demande de rappel");
-        await dit(["Merci, c'est bien noté ! On te recontacte très vite.", "En attendant, tu peux découvrir nos formules."]); actions(["tarifs"]);
-        await wait(300); occupe = false; menu(["autre"]); return;
+        attendContact = false; note(txt + (P.occ ? " — " + resume() : ""), "rappel"); t("chat-rappel-envoye", "Chat : demande de rappel");
+        await dit(["Merci, c'est bien noté ! On te rappelle très vite."]); occupe = false; menu(["autre"]); return;
       }
       const autre = comprendre(txt);
-      if (autre && autre !== "rappel" && autre !== "salut") { attendContact = false; }
-      else {
-        note(txt, "rappel incomplet");
-        await dit(["Il me manque ton numéro ou ton email pour te rappeler. Tu peux le réécrire juste en dessous."]);
-        occupe = false; $("cbIn").focus(); return;
-      }
+      if (!autre || autre === "rappel" || autre === "salut") { note(txt, "rappel incomplet"); await dit(["Il me manque ton numéro ou ton email pour te rappeler. Tu peux le réécrire juste en dessous."]); occupe = false; $("cbIn").focus(); return; }
+      attendContact = false;
     }
-    let k = comprendre(txt), lignes, acts;
-    if (k === "rappel" && estContact(txt)) { note(txt, "rappel"); await dit(["Merci, c'est bien noté ! On te recontacte très vite."]); await wait(300); occupe = false; menu(["autre"]); return; }
-    if (k === "rappel") { attendContact = true; }
-    if ((k === "prix" || !k) && prixSeance(txt)) { lignes = [prixSeance(txt)]; acts = ["tarifs", "reserver"]; k = "prix-seance"; }
-    else if (k === "salut") { lignes = ["Bonjour ! Pose-moi ta question, ou choisis-en une ci-dessous."]; acts = []; }
-    else if (k && Q[k]) { lignes = Q[k].r; acts = Q[k].a; }
-    else { lignes = ["Je n'ai pas bien compris ta question. Choisis une question ci-dessous, ou laisse-nous ton prénom et ton numéro : on te rappelle."]; acts = ["rappel"]; k = "non compris"; }
-    note(txt, k); t("chat-ecrit-" + (k || "aucun"), "Chat écrit : " + (k || "non compris"));
-    await dit(lignes); if (acts.length) actions(acts);
-    await wait(300); occupe = false;
-    if (attendContact) { $("cbIn").focus(); return; }
-    menu(k === "salut" || k === "non compris" ? MENU : ["autre", "rappel"]);
+    const k = comprendre(txt);
+    if (k === "rappel" && estContact(txt)) { note(txt, "rappel"); await dit(["Merci, c'est bien noté ! On te rappelle très vite."]); occupe = false; menu(["autre"]); return; }
+    if (k === "rappel") { occupe = false; note(txt, "demande de contact"); return demanderContact(); }
+    const s = seanceCitee(txt);
+    if (s && (!k || k === "prix")) {
+      // La personne parle d'une séance : on enchaîne sur la découverte de son projet
+      note(txt, "séance citée : " + s.id); occupe = false;
+      if (PR(s.id) && DETAIL[s.id] && etape === "occ") { P.occ = s.id; await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Je te pose 3 petites questions pour te conseiller la bonne formule."]); return suite("det"); }
+      await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Tu vois toutes les formules sur la page Tarifs."]); return apresQuestion();
+    }
+    if (k === "salut") { note(txt, "salut"); occupe = false; await dit(["Bonjour ! Dis-moi, c'est pour quel projet ?"]); etape = "occ"; return poser(); }
+    if (k && Q[k]) { occupe = false; return repondre(k, true); }
+    note(txt, "non compris"); t("chat-non-compris", "Chat : non compris");
+    await dit(["Je n'ai pas bien compris. Choisis une réponse ci-dessous, ou laisse-moi ton prénom et ton numéro : on te rappelle pour en parler."]);
+    occupe = false; actions(["rappel"]); apresQuestion();
   }
   $("cbForm").addEventListener("submit", e => { e.preventDefault(); const v = $("cbIn").value.trim(); if (!v) return; $("cbIn").value = ""; ecrit(v.slice(0, 300)); });
 
+  let lance = false;
+  async function ouvrir(){
+    cb.classList.add("on"); $("cbBtn").setAttribute("aria-expanded", "true"); t("chat-ouvert", "Chat ouvert");
+    if (!lance) { lance = true; note("(ouverture du chat)", "ouverture"); await dit(["Bonjour ! Tu penses à une séance photo ?", "Je t'aide à trouver celle qu'il te faut en quelques questions. C'est pour quel projet ?"]); poser(); }
+  }
   function fermer(){ cb.classList.remove("on"); $("cbBtn").setAttribute("aria-expanded", "false"); }
   $("cbBtn").addEventListener("click", ouvrir);
   $("cbX").addEventListener("click", fermer);
@@ -1193,6 +1287,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   if (/[?&]chat=1/.test(location.search)) setTimeout(ouvrir, 300);
 })();
 </script>
+
 
 
 
