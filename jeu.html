@@ -299,6 +299,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
   }
   const MSG = {
     deja: "Tu as déjà joué aujourd'hui. Reviens demain pour retenter ta chance !",
+    gagne: "Tu as déjà gagné ton cadeau ! Tu restes inscrit(e) au grand tirage du 26 décembre.",
     ferme: "Le jeu n'est pas ouvert en ce moment.",
     champs: "Vérifie tes informations, il manque quelque chose.",
     occupe: "Beaucoup de monde en même temps ! Réessaie dans quelques secondes.",
@@ -331,7 +332,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
     const r = await request;
     if (!r || !r.ok) {
       err.textContent = MSG[(r && r.erreur)] || MSG.reseau;
-      if (r && r.erreur === "deja") store.set("cnng-jeu-joue", today);
+      if (r && (r.erreur === "deja" || r.erreur === "gagne")) store.set("cnng-jeu-joue", today);
       $("go").disabled = false;
       return;
     }
@@ -431,7 +432,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
            <p class="mail">Ton code t'a été envoyé par email. Pense à vérifier tes courriers indésirables.</p>`
         : `<h2>Presque !</h2>
            <p class="mail" style="font-size:17px">Pas de lot cette fois-ci.</p>`)
-      + `<div class="box"><p>Tu es inscrit(e) au grand tirage du 26 décembre</p><p>Reviens demain pour retenter ta chance !</p></div>
+      + `<div class="box"><p>Tu es inscrit(e) au grand tirage du 26 décembre</p>${gagne ? "" : "<p>Reviens demain pour retenter ta chance !</p>"}</div>
          <a class="btn" href="${seance}" data-track="jeu-decouvrir-seances">Découvrir nos séances</a>
          <p class="small" style="margin-top:16px"><a href="./" style="color:var(--muted)">Retour au site</a></p>`
       + (r.demo ? `<p class="small" style="color:#F08C7C">Démo du mode test : aucun email envoyé, rien n'est enregistré.</p>` : "");
