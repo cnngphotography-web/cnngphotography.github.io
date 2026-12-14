@@ -1029,7 +1029,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   <div class="cb-log" id="cbLog" aria-live="polite"></div>
   <div class="cb-chips" id="cbChips"></div>
   <form class="cb-form" id="cbForm" autocomplete="off"><input id="cbIn" type="text" maxlength="300" placeholder="Écris ta question…" aria-label="Ta question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
-  <p class="cb-note">Tes messages sont enregistrés pour améliorer nos réponses. N'y mets pas d'informations personnelles.</p>
+  <p class="cb-note">Tes messages sont enregistrés par CNNG Photography pour te répondre et améliorer nos réponses.</p>
 </div>
 <script>
 (() => {
@@ -1066,9 +1066,10 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     retouche: { q: "Les photos sont retouchées ?", r: ["Oui, en restant naturel. Découvre nos réalisations sur Instagram."], a: ["insta", "reserver"] },
     report:   { q: "Et si je dois décaler ?", r: ["Tu peux reporter une fois gratuitement, si tu préviens au moins 7 jours avant. Tu peux réserver sans stress."], a: ["reserver"] },
     jeu:      { q: "Le jeu de Noël", r: ["Jusqu'au 25 décembre, joue une fois par jour pour gagner des bons d'achat, des remises… et participer au grand tirage d'un shooting solo."], a: ["jeu"] },
+    rappel:   { q: "Être rappelé(e)", r: ["Avec plaisir ! Écris ton prénom et ton numéro (ou ton email), et dis-nous en un mot ce que tu veux : on te recontacte très vite."], a: [] },
     humain:   { q: "Parler à quelqu'un", r: ["Écris-nous directement sur WhatsApp, on te répond rapidement."], a: ["wa"] }
   };
-  const MENU = (jeu ? ["jeu"] : []).concat(["prix", "choisir", "deroule", "delai", "lieux", "resa", "cadeau", "plus", "humain"]);
+  const MENU = (jeu ? ["jeu"] : []).concat(["prix", "choisir", "deroule", "delai", "lieux", "resa", "cadeau", "plus", "rappel", "humain"]);
   const PLUS = ["duree", "photos", "tenues", "enfants", "pluie", "photogen", "retouche", "report", "humain"];
 
   // Enregistrement des conversations dans le tableau Google (onglet « Chat »)
@@ -1095,6 +1096,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     ["deroule", ["deroul", "se passe", "comment ca marche", "fonctionne", "moodboard", "guide", "poser", " pose"]],
     ["prix", ["prix", "tarif", "combien", "cout", " cher", "budget", "€", " euro"]],
     ["choisir", ["choisir", "quelle seance", "conseil", "hesite", "laquelle", "recommand"]],
+    ["rappel", ["rappel", "rappeler", "devis", "me contacter", "recontact", "mon numero", "mon mail"]],
     ["humain", ["parler", "quelqu un", "humain", "whatsapp", "telephone", "appeler", "contacter", "numero"]]
   ];
   const SALUT = ["bonjour", "salut", "coucou", "bonsoir", "hello", "yo "];
@@ -1142,6 +1144,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   let occupe = false;
   async function repondre(k){
     if (occupe) return; occupe = true; chips.innerHTML = "";
+    if (k === "rappel") { note(Q[k].q, "clic rappel"); bulle(Q[k].q, "me"); await dit(Q[k].r); attendContact = true; occupe = false; $("cbIn").focus(); return; }
     if (k === "humain") { note(Q[k].q, k); bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a); await wait(300); occupe = false; menu(["autre"]); return; }
     t("chat-question-" + k, "Chat : " + Q[k].q); note(Q[k].q, k);
     bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a);
@@ -1152,17 +1155,33 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     cb.classList.add("on"); $("cbBtn").setAttribute("aria-expanded", "true"); t("chat-ouvert", "Chat ouvert");
     if (!lance) { lance = true; await dit(["Bonjour ! Je réponds à tes questions sur nos séances photo.", "Écris ta question, ou choisis-en une :"]); menu(MENU); }
   }
+  let attendContact = false;
+  const estContact = x => x.replace(/\D/g, "").length >= 9 || /\S+@\S+\.\S+/.test(x);
   async function ecrit(txt){
     if (occupe) return; occupe = true; chips.innerHTML = "";
     bulle(txt, "me");
+    if (attendContact) {
+      if (estContact(txt)) {
+        attendContact = false; note(txt, "rappel"); t("chat-rappel-envoye", "Chat : demande de rappel");
+        await dit(["Merci, c'est bien noté ! On te recontacte très vite.", "En attendant, tu peux découvrir nos formules."]); actions(["tarifs"]);
+        await wait(300); occupe = false; menu(["autre"]); return;
+      }
+      note(txt, "rappel incomplet");
+      await dit(["Il me manque ton numéro ou ton email pour te recontacter. Tu peux le réécrire, ou nous écrire directement sur WhatsApp."]); actions(["wa"]);
+      occupe = false; return;
+    }
     let k = comprendre(txt), lignes, acts;
+    if (k === "rappel" && estContact(txt)) { note(txt, "rappel"); await dit(["Merci, c'est bien noté ! On te recontacte très vite."]); await wait(300); occupe = false; menu(["autre"]); return; }
+    if (k === "rappel") { attendContact = true; }
     if ((k === "prix" || !k) && prixSeance(txt)) { lignes = [prixSeance(txt)]; acts = ["tarifs", "reserver"]; k = "prix-seance"; }
     else if (k === "salut") { lignes = ["Bonjour ! Pose-moi ta question, ou choisis-en une ci-dessous."]; acts = []; }
     else if (k && Q[k]) { lignes = Q[k].r; acts = Q[k].a; }
-    else { lignes = ["Je n'ai pas bien compris ta question. Choisis une question ci-dessous, ou écris-nous directement sur WhatsApp : on te répond rapidement."]; acts = ["wa"]; k = "non compris"; }
+    else { lignes = ["Je n'ai pas bien compris ta question. Choisis une question ci-dessous, écris-nous sur WhatsApp, ou laisse ton numéro : on te rappelle."]; acts = ["wa"]; k = "non compris"; }
     note(txt, k); t("chat-ecrit-" + (k || "aucun"), "Chat écrit : " + (k || "non compris"));
     await dit(lignes); if (acts.length) actions(acts);
-    await wait(300); occupe = false; menu(k === "salut" || k === "non compris" ? MENU : ["autre", "humain"]);
+    await wait(300); occupe = false;
+    if (attendContact) { $("cbIn").focus(); return; }
+    menu(k === "salut" || k === "non compris" ? MENU : ["autre", "humain"]);
   }
   $("cbForm").addEventListener("submit", e => { e.preventDefault(); const v = $("cbIn").value.trim(); if (!v) return; $("cbIn").value = ""; ecrit(v.slice(0, 300)); });
 
@@ -1173,6 +1192,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   if (/[?&]chat=1/.test(location.search)) setTimeout(ouvrir, 300);
 })();
 </script>
+
 
 </body>
 </html>
