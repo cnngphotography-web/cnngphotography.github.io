@@ -1014,6 +1014,13 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
 .cb-chips button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:9px 13px;font:400 14px var(--body);cursor:pointer}
 .cb-chips button:hover{border-color:var(--gold)}
 .cb-chips button.hl{border-color:var(--gold);color:var(--gold2)}
+.cb-form{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--line)}
+.cb-form input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:0 16px;font:300 16px var(--body)}
+.cb-form input:focus{outline:none;border-color:var(--gold)}
+.cb-form button{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--gold);color:#17120A;cursor:pointer;display:grid;place-items:center}
+.cb-form button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb-note{margin:0;padding:0 16px 10px;font:300 11.5px/1.35 var(--body);color:var(--muted);text-align:center}
+.cb-chips{border-top:0}
 @media (prefers-reduced-motion:reduce){.cb-m{animation:none}}
 </style>
 <button type="button" class="cb-btn" id="cbBtn" aria-controls="cb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Une question&nbsp;?</button>
@@ -1021,6 +1028,8 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   <div class="cb-head"><div class="cb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></div><div><b>CNNG Photography</b><small>Les réponses à tes questions</small></div><button type="button" class="cb-x" id="cbX" aria-label="Fermer">×</button></div>
   <div class="cb-log" id="cbLog" aria-live="polite"></div>
   <div class="cb-chips" id="cbChips"></div>
+  <form class="cb-form" id="cbForm" autocomplete="off"><input id="cbIn" type="text" maxlength="300" placeholder="Écris ta question…" aria-label="Ta question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+  <p class="cb-note">Tes messages sont enregistrés pour améliorer nos réponses. N'y mets pas d'informations personnelles.</p>
 </div>
 <script>
 (() => {
@@ -1062,6 +1071,43 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   const MENU = (jeu ? ["jeu"] : []).concat(["prix", "choisir", "deroule", "delai", "lieux", "resa", "cadeau", "plus", "humain"]);
   const PLUS = ["duree", "photos", "tenues", "enfants", "pluie", "photogen", "retouche", "report", "humain"];
 
+  // Enregistrement des conversations dans le tableau Google (onglet « Chat »)
+  const API = "https://script.google.com/macros/s/AKfycbwD2aQGvXZ-Rp08_VcIW6AsAY51RZeLkZCOlEIXuAZR2ygNYvqL1BQ-IWWMZaPxLnIJzA/exec";
+  const conv = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const note = (q, r) => { try { fetch(API, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "chat", id: conv, q, r, page: location.pathname }) }).catch(() => {}); } catch(e) {} };
+
+  // Compréhension des messages écrits : mots-clés (sans accents, en minuscules)
+  const norm = x => " " + String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9€]+/g, " ") + " ";
+  const MOTS = [
+    ["photos", ["combien de photos", "nombre de photos", "combien d images"]],
+    ["duree", ["combien de temps dure", "duree", " dure ", "combien d heure", "longtemps"]],
+    ["delai", ["delai", "quand est ce que je recois", "quand je recois", "recevoir", "recoit", "livraison", "livre ", "attendre", "combien de temps pour"]],
+    ["jeu", [" jeu ", "concours", "gagner", "gagne", " code ", "bon d achat", "tirage"]],
+    ["cadeau", ["cadeau", "offrir", " carte "]],
+    ["pluie", ["pluie", " pleut", "meteo", "cyclone", "mauvais temps", "intemperie"]],
+    ["tenues", ["tenue", "habit", "vetement", " robe", "habiller", "look", "maquillage"]],
+    ["enfants", ["enfant", "bebe", " chien", " chat ", "animal", "animaux", " fils", " fille"]],
+    ["photogen", ["photogenique", "timide", "pas a l aise", "mal a l aise", "complexe", "stress", "je sais pas poser", "pas poser"]],
+    ["retouche", ["retouch", "photoshop", "naturel", "filtre"]],
+    ["report", ["report", "decaler", "annul", "changer de date", "empechement"]],
+    ["resa", ["reserv", "acompte", "dispo", "creneau", " rdv", "rendez", "bloquer", "payer", "paiement"]],
+    ["lieux", ["lieu", " ou ", "endroit", "plage", "studio", "deplac", "saintes", "marie galante", "desirade", "commune", "basse terre", "grande terre", "cascade"]],
+    ["deroule", ["deroul", "se passe", "comment ca marche", "fonctionne", "moodboard", "guide", "poser", " pose"]],
+    ["prix", ["prix", "tarif", "combien", "cout", " cher", "budget", "€", " euro"]],
+    ["choisir", ["choisir", "quelle seance", "conseil", "hesite", "laquelle", "recommand"]],
+    ["humain", ["parler", "quelqu un", "humain", "whatsapp", "telephone", "appeler", "contacter", "numero"]]
+  ];
+  const SALUT = ["bonjour", "salut", "coucou", "bonsoir", "hello", "yo "];
+  const comprendre = txt => { const n = norm(txt); for (const [k, ms] of MOTS) if (ms.some(m => n.includes(m))) return k; return SALUT.some(m => n.includes(m)) ? "salut" : ""; };
+  // Prix d'une séance précise (« prix mariage ? »), à partir des réglages du site
+  const prixSeance = txt => {
+    if (typeof PRESTATIONS === "undefined") return "";
+    const n = norm(txt), p = PRESTATIONS.find(p => n.includes(norm(p.nom).trim().split(" ")[0]) || n.includes(" " + p.id));
+    if (!p) return "";
+    const m = Math.min(...p.formules.map(f => f[1])), des = p.formules.some(f => f[2]) ? "à partir de " : "dès ";
+    return "La séance " + p.nom.toLowerCase() + " est " + des + m + " €." + (p.formules.length > 1 ? " Plusieurs formules existent, tu les vois toutes sur la page Tarifs." : "");
+  };
+
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const bulle = (txt, cls) => { const m = document.createElement("div"); m.className = "cb-m " + cls; m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; };
   async function dit(lignes){
@@ -1096,16 +1142,30 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   let occupe = false;
   async function repondre(k){
     if (occupe) return; occupe = true; chips.innerHTML = "";
-    if (k === "humain") { bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a); await wait(300); occupe = false; menu(["autre"]); return; }
-    t("chat-question-" + k, "Chat : " + Q[k].q);
+    if (k === "humain") { note(Q[k].q, k); bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a); await wait(300); occupe = false; menu(["autre"]); return; }
+    t("chat-question-" + k, "Chat : " + Q[k].q); note(Q[k].q, k);
     bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a);
     await wait(300); occupe = false; menu(["autre", "humain"]);
   }
   let lance = false;
   async function ouvrir(){
     cb.classList.add("on"); $("cbBtn").setAttribute("aria-expanded", "true"); t("chat-ouvert", "Chat ouvert");
-    if (!lance) { lance = true; await dit(["Bonjour ! Je réponds à tes questions sur nos séances photo.", "Choisis ta question :"]); menu(MENU); }
+    if (!lance) { lance = true; await dit(["Bonjour ! Je réponds à tes questions sur nos séances photo.", "Écris ta question, ou choisis-en une :"]); menu(MENU); }
   }
+  async function ecrit(txt){
+    if (occupe) return; occupe = true; chips.innerHTML = "";
+    bulle(txt, "me");
+    let k = comprendre(txt), lignes, acts;
+    if ((k === "prix" || !k) && prixSeance(txt)) { lignes = [prixSeance(txt)]; acts = ["tarifs", "reserver"]; k = "prix-seance"; }
+    else if (k === "salut") { lignes = ["Bonjour ! Pose-moi ta question, ou choisis-en une ci-dessous."]; acts = []; }
+    else if (k && Q[k]) { lignes = Q[k].r; acts = Q[k].a; }
+    else { lignes = ["Je n'ai pas bien compris ta question. Choisis une question ci-dessous, ou écris-nous directement sur WhatsApp : on te répond rapidement."]; acts = ["wa"]; k = "non compris"; }
+    note(txt, k); t("chat-ecrit-" + (k || "aucun"), "Chat écrit : " + (k || "non compris"));
+    await dit(lignes); if (acts.length) actions(acts);
+    await wait(300); occupe = false; menu(k === "salut" || k === "non compris" ? MENU : ["autre", "humain"]);
+  }
+  $("cbForm").addEventListener("submit", e => { e.preventDefault(); const v = $("cbIn").value.trim(); if (!v) return; $("cbIn").value = ""; ecrit(v.slice(0, 300)); });
+
   function fermer(){ cb.classList.remove("on"); $("cbBtn").setAttribute("aria-expanded", "false"); }
   $("cbBtn").addEventListener("click", ouvrir);
   $("cbX").addEventListener("click", fermer);
@@ -1113,5 +1173,6 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   if (/[?&]chat=1/.test(location.search)) setTimeout(ouvrir, 300);
 })();
 </script>
+
 </body>
 </html>
