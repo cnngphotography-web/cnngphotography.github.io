@@ -50,8 +50,8 @@ async function envoyerDemande(o){
   if (ok) {
     if (o.avant) o.avant();
     o.box.innerHTML = `<h3>Merci${o.prenom ? " " + e(o.prenom) : ""} !</h3>
-      <p>Ta demande est bien reçue. On te recontacte sous 48 h${o.tel ? " au " + e(o.tel) : ""}.</p>
-      <p style="margin-top:18px">Envie d'échanger plus vite ? Envoie-nous aussi ton message sur WhatsApp : tu pourras nous montrer tes idées, et on te répond directement.</p>
+      <p>Ta demande est bien reçue. On te recontacte sous 48 h.</p>
+      <p style="margin-top:18px">Pour un échange plus rapide :</p>
       <a class="${o.classeWa || "btn"}" id="suiteWa" href="${lienWhatsApp(texteWa)}" target="_blank" rel="noopener" style="width:100%;margin-top:8px">Continuer sur WhatsApp</a>`;
     o.box.querySelector("#suiteWa").addEventListener("click", () => suiviDemande(ref, "Formulaire + WhatsApp"));
     o.box.hidden = false; o.box.classList.add("on");
