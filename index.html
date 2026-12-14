@@ -1033,7 +1033,6 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
 </div>
 <script>
 (() => {
-  const WA = typeof WHATSAPP !== "undefined" ? WHATSAPP : "590691260476";
   const d = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
   const jeu = d >= "2026-12-14" && d <= "2026-12-25";
   const $ = id => document.getElementById(id), cb = $("cb"), log = $("cbLog"), chips = $("cbChips");
@@ -1043,7 +1042,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   const ACT = {
     tarifs:   { l: "Voir les tarifs", f: () => { fermer(); const s = document.getElementById("tarifs"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
     reserver: { l: "Réserver ma séance", f: () => { fermer(); if (typeof popPick === "function") { popPick(); popOpen(); } else location.href = "./#reserver"; } },
-    wa:       { l: "Nous écrire sur WhatsApp", url: () => "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour CNNG Photography, j'ai une question :") },
+    rappel:   { l: "Être rappelé(e)", f: () => repondre("rappel") },
     insta:    { l: "Voir nos réalisations", url: () => "https://www.instagram.com/cnng_photography" },
     jeu:      { l: "Je tente ma chance", url: () => "jeu.html" },
     choisir:  { l: "M'aider à choisir", f: () => { fermer(); if (typeof showQuiz === "function") showQuiz(false); } }
@@ -1056,7 +1055,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     delai:    { q: "Quand je reçois mes photos ?", r: ["2 à 3 photos en avant-première sous 24 à 48 h, puis ta galerie en ligne sécurisée sous 14 jours ouvrés.", "Réserve vite, les créneaux partent rapidement."], a: ["reserver"] },
     lieux:    { q: "Où se passent les séances ?", r: ["En extérieur, partout en Guadeloupe, y compris aux Saintes et à Marie-Galante, ou en studio.", "Indique ton lieu dans le formulaire, on t'envoie le prix exact du déplacement."], a: ["reserver"] },
     resa:     { q: "Comment réserver ?", r: ["Un acompte de 30 % bloque ta date. Remplis le formulaire de réservation, on te répond sous 48 h et on s'occupe du reste."], a: ["reserver"] },
-    cadeau:   { q: "Carte cadeau", r: ["Oui, tu peux offrir la prestation de son choix. Écris-nous sur WhatsApp pour l'offrir."], a: ["wa"] },
+    cadeau:   { q: "Carte cadeau", r: ["Oui, tu peux offrir la prestation de son choix. Laisse-nous ton prénom et ton numéro, on te rappelle pour l'organiser."], a: ["rappel"] },
     duree:    { q: "Combien de temps dure une séance ?", r: ["Portrait : 1 h ou 2 h. Couple : environ 1 h à 1 h 30. Famille et grossesse : environ 1 h."], a: ["reserver", "tarifs"] },
     photos:   { q: "Combien de photos ?", r: ["Tu reçois une sélection retouchée dans une galerie en ligne sécurisée, avec 2 à 3 photos en avant-première sous 24 à 48 h.", "Envie de découvrir les tiennes ? Réserve ta séance."], a: ["reserver"] },
     tenues:   { q: "Les tenues", r: ["Oui, tu peux te changer pendant la séance : on conseille 2 tenues maximum pour 1 h. On t'aide à les choisir avant la séance."], a: ["reserver"] },
@@ -1067,10 +1066,10 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     report:   { q: "Et si je dois décaler ?", r: ["Tu peux reporter une fois gratuitement, si tu préviens au moins 7 jours avant. Tu peux réserver sans stress."], a: ["reserver"] },
     jeu:      { q: "Le jeu de Noël", r: ["Jusqu'au 25 décembre, joue une fois par jour pour gagner des bons d'achat, des remises… et participer au grand tirage d'un shooting solo."], a: ["jeu"] },
     rappel:   { q: "Être rappelé(e)", r: ["Avec plaisir ! Écris ton prénom et ton numéro (ou ton email), et dis-nous en un mot ce que tu veux : on te recontacte très vite."], a: [] },
-    humain:   { q: "Parler à quelqu'un", r: ["Écris-nous directement sur WhatsApp, on te répond rapidement."], a: ["wa"] }
+    humain:   { q: "Être rappelé(e)", r: [], a: [] }
   };
-  const MENU = (jeu ? ["jeu"] : []).concat(["prix", "choisir", "deroule", "delai", "lieux", "resa", "cadeau", "plus", "rappel", "humain"]);
-  const PLUS = ["duree", "photos", "tenues", "enfants", "pluie", "photogen", "retouche", "report", "humain"];
+  const MENU = (jeu ? ["jeu"] : []).concat(["prix", "choisir", "deroule", "delai", "lieux", "resa", "cadeau", "plus", "rappel"]);
+  const PLUS = ["duree", "photos", "tenues", "enfants", "pluie", "photogen", "retouche", "report", "rappel"];
 
   // Enregistrement des conversations dans le tableau Google (onglet « Chat »)
   const API = "https://script.google.com/macros/s/AKfycbwD2aQGvXZ-Rp08_VcIW6AsAY51RZeLkZCOlEIXuAZR2ygNYvqL1BQ-IWWMZaPxLnIJzA/exec";
@@ -1096,8 +1095,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     ["deroule", ["deroul", "se passe", "comment ca marche", "fonctionne", "moodboard", "guide", "poser", " pose"]],
     ["prix", ["prix", "tarif", "combien", "cout", " cher", "budget", "€", " euro"]],
     ["choisir", ["choisir", "quelle seance", "conseil", "hesite", "laquelle", "recommand"]],
-    ["rappel", ["rappel", "rappeler", "devis", "me contacter", "recontact", "mon numero", "mon mail"]],
-    ["humain", ["parler", "quelqu un", "humain", "whatsapp", "telephone", "appeler", "contacter", "numero"]]
+    ["rappel", ["rappel", "rappeler", "devis", "me contacter", "recontact", "mon numero", "mon mail", "parler", "quelqu un", "humain", "whatsapp", "telephone", "appeler", "contacter", "numero"]]
   ];
   const SALUT = ["bonjour", "salut", "coucou", "bonsoir", "hello", "yo "];
   const comprendre = txt => { const n = norm(txt); for (const [k, ms] of MOTS) if (ms.some(m => n.includes(m))) return k; return SALUT.some(m => n.includes(m)) ? "salut" : ""; };
@@ -1145,10 +1143,9 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   async function repondre(k){
     if (occupe) return; occupe = true; chips.innerHTML = "";
     if (k === "rappel") { note(Q[k].q, "clic rappel"); bulle(Q[k].q, "me"); await dit(Q[k].r); attendContact = true; occupe = false; $("cbIn").focus(); return; }
-    if (k === "humain") { note(Q[k].q, k); bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a); await wait(300); occupe = false; menu(["autre"]); return; }
     t("chat-question-" + k, "Chat : " + Q[k].q); note(Q[k].q, k);
     bulle(Q[k].q, "me"); await dit(Q[k].r); actions(Q[k].a);
-    await wait(300); occupe = false; menu(["autre", "humain"]);
+    await wait(300); occupe = false; menu(["autre", "rappel"]);
   }
   let lance = false;
   async function ouvrir(){
@@ -1166,9 +1163,13 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
         await dit(["Merci, c'est bien noté ! On te recontacte très vite.", "En attendant, tu peux découvrir nos formules."]); actions(["tarifs"]);
         await wait(300); occupe = false; menu(["autre"]); return;
       }
-      note(txt, "rappel incomplet");
-      await dit(["Il me manque ton numéro ou ton email pour te recontacter. Tu peux le réécrire, ou nous écrire directement sur WhatsApp."]); actions(["wa"]);
-      occupe = false; return;
+      const autre = comprendre(txt);
+      if (autre && autre !== "rappel" && autre !== "salut") { attendContact = false; }
+      else {
+        note(txt, "rappel incomplet");
+        await dit(["Il me manque ton numéro ou ton email pour te rappeler. Tu peux le réécrire juste en dessous."]);
+        occupe = false; $("cbIn").focus(); return;
+      }
     }
     let k = comprendre(txt), lignes, acts;
     if (k === "rappel" && estContact(txt)) { note(txt, "rappel"); await dit(["Merci, c'est bien noté ! On te recontacte très vite."]); await wait(300); occupe = false; menu(["autre"]); return; }
@@ -1176,12 +1177,12 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     if ((k === "prix" || !k) && prixSeance(txt)) { lignes = [prixSeance(txt)]; acts = ["tarifs", "reserver"]; k = "prix-seance"; }
     else if (k === "salut") { lignes = ["Bonjour ! Pose-moi ta question, ou choisis-en une ci-dessous."]; acts = []; }
     else if (k && Q[k]) { lignes = Q[k].r; acts = Q[k].a; }
-    else { lignes = ["Je n'ai pas bien compris ta question. Choisis une question ci-dessous, écris-nous sur WhatsApp, ou laisse ton numéro : on te rappelle."]; acts = ["wa"]; k = "non compris"; }
+    else { lignes = ["Je n'ai pas bien compris ta question. Choisis une question ci-dessous, ou laisse-nous ton prénom et ton numéro : on te rappelle."]; acts = ["rappel"]; k = "non compris"; }
     note(txt, k); t("chat-ecrit-" + (k || "aucun"), "Chat écrit : " + (k || "non compris"));
     await dit(lignes); if (acts.length) actions(acts);
     await wait(300); occupe = false;
     if (attendContact) { $("cbIn").focus(); return; }
-    menu(k === "salut" || k === "non compris" ? MENU : ["autre", "humain"]);
+    menu(k === "salut" || k === "non compris" ? MENU : ["autre", "rappel"]);
   }
   $("cbForm").addEventListener("submit", e => { e.preventDefault(); const v = $("cbIn").value.trim(); if (!v) return; $("cbIn").value = ""; ecrit(v.slice(0, 300)); });
 
@@ -1192,6 +1193,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   if (/[?&]chat=1/.test(location.search)) setTimeout(ouvrir, 300);
 })();
 </script>
+
 
 
 </body>
