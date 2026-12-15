@@ -25,3 +25,28 @@
     addEventListener("scroll", maj, { passive: true }); maj();
   }
 })();
+
+/* Scrollytelling : chaque étape du texte change le visuel fixé à l'écran */
+(() => {
+  const scenes = document.querySelectorAll(".scene");
+  if (!scenes.length) return;
+  if (!("IntersectionObserver" in window)) { document.documentElement.classList.remove("js"); return; }
+  // Effet « tapé au clavier » dans la barre de recherche du téléphone
+  const tape = document.querySelector(".tape"); let tapee = false;
+  const taper = () => {
+    if (!tape || tapee) return; tapee = true; const txt = tape.dataset.texte || ""; let i = 0;
+    const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduit) { tape.textContent = txt; return; }
+    const t = setInterval(() => { tape.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(t); }, 55);
+  };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const step = e.target, scene = step.closest(".scene");
+      scene.querySelectorAll(".step").forEach(s => s.classList.toggle("on", s === step));
+      scene.dataset.step = step.dataset.i;
+      if (scene.id === "s1") taper();
+    });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  document.querySelectorAll(".step").forEach(s => io.observe(s));
+})();
