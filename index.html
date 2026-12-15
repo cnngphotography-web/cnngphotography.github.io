@@ -1038,6 +1038,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
 .cb-chips button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:9px 13px;font:400 14px var(--body);cursor:pointer}
 .cb-chips button:hover{border-color:var(--gold)}
 .cb-chips button.hl{border-color:var(--gold);color:var(--gold2)}
+.cb-chips button.on{background:rgba(205,168,107,.18);border-color:var(--gold);color:var(--gold2)}
 .cb-form{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--line)}
 .cb-form input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:0 16px;font:300 16px var(--body)}
 .cb-form input:focus{outline:none;border-color:var(--gold)}
@@ -1069,25 +1070,13 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   const prixF = (id, fi) => { const p = PR(id); if (!p) return ""; const f = p.formules[fi] || p.formules[0]; return (f[2] ? "à partir de " : "") + f[1] + " €"; };
   const nomF = (id, fi) => { const p = PR(id); if (!p) return ""; const f = p.formules[fi] || p.formules[0]; return p.formules.length > 1 ? p.nom + " · " + f[0] : p.nom; };
 
-  /* ===== 1. La découverte du projet (questions de qualification) ===== */
+  /* ===== 1. La découverte du projet (méthode : qui, quoi, quand, où, ce qui compte, reformulation, conseil) ===== */
   const P = {};                                   // les réponses du visiteur
   const OCCASION = [
     ["moi", "Pour moi"], ["couple", "En couple"], ["duo", "À deux (mère-fille, amies…)"], ["grossesse", "Grossesse"], ["famille", "En famille"],
-    ["babyshower", "Baby shower"],
     ["demande", "Demande en mariage"], ["mariage", "Mariage"], ["ceremonie", "Baptême, communion"],
-    ["cadeau", "Offrir une séance"], ["pro", "Événement pro"], ["question", "J'ai juste une question"]
+    ["evenement", "Une fête (anniversaire, baby shower…)"], ["cadeau", "Offrir une séance"], ["pro", "Événement pro"], ["question", "J'ai juste une question"]
   ];
-  const DETAIL = {
-    moi:       { q: "Super ! C'est pour quelle occasion ?", o: ["Un anniversaire", "Mon image pro", "Me faire plaisir", "Autre"] },
-    couple:    { q: "Trop bien ! Qu'est-ce que vous fêtez ?", o: ["Un anniversaire de couple", "Juste pour nous", "Des fiançailles", "Autre"] },
-    duo:       { q: "Super ! Vous êtes ?", o: ["Mère et fille", "Sœurs", "Amies", "Autre"] },
-    grossesse: { q: "Félicitations ! Tu en es à quel mois ?", o: ["Moins de 6 mois", "6 ou 7 mois", "8 mois et plus"] },
-    famille:   { q: "Avec plaisir ! Vous serez qui ?", o: ["Parents et enfants", "Avec un bébé", "Toute la famille, grands-parents compris", "Autre"] },
-    demande:   { q: "Quelle belle surprise ! Tu as déjà une idée de comment tu veux faire ?", o: ["Oui, j'ai mon idée", "Pas encore, j'ai besoin d'aide"] },
-    mariage:   { q: "Félicitations ! Qu'est-ce que tu veux qu'on photographie ?", o: ["La mairie ou l'église", "Toute la journée"] },
-    ceremonie: { q: "Avec plaisir ! Tu veux des photos de quoi ?", o: ["La cérémonie", "La cérémonie et la réception"] }
-  };
-  const QUAND = ["Ce mois-ci", "Dans 1 à 3 mois", "Plus tard", "Je ne sais pas encore"];
   const LIEU = ["À la plage", "Nature, cascade", "En ville", "En studio", "Je ne sais pas encore"];
   const PRIO = [
     ["aise", "Être à l'aise devant l'objectif"], ["unique", "Des photos qui me ressemblent"],
@@ -1100,7 +1089,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     budget: "Le prix est clair dès le départ : tu le vois avant d'envoyer ta demande, et ta date est bloquée avec un acompte de 30 %. Si tu dois décaler, tu peux reporter une fois gratuitement, au moins 7 jours avant.",
     vite:   "Tu reçois 2 à 3 photos en avant-première sous 24 à 48 h, puis ta galerie en ligne sous 14 jours ouvrés."
   };
-  // Ce que la séance apporte, selon le projet
+  // Ce que la prestation apporte
   const BENEF = {
     moi: "Un portrait qui te met en valeur, pour toi ou pour ton image.",
     couple: "Des photos naturelles de votre complicité : on passe aussi par des petits jeux pour que vous soyez vous-mêmes.",
@@ -1109,59 +1098,106 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     famille: "Toute la famille réunie sur des photos que vous garderez longtemps.",
     demande: "On capte le moment où elle dit oui, discrètement, sans rien rater.",
     mariage: "Les moments importants de votre journée, capturés sans que vous ayez à y penser.",
-    ceremonie: "Les moments importants de la cérémonie, capturés sans que vous ayez à y penser."
+    ceremonie: "Les moments importants de la journée, capturés sans que vous ayez à y penser.",
+    evenement: "On capte les moments forts de la fête, la décoration et les proches, sans que personne n'ait à y penser."
   };
-  const pid = () => P.occ === "moi" ? "portrait" : P.occ === "duo" ? "couple" : P.occ;   // « Pour moi » = portrait ; « À deux » = même tarif que le couple
-  const nomConseil = fi => P.occ === "duo" ? "Séance duo" : nomF(pid(), fi);
+
+  // Étapes réutilisables
+  const plusieurs = k => Array.isArray(k) ? k : [k];
+  const E = {
+    quand:   (q) => ({ cle: "quand", q: q || "C'est pour quand, à peu près ?", o: ["Ce mois-ci", "Dans 1 à 3 mois", "Plus tard", "Je ne sais pas encore"], set: k => P.quand = k, libre: true }),
+    date:    (q) => ({ cle: "date", q: q || "C'est prévu pour quand ? Tu peux aussi écrire la date.", o: ["Dans moins de 3 mois", "Dans 3 à 6 mois", "Dans plus de 6 mois", "Pas encore fixé"], set: k => P.quand = k, libre: true }),
+    lieu:    () => ({ cle: "lieu", q: "Tu te vois plutôt où ?", o: LIEU, set: k => P.lieu = k, libre: true }),
+    lieuEvt: (q) => ({ cle: "lieu", q: q || "Et où ? Tu peux écrire la commune.", o: ["À la maison", "Dans une salle", "Au restaurant", "En extérieur"], set: k => P.lieu = k, libre: true }),
+    invites: () => ({ cle: "invités", q: "Il y aura combien d'invités, environ ?", o: ["Moins de 20", "20 à 50", "50 à 100", "Plus de 100"], set: k => P.invites = k, libre: true }),
+    prio:    () => ({ cle: "important", q: "Dernière question : qu'est-ce qui compte le plus pour toi ?", o: PRIO.map(p => p[1]), set: k => P.prio = (PRIO.find(p => p[1] === k) || ["aise"])[0] }),
+    options: (liste) => ({ cle: "options", q: "Tu veux qu'on ajoute quelque chose ? Tu peux en choisir plusieurs.", o: liste, multi: true, set: k => P.options = plusieurs(k).filter(x => x !== "Non merci") })
+  };
+  const OPT_SEANCE = ["Des tirages photo", "Un album", "Non merci"];
+  const OPT_EVT = ["Un vidéaste", "Un créateur de contenu (reels)", "Des tirages photo", "Un album", "Non merci"];
+
+  // Les parcours : questions posées selon le projet
+  const PARCOURS = {
+    moi: [
+      { cle: "occasion", q: "Super ! C'est pour quelle occasion ?", o: ["Un anniversaire", "Mon image pro", "Me faire plaisir", "Autre"], set: k => P.det = k, libre: true },
+      { cle: "tenues", q: "Tu aimerais combien de tenues ?", o: ["Une seule", "Deux", "Trois ou plus"], set: k => P.tenues = k, libre: true },
+      E.quand(), E.lieu(), E.prio(), E.options(OPT_SEANCE)],
+    couple: [
+      { cle: "occasion", q: "Trop bien ! Qu'est-ce que vous fêtez ?", o: ["Un anniversaire de couple", "Juste pour nous", "Des fiançailles", "Autre"], set: k => P.det = k, libre: true },
+      E.quand(), E.lieu(), E.prio(), E.options(OPT_SEANCE)],
+    duo: [
+      { cle: "qui", q: "Super ! Vous êtes ?", o: ["Mère et fille", "Sœurs", "Amies", "Autre"], set: k => P.qui = k, libre: true },
+      { cle: "occasion", q: "C'est pour quelle occasion ?", o: ["Un anniversaire", "La fête des mères", "Juste pour nous", "Autre"], set: k => P.det = k, libre: true },
+      E.quand(), E.lieu(), E.prio(), E.options(OPT_SEANCE)],
+    grossesse: [
+      { cle: "mois", q: "Félicitations ! Tu en es à quel mois ?", o: ["Moins de 6 mois", "6 ou 7 mois", "8 mois et plus"], set: k => P.det = k, libre: true },
+      { cle: "qui", q: "Tu veux poser seule, ou avec tes proches ?", o: ["Seule", "Avec mon conjoint", "Avec mon conjoint et mes enfants"], set: k => P.qui = k, libre: true },
+      E.quand(), E.lieu(), E.prio(), E.options(OPT_SEANCE)],
+    famille: [
+      { cle: "nombre", q: "Avec plaisir ! Vous serez combien ?", o: ["3 ou 4", "5 à 8", "Plus de 8"], set: k => P.qui = k, libre: true },
+      { cle: "bébé", q: "Il y aura un bébé ?", o: ["Oui", "Non"], set: k => P.bebe = k },
+      E.quand(), E.lieu(), E.prio(), E.options(OPT_SEANCE)],
+    demande: [
+      { cle: "idée", q: "Quelle belle surprise ! Tu as déjà une idée de comment tu veux faire ?", o: ["Oui, j'ai mon idée", "Pas encore, j'ai besoin d'aide"], set: k => P.det = k },
+      { cle: "lieu", q: "Tu as déjà un lieu en tête ? Tu peux l'écrire.", o: ["Une plage", "Un restaurant", "Un lieu en nature", "Pas encore"], set: k => P.lieu = k, libre: true },
+      E.date(), E.prio(), E.options(OPT_EVT)],
+    mariage: [
+      { cle: "moments", q: "Félicitations ! Qu'est-ce que tu veux qu'on photographie ? Tu peux en choisir plusieurs.", o: ["Les préparatifs", "La mairie", "L'église", "La séance couple", "Le cocktail", "La soirée"], multi: true, set: k => P.moments = plusieurs(k) },
+      E.date("C'est prévu pour quand ? Tu peux aussi écrire la date."), E.lieuEvt("Où se passe le mariage ? Tu peux écrire la commune."), E.invites(), E.options(OPT_EVT)],
+    ceremonie: [
+      { cle: "type", q: "Avec plaisir ! C'est pour quelle cérémonie ?", o: ["Un baptême", "Une communion", "Une confirmation", "Autre"], set: k => P.det = k, libre: true },
+      { cle: "moments", q: "Qu'est-ce que tu veux qu'on photographie ? Tu peux en choisir plusieurs.", o: ["Les préparatifs", "La cérémonie", "La réception"], multi: true, set: k => P.moments = plusieurs(k) },
+      E.date(), E.lieuEvt("Où se passe la cérémonie ? Tu peux écrire la commune."), E.invites(), E.options(OPT_EVT)],
+    evenement: [
+      { cle: "type", q: "Avec plaisir ! C'est quoi comme fête ?", o: ["Un anniversaire", "Une baby shower", "Une fête de famille", "Autre"], si: () => !P.det, set: k => P.det = k, libre: true },
+      E.date(), E.lieuEvt(),
+      { cle: "durée", q: "Combien de temps tu souhaites qu'on soit présents ?", o: ["1 h", "2 h", "3 h", "Toute la fête"], set: k => P.duree = k, libre: true },
+      { cle: "photos", q: "Les photos, c'est surtout pour " + "les personnes à l'honneur, ou aussi avec les invités ?", o: ["Les personnes à l'honneur", "Avec les invités"], set: k => P.photos = k },
+      E.invites(), E.options(OPT_EVT)]
+  };
+  const DETAIL = PARCOURS;                        // (compatibilité : projets qui ont un parcours)
+
+  const pid = () => ({ moi: "portrait", duo: "couple" })[P.occ] || P.occ;   // « Pour moi » = portrait ; « À deux » = même tarif que le couple
   const formule = () => {
     switch (P.occ) {
+      case "moi": return P.tenues === "Trois ou plus" ? 1 : 0;
       case "grossesse": return P.lieu === "En studio" ? 1 : 0;
-      case "demande": return P.det === "Pas encore, j'ai besoin d'aide" ? 1 : 0;
-      case "mariage": return P.det === "Toute la journée" ? 1 : 0;
-      case "ceremonie": return P.det === "La cérémonie et la réception" ? 1 : 0;
+      case "demande": return /^Pas encore/.test(P.det || "") ? 1 : 0;
+      case "mariage": return (P.moments || []).every(m => m === "La mairie" || m === "L'église") ? 0 : 1;
+      case "ceremonie": return (P.moments || []).length === 1 && P.moments[0] === "La cérémonie" ? 0 : 1;
       default: return 0;
     }
   };
+  const nomConseil = fi => ({
+    moi: ["une séance portrait d'1 h", "une séance portrait de 2 h"], couple: ["une séance couple"], duo: ["une séance duo"],
+    grossesse: ["une séance grossesse en extérieur", "une séance grossesse en studio"], famille: ["une séance famille"],
+    demande: ["la formule captation", "la formule organisation et captation"], mariage: ["la formule mairie ou église", "la formule complète"],
+    ceremonie: ["la formule cérémonie", "la formule complète"], evenement: ["une captation de ta fête"] })[P.occ][fi] || "";
+  const bas = x => { x = String(x || ""); return x.charAt(0).toLowerCase() + x.slice(1); };   // minuscule au début, sans toucher aux noms propres
   const resume = () => [
-    "Projet : " + (OCCASION.find(o => o[0] === P.occ) || ["", ""])[1].toLowerCase() + (P.det ? ", " + P.det.toLowerCase() : ""),
-    P.quand ? "Quand : " + P.quand.toLowerCase() : "",
-    P.lieu ? "Lieu : " + P.lieu.toLowerCase() : "",
-    P.prio ? "Important : " + (PRIO.find(p => p[0] === P.prio) || ["", ""])[1].toLowerCase() : ""
+    "Projet : " + bas((OCCASION.find(o => o[0] === P.occ) || ["", ""])[1]) + (P.det ? ", " + bas(P.det) : ""),
+    P.qui ? "Qui : " + bas(P.qui) : "", P.bebe === "Oui" ? "Avec un bébé" : "", P.tenues ? "Tenues : " + bas(P.tenues) : "",
+    P.moments ? "Moments : " + P.moments.map(bas).join(", ") : "",
+    P.quand ? "Quand : " + bas(P.quand) : "", P.lieu ? "Lieu : " + bas(P.lieu) : "",
+    P.duree ? "Présence : " + bas(P.duree) : "", P.photos ? "Photos : " + bas(P.photos) : "", P.invites ? "Invités : " + bas(P.invites) : "",
+    P.prio ? "Important : " + bas((PRIO.find(p => p[0] === P.prio) || ["", ""])[1]) : "",
+    P.options && P.options.length ? "Options souhaitées : " + P.options.map(bas).join(", ") : ""
   ].filter(Boolean).join(" · ");
-
-  let etape = "occ";                              // étape en cours, pour reprendre après une question
-  function poser(){
-    if (etape === "occ") return choix(OCCASION, (k, l) => { P.occ = k; note(l, "projet"); return k === "question" ? faq() : k === "cadeau" ? cadeau() : k === "babyshower" ? babyShower() : k === "pro" ? pro() : suite("det"); });
-    if (etape === "det") return choix(DETAIL[P.occ].o.map(o => [o, o]), (k) => { P.det = k; note(k, "détail"); suite("quand"); }, true);
-    if (etape === "quand") return choix(QUAND.map(o => [o, o]), (k) => { P.quand = k; note(k, "quand"); suite(["mariage", "ceremonie", "demande"].includes(P.occ) ? "prio" : "lieu"); }, true);
-    if (etape === "lieu") return choix(LIEU.map(o => [o, o]), (k) => { P.lieu = k; note(k, "lieu"); suite("prio"); }, true);
-    if (etape === "prio") return choix(PRIO, (k, l) => { P.prio = k; note(l, "important"); suite("reco"); });
-    if (etape === "fin") return menu(["reserver", "rappel", "autre"]);
-  }
-  const TXT = {
-    det: () => DETAIL[P.occ].q,
-    quand: () => "C'est pour quand, à peu près ?",
-    lieu: () => "Tu te vois plutôt où ?",
-    prio: () => "Dernière question : qu'est-ce qui compte le plus pour toi ?"
+  // La reformulation, en une phrase naturelle
+  const reformule = () => {
+    const bouts = [];
+    const occ = { moi: "une séance pour toi", couple: "une séance couple", duo: "une séance à deux" + (P.qui && P.qui !== "Autre" ? " (" + bas(P.qui) + ")" : ""), grossesse: "une séance grossesse" + (P.qui && P.qui !== "Seule" ? " " + bas(P.qui) : ""), famille: "une séance famille" + (P.qui ? " (" + bas(P.qui) + " personnes" + (P.bebe === "Oui" ? ", avec un bébé" : "") + ")" : ""), demande: "ta demande en mariage", mariage: "votre mariage", ceremonie: bas(P.det && P.det !== "Autre" ? P.det : "ta cérémonie"), evenement: bas(P.det && P.det !== "Autre" ? P.det : "ta fête") }[P.occ];
+    bouts.push(occ);
+    if (P.det && ["moi", "couple", "duo"].includes(P.occ) && P.det !== "Autre") bouts.push("pour " + bas(P.det).replace(/^un /, "un ").replace(/^me faire plaisir/, "te faire plaisir").replace(/^mon image pro/, "ton image pro").replace(/^juste pour nous/, "vous faire plaisir"));
+    if (P.moments) bouts.push("avec " + P.moments.map(bas).join(", "));
+    if (P.quand && !/^je ne sais|^pas encore/i.test(P.quand)) bouts.push(bas(P.quand));
+    if (P.lieu && !/^je ne sais|^pas encore/i.test(P.lieu)) bouts.push(bas(P.lieu));
+    if (P.invites) bouts.push(bas(P.invites) + " invités");
+    return "Si je résume : " + bouts.filter(Boolean).join(", ") + ".";
   };
-  async function suite(e){
-    etape = e;
-    if (e === "reco") return reco();
-    await dit([TXT[e]()]); poser();
-  }
-  async function reco(){
-    const fi = formule();
-    const lignes = [RASSURE[P.prio], "Pour ton projet, je te conseille : " + nomConseil(fi) + ", " + prixF(pid(), fi) + ".", BENEF[P.occ]];
-    if (P.occ === "demande" && fi === 1) lignes.push("Avec cette formule, on s'occupe aussi de la surprise : le repérage, la mise en scène et la coordination.");
-    lignes.push(P.quand === "Ce mois-ci" ? "Pour ce mois-ci, réserve vite : les créneaux partent rapidement." : "Tu peux déjà bloquer ta date : il te suffit d'envoyer ta demande, on te répond sous 48 h.");
-    note(resume(), "conseil : " + nomConseil(fi)); t("chat-conseil-" + P.occ, "Chat : conseil " + P.occ);
-    await dit(lignes);
-    etape = "fin";
-    actions(["reserver", "rappel"]);
-    menu(["autre"]);
-  }
-  /* ===== Parcours guidés : offrir une séance, baby shower ===== */
-  let parcours = null;
+
+  /* Moteur des parcours : une question à la fois, boutons ou réponse écrite */
+  let etape = "occ", parcours = null;
   async function lancer(etapes, fin){ etape = "parcours"; parcours = { etapes, i: 0, fin }; await etapeSuivante(); }
   async function etapeSuivante(){
     const p = parcours; if (!p) return;
@@ -1174,10 +1210,44 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   function reposer(){
     const p = parcours; if (!p) return poser();
     const e = p.etapes[p.i], o = typeof e.o === "function" ? e.o() : e.o;
-    choix(o.map(x => [x, x]), k => { e.set(k); note(k, e.cle); p.i++; etapeSuivante(); }, !!e.libre);
+    const suite = (k, l) => { e.set(k); note(Array.isArray(l) ? l.join(", ") : l, e.cle); p.i++; etapeSuivante(); };
+    if (e.multi) return choixMulti(o, suite);
+    choix(o.map(x => [x, x]), suite, !!e.libre);
+  }
+  function poser(){
+    if (etape === "parcours" && parcours) return reposer();
+    if (etape === "fin") return menu([["mariage", "ceremonie", "demande"].includes(P.occ) ? "reserverDate" : P.occ === "evenement" ? "devis" : "reserver", "rappel", "autre"]);
+    etape = "occ";
+    choix(OCCASION, (k, l) => { note(l, "projet"); demarrer(k); });
+  }
+  function demarrer(k, preset){
+    Object.keys(P).forEach(x => delete P[x]); P.occ = k; if (preset) P.det = preset;
+    if (k === "question") return faq();
+    if (k === "cadeau") return cadeau();
+    if (k === "pro") return pro();
+    lancer(PARCOURS[k], reco);
   }
 
-  // Offrir une séance
+  async function reco(){
+    const fi = formule(), devis = ["evenement"].includes(P.occ);
+    const lignes = [reformule()];
+    if (P.prio) lignes.push(RASSURE[P.prio]);
+    if (devis) lignes.push(BENEF.evenement + " Chaque fête est différente : on te prépare ton devis.");
+    else {
+      let prix = prixF(pid(), fi); if (!/^à partir/.test(prix)) prix = "à " + prix; if (P.occ === "famille") prix += ", selon le nombre de personnes";
+      lignes.push("Pour ton projet, je te conseille " + nomConseil(fi) + ", " + prix + ". " + (BENEF[P.occ] || ""));
+    }
+    if (P.occ === "demande" && fi === 1) lignes.push("Avec cette formule, on s'occupe aussi de la surprise : le repérage, la mise en scène et la coordination.");
+    if (P.options && P.options.length) lignes.push("Pour " + P.options.map(bas).join(", ") + ", on te fait une proposition avec ta réservation.");
+    if (!devis) lignes.push(P.quand === "Ce mois-ci" ? "Pour ce mois-ci, réserve vite : les créneaux partent rapidement." : "Tu peux déjà bloquer ta date : il te suffit d'envoyer ta demande, on te répond sous 48 h.");
+    note(resume(), "conseil : " + (devis ? "devis" : nomConseil(fi))); t("chat-conseil-" + P.occ, "Chat : conseil " + P.occ);
+    await dit(lignes);
+    etape = "fin";
+    actions([devis ? "devis" : ["mariage", "ceremonie", "demande"].includes(P.occ) ? "reserverDate" : "reserver", "rappel"]);
+    menu(["autre"]);
+  }
+
+  /* Offrir une séance */
   const G = {};
   const ELLE = () => G.pour === "Mon chéri, ma chérie" ? "elle ou lui" : "elle";
   const CADEAU = [
@@ -1189,7 +1259,8 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     { cle: "cadeau qui pose", si: () => G.pour === "Autre", q: "Qui va poser ?", o: ["Une personne", "Deux personnes", "Trois ou plus"], set: k => G.nb = k },
     { cle: "cadeau maman", si: () => G.pour === "Une future maman", q: "Félicitations à elle ! C'est pour immortaliser sa grossesse, ou pour sa baby shower ?", o: ["Sa grossesse", "Sa baby shower"], set: k => G.maman = k },
     { cle: "cadeau mois", si: () => G.maman === "Sa grossesse", q: "Elle en est à quel mois ?", o: ["Moins de 6 mois", "6 ou 7 mois", "8 mois et plus"], set: k => G.mois = k },
-    { cle: "cadeau occasion", si: () => G.maman !== "Sa baby shower", q: "C'est pour quelle occasion ?", o: ["Un anniversaire", "Noël", "La Saint-Valentin", "La fête des mères", "Juste pour faire plaisir"], set: k => G.occasion = k, libre: true }
+    { cle: "cadeau occasion", si: () => G.maman !== "Sa baby shower", q: "C'est pour quelle occasion ?", o: ["Un anniversaire", "Noël", "La Saint-Valentin", "La fête des mères", "Juste pour faire plaisir"], set: k => G.occasion = k, libre: true },
+    { cle: "cadeau options", si: () => G.maman !== "Sa baby shower", q: "Tu veux ajouter quelque chose au cadeau ? Tu peux en choisir plusieurs.", o: ["Des tirages photo", "Un album", "Non merci"], multi: true, set: k => G.options = plusieurs(k).filter(x => x !== "Non merci") }
   ];
   const seanceCadeau = () => {
     if (G.pour === "Une future maman") return "grossesse";
@@ -1201,51 +1272,23 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     return "portrait";
   };
   const TEXTE_CADEAU = {
-    portrait: () => ["une séance portrait d'1 h, à " + prixF("portrait", 0), "Un vrai moment rien que pour " + (G.pour === "Mon chéri, ma chérie" ? "elle ou lui" : "elle") + " : pas besoin de savoir poser, le photographe guide du début à la fin."],
+    portrait: () => ["une séance portrait d'1 h, à " + prixF("portrait", 0), "Un vrai moment rien que pour " + ELLE() + " : pas besoin de savoir poser, le photographe guide du début à la fin."],
     couple: () => ["une séance couple, " + prixF("couple", 0), "Un moment à deux, avec des photos naturelles de votre complicité."],
     duo: () => ["une séance duo, " + prixF("couple", 0), "Un moment à deux, et des photos que vous garderez longtemps. On vous guide du début à la fin, même si vous n'avez jamais posé."],
     famille: () => ["une séance famille, " + prixF("famille", 0), "Toute la famille réunie sur des photos que vous garderez longtemps."],
     grossesse: () => ["une séance grossesse en extérieur, à " + prixF("grossesse", 0) + " (" + prixF("grossesse", 1) + " en studio)", "Un souvenir de ce moment unique, qu'elle gardera toute sa vie."]
   };
-  const pourQuoi = () => {
-    const o = G.occasion || "";
-    if (o === "Un anniversaire") return "Pour son anniversaire";
-    if (o === "Noël") return "Pour Noël";
-    if (o === "La Saint-Valentin") return "Pour la Saint-Valentin";
-    if (o === "La fête des mères") return "Pour la fête des mères";
-    if (o === "Juste pour faire plaisir") return "Pour lui faire plaisir";
-    return "Pour cette occasion";
-  };
-  const resumeCadeau = () => ["Carte cadeau pour : " + (G.pour || "").toLowerCase(), "Séance conseillée : " + seanceCadeau(), G.mois ? "Grossesse : " + G.mois.toLowerCase() : "", G.occasion ? "Occasion : " + G.occasion.toLowerCase() : ""].filter(Boolean).join(" · ");
+  const pourQuoi = () => ({ "Un anniversaire": "Pour son anniversaire", "Noël": "Pour Noël", "La Saint-Valentin": "Pour la Saint-Valentin", "La fête des mères": "Pour la fête des mères", "Juste pour faire plaisir": "Pour lui faire plaisir" })[G.occasion] || "Pour cette occasion";
+  const resumeCadeau = () => ["Carte cadeau pour : " + bas(G.pour), "Séance conseillée : " + seanceCadeau(), G.mois ? "Grossesse : " + bas(G.mois) : "", G.occasion ? "Occasion : " + bas(G.occasion) : "", G.options && G.options.length ? "Options : " + G.options.map(bas).join(", ") : ""].filter(Boolean).join(" · ");
   async function cadeau(){ Object.keys(G).forEach(k => delete G[k]); lancer(CADEAU, finCadeau); }
   async function finCadeau(){
-    if (G.maman === "Sa baby shower") { B.cadeau = true; return babyShower(true); }
+    if (G.maman === "Sa baby shower") { await dit(["Avec plaisir ! Je te pose quelques questions pour préparer ton devis."]); Object.keys(P).forEach(x => delete P[x]); P.occ = "evenement"; P.det = "Une baby shower (cadeau)"; return lancer(PARCOURS.evenement, reco); }
     const s = seanceCadeau(), [offre, benef] = TEXTE_CADEAU[s]();
     note(resumeCadeau(), "conseil cadeau : " + s); t("chat-conseil-cadeau-" + s, "Chat : conseil cadeau " + s);
-    await dit([pourQuoi() + ", je te conseille " + offre + ". " + benef, "Tu offres une carte cadeau numérique, valable 60 jours. Si tu préfères, on peut aussi l'imprimer et la livrer, en supplément."]);
+    const l = [pourQuoi() + ", je te conseille " + offre + ". " + benef, "Tu offres une carte cadeau numérique, valable 60 jours. Si tu préfères, on peut aussi l'imprimer et la livrer, en supplément."];
+    if (G.options && G.options.length) l.push("Pour " + G.options.map(bas).join(", ") + ", on te fait une proposition avec la carte.");
+    await dit(l);
     etape = "fin"; actions(["offrir", "rappel"]); menu(["autre"]);
-  }
-
-  // Baby shower (sur devis)
-  const B = {};
-  const BABY = [
-    { cle: "baby quand", q: "C'est prévu pour quand ?", o: ["Ce mois-ci", "Dans 1 à 3 mois", "Plus tard", "Je ne sais pas encore"], set: k => B.quand = k, libre: true },
-    { cle: "baby lieu", q: "Et où ?", o: ["À la maison", "Dans une salle", "Au restaurant", "En extérieur"], set: k => B.lieu = k, libre: true },
-    { cle: "baby durée", q: "Combien de temps tu souhaites qu'on soit présents ?", o: ["1 h", "2 h", "Toute la fête", "Je ne sais pas"], set: k => B.duree = k, libre: true },
-    { cle: "baby photos", q: "Les photos, c'est surtout pour les futurs parents, ou aussi avec les invités ?", o: ["Les futurs parents", "Avec les invités"], set: k => B.photos = k },
-    { cle: "baby invités", q: "Il y aura combien d'invités, environ ?", o: ["Moins de 20", "20 à 50", "Plus de 50"], set: k => B.invites = k, libre: true }
-  ];
-  const resumeBaby = () => ["Baby shower" + (B.cadeau ? " (cadeau)" : ""), "Quand : " + (B.quand || "à préciser").toLowerCase(), "Lieu : " + (B.lieu || "à préciser").toLowerCase(), "Présence : " + (B.duree || "à préciser").toLowerCase(), "Photos : " + (B.photos || "").toLowerCase(), "Invités : " + (B.invites || "").toLowerCase()].join(" · ");
-  async function babyShower(depuisCadeau){
-    if (!depuisCadeau) { Object.keys(B).forEach(k => delete B[k]); }
-    await dit(["Avec plaisir ! Je te pose quelques questions pour préparer ton devis."]);
-    lancer(BABY, finBaby);
-  }
-  async function finBaby(){
-    note(resumeBaby(), "baby shower : devis"); t("chat-babyshower", "Chat : baby shower");
-    await dit(["Parfait ! Une baby shower " + (B.quand || "").toLowerCase() + ", " + (B.lieu || "").toLowerCase() + ", " + (B.duree || "").toLowerCase() + " de présence, " + (B.photos === "Avec les invités" ? "avec les invités" : "surtout pour les futurs parents") + " (" + (B.invites || "").toLowerCase() + " invités).",
-      "On capte les moments forts de la fête, la décoration et les proches, sans que personne n'ait à y penser. Chaque baby shower est différente : on te prépare ton devis."]);
-    etape = "fin"; actions(["devisbaby", "rappel"]); menu(["autre"]);
   }
   async function pro(){ await dit(["Avec plaisir ! Chaque événement est unique : dis-nous en un peu plus dans le formulaire, et on t'envoie ton devis."]); etape = "fin"; actions(["devispro", "rappel"]); menu(["autre"]); }
 
@@ -1301,11 +1344,12 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
                 setTimeout(() => { const sel = document.getElementById("gOff"), s = seanceCadeau(), p = PR(s === "duo" ? "couple" : s);
                   if (sel && p) { const i = [...sel.options].findIndex(o => o.textContent.startsWith(p.nom + " ·")); if (i > -1) { sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
                   const pr = document.getElementById("cPrec"); if (pr && !pr.value) { pr.value = resumeCadeau() + (s === "duo" ? " (séance duo)" : "") + " (via le chat)"; pr.dispatchEvent(new Event("input", { bubbles: true })); } }, 120); } },
-    devisbaby:{ l: "Je reçois mon devis", f: () => { note(resumeBaby(), "formulaire ouvert"); fermer(); if (typeof openPro !== "function") return; openPro();
+    devis:    { l: "Je reçois mon devis", f: () => { note(resume(), "formulaire ouvert"); fermer(); if (typeof openPro !== "function") return; openPro();
                 setTimeout(() => { const set = (id, v) => { const el = document.getElementById(id); if (el && v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); } };
                   set("pS", "Particulier"); const ty = document.getElementById("pT"); if (ty) { ty.value = "Autre"; ty.dispatchEvent(new Event("change", { bubbles: true })); }
-                  set("pL", [B.lieu, B.duree].filter(Boolean).join(" · ")); set("cPrec", resumeBaby() + " (via le chat)"); }, 120); } },
+                  set("pL", [P.lieu, P.duree].filter(Boolean).join(" · ")); set("cPrec", resume() + " (via le chat)"); }, 120); } },
     devispro: { l: "Je demande mon devis", f: () => { note("événement pro", "formulaire ouvert"); fermer(); if (typeof openPro === "function") openPro(); } },
+    reserverDate: { l: "Je réserve ma date", f: () => ACT.reserver.f() },
     rappel:   { l: "Je préfère être rappelé(e)", f: () => demanderContact() },
     jeu:      { l: "Je tente ma chance", url: "jeu.html" }
   };
@@ -1345,6 +1389,25 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
       chips.appendChild(b);
     });
   }
+  // Choix multiple : on coche, puis « Valider »
+  function choixMulti(liste, cb2){
+    chips.innerHTML = ""; const pris = new Set();
+    enCours = { liste: liste.map(x => [x, x]), cb: (k, l) => cb2(plusieurs(k), plusieurs(l)), libre: true, multi: true };
+    const ok = document.createElement("button"); ok.type = "button"; ok.className = "hl"; ok.textContent = "Valider"; ok.disabled = true; ok.style.opacity = ".5";
+    liste.forEach(l => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", async () => {
+        if (occupe) return;
+        if (l === "Non merci") { occupe = true; enCours = null; chips.innerHTML = ""; bulle(l, "me"); await wait(250); occupe = false; return cb2([l], [l]); }
+        pris.has(l) ? pris.delete(l) : pris.add(l);
+        const on = pris.has(l); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); b.textContent = (on ? "✓ " : "") + l;
+        ok.disabled = !pris.size; ok.style.opacity = pris.size ? "1" : ".5";
+      });
+      chips.appendChild(b);
+    });
+    ok.addEventListener("click", async () => { if (occupe || !pris.size) return; occupe = true; enCours = null; const v = liste.filter(x => pris.has(x)); chips.innerHTML = ""; bulle(v.join(", "), "me"); await wait(250); occupe = false; cb2(v, v); });
+    chips.appendChild(ok);
+  }
   // Retrouver le bouton correspondant à une réponse écrite (« c'est pour ma maman » → « Ma mère »)
   const VIDE = new Set(["pour", "avec", "juste", "elle", "lui", "mon", "ma", "mes", "une", "un", "des", "les", "la", "le", "de", "du", "et", "ou", "a", "en", "c", "est", "j", "ai", "moi", "nous", "vous", "plus", "dans", "autre", "pas", "encore"]);
   // Groupes de mots équivalents, du plus précis au plus général
@@ -1377,7 +1440,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     liste.forEach(k => {
       const b = document.createElement("button"); b.type = "button";
       if (k === "autre") { b.textContent = "J'ai une autre question"; b.addEventListener("click", faq); }
-      else if (k === "reprendre") { b.textContent = "On reprend mon projet"; b.className = "hl"; b.addEventListener("click", async () => { if (etape === "fin") { menu(["reserver", "rappel", "autre"]); return; } if (etape === "parcours" && parcours) { const e = parcours.etapes[parcours.i]; await dit([typeof e.q === "function" ? e.q() : e.q]); return reposer(); } await dit([etape === "occ" ? "C'est pour quel projet ?" : TXT[etape]()]); poser(); }); }
+      else if (k === "reprendre") { b.textContent = "On reprend mon projet"; b.className = "hl"; b.addEventListener("click", async () => { if (etape === "fin") return poser(); if (etape === "parcours" && parcours) { const e = parcours.etapes[parcours.i]; await dit([typeof e.q === "function" ? e.q() : e.q]); return reposer(); } await dit(["C'est pour quel projet ?"]); poser(); }); }
       else if (ACT[k]) { b.textContent = ACT[k].l; b.className = "hl"; b.addEventListener("click", ACT[k].f || (() => location.href = ACT[k].url)); }
       else { b.textContent = Q[k].q; if (k === "jeu") b.className = "hl"; b.addEventListener("click", () => repondre(k)); }
       chips.appendChild(b);
@@ -1391,7 +1454,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     await dit(Q[k].r); if (Q[k].a) actions(Q[k].a);
     await wait(250); occupe = false; apresQuestion();
   }
-  function apresQuestion(){ if (enCours) { const e = enCours; choix(e.liste, e.cb, e.libre); const b = document.createElement("button"); b.type = "button"; b.textContent = "J'ai une autre question"; b.addEventListener("click", faq); chips.appendChild(b); return; } menu(etape === "fin" ? ["reserver", "rappel", "autre"] : etape === "occ" ? ["autre"] : ["reprendre", "autre"]); if (etape === "occ") { const b = document.createElement("button"); b.type = "button"; b.className = "hl"; b.textContent = "Trouver ma séance"; b.addEventListener("click", async () => { await dit(["C'est pour quel projet ?"]); poser(); }); chips.prepend(b); } }
+  function apresQuestion(){ if (etape === "fin" && !enCours) { poser(); return; } if (enCours) { const e = enCours; if (e.multi) { choixMulti(e.liste.map(x => x[1]), e.cb); } else choix(e.liste, e.cb, e.libre); const b = document.createElement("button"); b.type = "button"; b.textContent = "J'ai une autre question"; b.addEventListener("click", faq); chips.appendChild(b); return; } menu(etape === "fin" ? ["reserver", "rappel", "autre"] : etape === "occ" ? ["autre"] : ["reprendre", "autre"]); if (etape === "occ") { const b = document.createElement("button"); b.type = "button"; b.className = "hl"; b.textContent = "Trouver ma séance"; b.addEventListener("click", async () => { await dit(["C'est pour quel projet ?"]); poser(); }); chips.prepend(b); } }
 
   /* ===== 5. Ce que la personne écrit ===== */
   async function ecrit(txt){
@@ -1410,7 +1473,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
       const e = enCours, m = trouver(txt, e.liste), question = /\?\s*$/.test(txt) && comprendre(txt) && comprendre(txt) !== "salut";
       if (m && !question) { enCours = null; occupe = false; return e.cb(m[0], m[1]); }
       if (!question && e.libre) { enCours = null; occupe = false; return e.cb(txt.slice(0, 120), txt.slice(0, 120)); }
-      if (!question && comprendre(txt) !== "rappel") { await dit(["Tu peux choisir une réponse ci-dessous, ou me le dire autrement."]); occupe = false; return choix(e.liste, e.cb, e.libre); }
+      if (!question && comprendre(txt) !== "rappel") { await dit(["Tu peux choisir une réponse ci-dessous, ou me le dire autrement."]); occupe = false; return e.multi ? choixMulti(e.liste.map(x => x[1]), e.cb) : choix(e.liste, e.cb, e.libre); }
     }
     const k = comprendre(txt);
     if (k === "rappel" && estContact(txt)) { note(txt, "rappel"); await dit(["Merci, c'est bien noté ! On te rappelle très vite."]); occupe = false; menu(["autre"]); return; }
@@ -1420,10 +1483,10 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
       // La personne parle d'une séance : on enchaîne sur la découverte de son projet
       note(txt, "séance citée : " + s.id); occupe = false;
       const occ = s.id === "portrait" ? "moi" : s.id;
-      if (DETAIL[occ] && etape === "occ") { P.occ = occ; await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Je te pose 3 petites questions pour te conseiller la bonne formule."]); return suite("det"); }
+      if (PARCOURS[occ] && etape === "occ") { await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Je te pose quelques petites questions pour te conseiller la bonne formule."]); return demarrer(occ); }
       await dit(["La séance " + s.nom.toLowerCase() + " est " + prixF(s.id, 0) + ". Tu vois toutes les formules sur la page Tarifs."]); return apresQuestion();
     }
-    if (k === "salut") { note(txt, "salut"); occupe = false; await dit(["Bonjour ! Dis-moi, c'est pour quel projet ?"]); etape = "occ"; return poser(); }
+    if (k === "salut") { note(txt, "salut"); occupe = false; await dit(["Bonjour ! Dis-moi, c'est pour quel projet ?"]); if (etape !== "parcours") etape = "occ"; return poser(); }
     if (k && Q[k]) { occupe = false; return repondre(k, true); }
     note(txt, "non compris"); t("chat-non-compris", "Chat : non compris");
     await dit(["Je n'ai pas bien compris. Choisis une réponse ci-dessous, ou laisse-moi ton prénom et ton numéro : on te rappelle pour en parler."]);
@@ -1443,6 +1506,9 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   if (/[?&]chat=1/.test(location.search)) setTimeout(ouvrir, 300);
 })();
 </script>
+
+
+
 
 
 
