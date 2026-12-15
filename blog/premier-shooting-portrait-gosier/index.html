@@ -32,104 +32,87 @@
 {"@type":"Question","name":"Quand reçoit-on ses photos après un shooting ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevez 2 à 3 photos en avant-première sous 24 à 48 heures, puis votre galerie en ligne privée sous 14 jours ouvrés."}}
 ]}]}
 </script>
-<style>
-:root{color-scheme:dark;--bg:#0A0908;--bg3:#1E1B18;--line:rgba(205,168,107,.18);--text:#F1EADF;--muted:#B3A898;--soft:#DED5C9;--gold:#CDA86B;--gold2:#E2C48F;--title:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:300 18px/1.75 var(--body);overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:var(--gold2)}
-h1,h2,h3{font-family:var(--title);font-weight:500;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.narrow{max-width:740px}
-.kick{font:500 13px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:16px 28px;font:500 16px var(--body);text-decoration:none;background:var(--gold);color:#17120A}
-.btn:hover{background:var(--gold2)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.top{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font:600 19px var(--title);letter-spacing:.3em;text-decoration:none;color:var(--text)}
-.top a.back{font-size:14px;color:var(--soft);text-decoration:none}
-.crumb{font-size:14px;color:var(--muted);margin:28px 0 18px}.crumb a{color:var(--muted)}
-h1{font-size:clamp(36px,6vw,56px);margin:8px 0 14px}
-.meta{color:var(--muted);font-size:15px;margin:0 0 26px}
-.cover{margin:0 0 34px;border-radius:14px;overflow:hidden;aspect-ratio:4/5;max-height:720px}
-.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-@media(min-width:760px){.cover{aspect-ratio:3/2}}
-.fiche{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 34px;background:rgba(205,168,107,.05)}
-.fiche h2{font-size:24px;margin:0 0 10px}
-.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:16px}
-.fiche dt{color:var(--gold);font-weight:500}.fiche dd{margin:0;color:var(--soft)}
-article h2{font-size:clamp(28px,4vw,36px);margin:42px 0 12px}
-article p{margin:0 0 18px;color:var(--soft)}
-article p.lead{font-size:20px;color:var(--text)}
-blockquote{margin:24px 0;padding:6px 0 6px 20px;border-left:2px solid var(--gold);font:italic 500 26px/1.3 var(--title);color:var(--text)}
-.cta{margin:44px 0;padding:30px 24px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);text-align:center}
-.cta h2{margin:0 0 10px}.cta p{margin:0 0 20px}
-.faq{margin:40px 0 20px}.faq h2{margin-bottom:10px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;position:relative;font:italic 500 22px/1.3 var(--title);color:var(--text)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:300 28px var(--body);color:var(--gold);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 20px;color:var(--soft);font-size:17px}
-.liste{display:grid;gap:22px;margin:30px 0 60px}
-.carte{display:grid;grid-template-columns:1fr;gap:16px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg3)}
-.carte img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
-.carte div{padding:0 22px 22px}.carte h2{font-size:28px;margin:4px 0 8px;color:var(--text)}.carte p{margin:0;color:var(--soft);font-size:16px}
-@media(min-width:760px){.carte{grid-template-columns:320px 1fr;align-items:center}.carte img{height:100%;aspect-ratio:auto}.carte div{padding:22px 26px 22px 0}}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:14px}
-footer a{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="../blog.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="../../">CNNG</a><a class="back" href="../">Le blog</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="../../">CNNG</a><a class="back" href="../">Blog / Podcast</a></div></header>
 
 <main class="wrap narrow">
-  <nav class="crumb" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../">Blog</a> › Premier shooting portrait</nav>
-  <div class="kick">Séance portrait · Le Gosier</div>
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../">Blog / Podcast</a> › Premier shooting portrait</nav>
+  <div class="kick">Carnet · Séance portrait · Le Gosier</div>
   <h1>« Je ne sais pas quoi faire de mes mains » : récit de mon tout premier shooting portrait au Gosier</h1>
-  <p class="meta">Par Orlane · <time datetime="2026-12-15">15 décembre 2026</time> · 4 min de lecture</p>
+  <p class="meta">Par Orlane · <time datetime="2026-12-15">15 décembre 2026</time> · 3 min de lecture</p>
 
-  <figure class="cover"><img src="../../images/feed/89d2fbe6.jpg" alt="Portrait en robe rouge au bord de la mer, entre les rochers, au Gosier en Guadeloupe" width="899" height="1350"></figure>
+  <!-- Note vocale : mettre le fichier dans data-audio (ex. "note.m4a") pour afficher le lecteur -->
+  <div class="voix" data-audio="">
+    <button type="button" aria-label="Écouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <div class="t"><span class="l">Écouter l'anecdote en 45 s (note vocale)</span><span class="bar"><i></i></span></div>
+    <span class="d"></span>
+  </div>
 
-  <aside class="fiche" aria-label="En bref">
-    <h2>En bref</h2>
+  <figure class="photo cover"><img src="../../images/feed/89d2fbe6.jpg" alt="Séance photo portrait au bord de mer au Gosier en Guadeloupe, pose naturelle guidée par le photographe" width="899" height="1350"></figure>
+
+  <aside class="fiche" aria-label="Fiche terrain">
+    <div class="kick">Fiche terrain · En bref</div>
     <dl>
       <dt>Prestation</dt><dd>Séance portrait solo, première expérience</dd>
       <dt>Lieu</dt><dd>Le Gosier, en bord de mer (Guadeloupe)</dd>
-      <dt>Objectif</dt><dd>Dépasser l'appréhension de l'objectif, prendre confiance en soi et créer des souvenirs</dd>
+      <dt>Objectif</dt><dd>Dépasser l'appréhension de l'objectif, prendre confiance en soi, créer des souvenirs</dd>
       <dt>Formule</dt><dd>Séance portrait, dès 120 €</dd>
     </dl>
   </aside>
 
   <article>
-    <p class="lead">On a toutes déjà eu cette envie de réserver une séance photo… avant de reculer au dernier moment en se disant : « Mais je ne sais pas poser, je ne sais pas quoi faire de mes mains, je ne suis pas mannequin ! »</p>
-    <p>Cette appréhension, c'était exactement la mienne avant mon tout premier shooting portrait au Gosier. Retour sur une expérience qui m'a fait voir la photo, et moi-même, complètement autrement.</p>
+    <p class="lead">On a toutes déjà eu cette envie de réserver une séance photo… avant de reculer au dernier moment : « Je ne sais pas poser, je ne sais pas quoi faire de mes mains, je ne suis pas mannequin ! »</p>
+    <p>Cette appréhension, c'était exactement la mienne avant mon tout premier shooting portrait au Gosier.</p>
 
-    <h2>Avant le jour J : les tutos TikTok en pyjama devant le miroir</h2>
-    <p>Quand on réserve sa première séance photo, on veut bien faire. Alors, comme tout le monde, on file sur TikTok et Instagram chercher « comment poser naturellement » ou « où mettre ses mains sur une photo ».</p>
-    <p>On essaie de reproduire trois postures devant le miroir de sa chambre, en pyjama, sans grande conviction et avec l'impression d'avoir l'air figée. Spoiler : ce n'est pas devant son miroir qu'on apprend à être à l'aise.</p>
+    <section class="chap">
+      <div class="num">01</div>
+      <h2>Les tutos TikTok en pyjama devant le miroir</h2>
+      <p>Quand on réserve sa première séance photo, on veut bien faire. Alors, comme tout le monde, on cherche sur TikTok et Instagram « comment poser naturellement » ou « où mettre ses mains sur une photo ».</p>
+      <p>On essaie trois postures devant le miroir de sa chambre, en pyjama, avec l'impression d'avoir l'air figée. Spoiler : <mark>ce n'est pas devant son miroir qu'on apprend à être à l'aise.</mark></p>
+    </section>
 
-    <h2>Le jour J au Gosier : lâcher prise et faire confiance au photographe</h2>
-    <p>Une fois sur place au Gosier, au bord de l'eau, après avoir pris le temps de m'apprêter et de me mettre dans ma bulle, j'ai pris la meilleure décision de la séance : arrêter de réfléchir et faire confiance au photographe.</p>
-    <p>Chez CNNG Photography, on n'attend pas de vous que vous arriviez avec un catalogue de poses en tête. Le photographe guide tout : l'orientation du visage, le placement des mains, le mouvement, le regard. Au bout de quelques minutes, le stress retombe. On ne « pose » plus, on vit le moment.</p>
-    <blockquote>On ne « pose » plus, on vit le moment.</blockquote>
-    <p>C'est un vrai exercice pour se retrouver, reprendre confiance en soi et apprendre à se voir autrement, sous un angle bienveillant et valorisant.</p>
+    <figure class="photo"><img src="../../images/blog/portrait-gosier-mer.jpg" alt="Bord de mer au Gosier, entre les arbres et les rochers, lieu de la séance portrait" loading="lazy" width="899" height="486"></figure>
 
-    <h2>Pourquoi je conseille à tout le monde de faire un shooting, même sans « grande occasion »</h2>
-    <p>Au-delà des belles photos pour ses réseaux ou pour soi, il y a une raison beaucoup plus profonde pour laquelle je recommanderai toujours de passer devant l'objectif : la nostalgie.</p>
-    <p>On attend souvent un mariage ou une grossesse pour faire appel à un photographe. Pourtant, nos 20 ans, notre énergie du moment, nos fous rires entre amies ou nos instants de vie du quotidien méritent tout autant d'être figés. Retomber vingt ans plus tard sur des photos de soi à cette époque, et pouvoir dire un jour à ses enfants « Regardez, voilà maman à ses 20 ans », ça n'a pas de prix.</p>
+    <section class="chap">
+      <div class="num">02</div>
+      <h2>Le jour J au Gosier : lâcher prise</h2>
+      <p>Une fois sur place, au bord de l'eau, après avoir pris le temps de m'apprêter et de me mettre dans ma bulle, j'ai pris la meilleure décision de la séance :</p>
+      <p class="fort">Arrêter de réfléchir et faire confiance au photographe.</p>
+      <p>Chez CNNG Photography, on n'attend pas de vous un catalogue de poses. <mark>Le photographe guide tout</mark> : l'orientation du visage, le placement des mains, le mouvement, le regard.</p>
+    </section>
+
+    <div class="duo">
+      <figure class="photo"><img src="../../images/blog/portrait-gosier-visage.jpg" alt="Portrait féminin lumineux au Gosier, regard vers le ciel, par CNNG Photography" loading="lazy" width="540" height="459"></figure>
+      <figure class="photo"><img src="../../images/blog/portrait-gosier-mains.jpg" alt="Placement des mains guidé pendant une séance portrait au bord de mer en Guadeloupe" loading="lazy" width="557" height="540"></figure>
+    </div>
+
+    <section class="chap">
+      <div class="num">03</div>
+      <h2>On ne pose plus, on vit le moment</h2>
+      <p>Au bout de quelques minutes, le stress retombe. On ne « pose » plus : <mark>on vit le moment.</mark></p>
+      <p>C'est un vrai exercice pour se retrouver, reprendre confiance en soi et apprendre à se voir autrement, sous un angle bienveillant et valorisant.</p>
+    </section>
+
+    <section class="chap">
+      <div class="num">04</div>
+      <h2>Pourquoi je conseille un shooting, même sans grande occasion</h2>
+      <p>Au-delà des belles photos pour ses réseaux ou pour soi, il y a une raison plus profonde : <mark>la nostalgie.</mark></p>
+      <p>On attend souvent un mariage ou une grossesse pour appeler un photographe. Pourtant, nos 20 ans, nos fous rires entre amies, nos instants du quotidien méritent tout autant d'être figés.</p>
+      <p class="fort">« Regardez, voilà maman à ses 20 ans. » Ça n'a pas de prix.</p>
+    </section>
 
     <section class="cta">
       <div class="kick">Séance portrait en Guadeloupe</div>
-      <h2>Prête à tenter votre premier shooting ?</h2>
+      <h2>Prête pour votre premier shooting ?</h2>
       <p>Seule pour vous offrir une parenthèse confiance en soi, ou entre amies pour graver vos souvenirs : vous n'avez rien à préparer, on vous guide de A à Z. Réponse sous 48 h.</p>
       <a class="btn" href="../../seance-portrait-guadeloupe/" data-goatcounter-click="blog-portrait-cta">Composer ma séance portrait, dès 120 €</a>
     </section>
 
     <section class="faq" aria-labelledby="faqT">
-      <h2 id="faqT">Vos questions sur le premier shooting portrait</h2>
+      <div class="kick">Questions fréquentes</div>
+      <h2 id="faqT">Le premier shooting portrait</h2>
       <details><summary>Que faire de ses mains sur une photo ?</summary><p>Pas besoin de le savoir à l'avance : pendant la séance, le photographe guide le placement des mains, l'orientation du visage, le regard et le mouvement. Quelques repères aident aussi : garder les doigts détendus, tenir un élément (un pan de robe, ses cheveux, un accessoire) et bouger plutôt que figer la pose.</p></details>
       <details><summary>Comment être à l'aise en séance quand on ne se trouve pas photogénique ?</summary><p>C'est le cas de la plupart des gens avant leur première séance. Chez CNNG Photography, pas besoin de savoir poser : le photographe vous guide du début à la fin. Avant la séance, on prépare ensemble le lieu, l'heure et les tenues, avec un moodboard pour visualiser l'ambiance.</p></details>
       <details><summary>Combien coûte un shooting portrait en Guadeloupe ?</summary><p>Chez CNNG Photography, la séance portrait coûte <strong>120 € pour 1 heure</strong> et <strong>180 € pour 2 heures</strong>, en extérieur partout en Guadeloupe. La séance en studio est en option (+55 €). Votre date est bloquée avec un acompte de 30 %. <a href="../../seance-portrait-guadeloupe/">Voir la séance portrait</a>.</p></details>
@@ -139,7 +122,10 @@ footer a{color:var(--muted)}
   </article>
 </main>
 
-<footer><div class="wrap">CNNG Photography · Photographe en Guadeloupe · <a href="../../">Accueil</a> · <a href="../">Blog</a> · <a href="../../seance-portrait-guadeloupe/">Séance portrait</a> · <a href="../../cgv.html">Conditions générales de vente</a></div></footer>
+<a class="flot" href="../../seance-portrait-guadeloupe/" data-goatcounter-click="blog-portrait-flottant">Reproduire cette ambiance →</a>
+
+<footer><div class="wrap">CNNG Photography · Photographe en Guadeloupe · <a href="../../">Accueil</a> · <a href="../">Blog / Podcast</a> · <a href="../../seance-portrait-guadeloupe/">Séance portrait</a> · <a href="../../cgv.html">Conditions générales de vente</a></div></footer>
+<script src="../blog.js"></script>
 <script data-goatcounter="https://ruben97190.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
