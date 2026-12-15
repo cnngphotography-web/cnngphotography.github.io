@@ -85,7 +85,7 @@ footer a{color:var(--muted)}
 .scene .vis{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .scene .vis > *{grid-area:1/1}
 .scene .steps{position:relative;margin-top:-100svh;padding:0 max(18px,env(safe-area-inset-left,0px)) 30svh;z-index:2}
-.step{min-height:90svh;display:flex;align-items:flex-end;padding-bottom:10svh}
+.step{min-height:90svh;display:flex;align-items:flex-end;padding-bottom:18svh}
 .step:first-child{padding-top:55svh}
 .card{max-width:520px;margin:0 auto;background:rgba(10,10,10,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;padding:20px 22px;transition:opacity .6s,transform .6s}
 .card p{margin:0;color:var(--para)}.card p + p{margin-top:12px}
@@ -132,7 +132,7 @@ footer a{color:var(--muted)}
 .pin text{font:italic 500 46px var(--serif);fill:#FFFFFF}
 #s2[data-step="2"] .pin,#s2[data-step="3"] .pin{opacity:1}
 #s2[data-step="2"] .carte-g{transform:scale(2.3) translate(calc(50% - 39.7%),calc(50% - 47.1%))}
-.plein{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}
+.plein{width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity 1.1s}
 #s2[data-step="3"] .plein,#s2[data-step="4"] .plein{opacity:.9}
 #s2[data-step="3"] .carte-g,#s2[data-step="4"] .carte-g{opacity:0}
 .fort-ecran{max-width:min(560px,86vw);margin:0;text-align:center;font:italic 500 clamp(30px,7vw,52px)/1.18 var(--serif);color:#FFFFFF;text-shadow:0 2px 24px rgba(0,0,0,.7);opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s;z-index:1}
