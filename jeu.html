@@ -25,6 +25,7 @@ h1,h2{font-family:var(--title);font-weight:500;font-style:italic;margin:0;line-h
 .wrap{max-width:560px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
 .top{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 0 8px}
 .logo{font:600 18px var(--title);letter-spacing:.3em;text-decoration:none;color:var(--text)}
+.fermer{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--text);font:300 26px/1 var(--body);text-decoration:none}.fermer:hover{border-color:var(--gold);color:var(--gold)}
 .testbadge{font:600 11px var(--body);letter-spacing:.12em;background:#B8443E;color:#fff;padding:4px 10px;border-radius:999px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;padding:17px 26px;font:500 17px var(--body);text-decoration:none;cursor:pointer;background:var(--gold);color:#17120A;transition:transform .15s,background .2s}
 .btn:hover{background:var(--gold2)}.btn:active{transform:scale(.98)}
@@ -135,7 +136,7 @@ form{display:grid;gap:16px;margin:30px 0 14px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 12 12"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></symbol></svg>
 
 <div class="wrap">
-  <div class="top"><a class="logo" href="./">CNNG</a><span class="testbadge" id="testBadge" hidden>MODE TEST</span></div>
+  <div class="top"><a class="logo" href="./">CNNG</a><span class="testbadge" id="testBadge" hidden>MODE TEST</span><a class="fermer" id="fermer" href="./" aria-label="Fermer et revenir au site">×</a></div>
 
   <div class="fan" aria-hidden="true">
     <div class="mini"><img src="images/portrait.jpg" alt="" style="object-position:50% 30%"></div>
@@ -451,6 +452,11 @@ form{display:grid;gap:16px;margin:30px 0 14px}
     document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
   }
 })();
+</script>
+<script>
+document.getElementById("fermer").addEventListener("click", e => {
+  try { if (document.referrer && new URL(document.referrer).host === location.host && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+});
 </script>
 </body>
 </html>
