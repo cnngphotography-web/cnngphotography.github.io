@@ -7,7 +7,7 @@
   const NOMS = { ceremonie: "Baptême et communion" };
   const ORDRE = ["portrait", "couple", "grossesse", "famille", "demande", "mariage", "ceremonie"];
   const items = ORDRE.map(id => PRESTATIONS.find(p => p.id === id)).filter(p => p && p.page).map(p => [NOMS[p.id] || p.nom, "../" + p.page])
-    .concat([["Événementiel", "../photographe-evenementiel-guadeloupe/"]]);
+    .concat([["Événementiel", "../photographe-evenementiel-guadeloupe/"], ["Immobilier", "../photographe-immobilier-guadeloupe/"]]);
   const here = location.pathname.replace(/index\.html$/, "");
   const cur = href => here.endsWith(href.replace("../", "/")) ? ' aria-current="page"' : "";
   const links = items.map(([n, h]) => `<a href="${esc(h)}"${cur(h)}>${esc(n)}</a>`).join("");

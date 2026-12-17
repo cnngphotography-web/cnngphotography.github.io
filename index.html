@@ -537,7 +537,7 @@ body.onhero .help{opacity:0;pointer-events:none}
   </div>
   <div>CNNG Photography · Photographe en Guadeloupe · @cnng_photography · <a href="blog/">Blog / Podcast</a></div>
   <div class="note">Audience mesurée sans cookies ni données personnelles (GoatCounter).</div>
-  <div class="note"><a href="photographe-mariage-guadeloupe/">Photographe de mariage en Guadeloupe</a> · <a href="demande-en-mariage-guadeloupe/">Demande en mariage en Guadeloupe</a> · <a href="seance-couple-guadeloupe/">Séance couple en Guadeloupe</a> · <a href="seance-grossesse-guadeloupe/">Séance grossesse en Guadeloupe</a> · <a href="seance-famille-guadeloupe/">Séance famille en Guadeloupe</a> · <a href="seance-portrait-guadeloupe/">Séance portrait en Guadeloupe</a> · <a href="photographe-bapteme-communion-guadeloupe/">Baptême et communion en Guadeloupe</a> · <a href="photographe-evenementiel-guadeloupe/">Photographe événementiel en Guadeloupe</a> · <a href="cgv.html">Conditions générales de vente</a></div>
+  <div class="note"><a href="photographe-mariage-guadeloupe/">Photographe de mariage en Guadeloupe</a> · <a href="demande-en-mariage-guadeloupe/">Demande en mariage en Guadeloupe</a> · <a href="seance-couple-guadeloupe/">Séance couple en Guadeloupe</a> · <a href="seance-grossesse-guadeloupe/">Séance grossesse en Guadeloupe</a> · <a href="seance-famille-guadeloupe/">Séance famille en Guadeloupe</a> · <a href="seance-portrait-guadeloupe/">Séance portrait en Guadeloupe</a> · <a href="photographe-bapteme-communion-guadeloupe/">Baptême et communion en Guadeloupe</a> · <a href="photographe-evenementiel-guadeloupe/">Photographe événementiel en Guadeloupe</a> · <a href="photographe-immobilier-guadeloupe/">Photographe immobilier en Guadeloupe (Airbnb, Booking)</a> · <a href="cgv.html">Conditions générales de vente</a></div>
 </div></footer>
 
 <button class="help" id="help" type="button" hidden>Aide-moi à choisir</button>
@@ -744,7 +744,7 @@ function openPro(){
 }
 
 function openImmo(){
-  open(head("images/immo-villa.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et on te prépare ton devis.</p>
+  open(head("images/immo/chambre-rouge.jpg", "Votre bien immobilier") + `<p class="small" style="text-align:left">Quelques infos, et on te prépare ton devis. <a href="photographe-immobilier-guadeloupe/">Voir nos photos immobilières</a></p>
     <div class="f"><label for="iT">Type de bien</label><select id="iT"><option>Location saisonnière</option><option>Maison à vendre</option><option>Appartement à vendre</option><option>Hôtel ou gîte</option><option>Local professionnel</option><option>Autre</option></select></div>
     <div class="f"><label for="iL">Commune et surface</label><input id="iL" placeholder="Ex. Sainte-Anne, villa 4 chambres"></div>
     ${devisContact("Date souhaitée")}${sendBtns}</div>`);
@@ -930,7 +930,7 @@ const setMenu = o => { document.body.classList.toggle("menu", o); $("#burger").s
 $("#burger").addEventListener("click", () => setMenu(!document.body.classList.contains("menu")));
 $("#mnav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
 { const NOMS = {ceremonie:"Baptême et communion"}, ORDRE = ["portrait","couple","grossesse","famille","demande","mariage","ceremonie"];
-  $("#ddm").innerHTML = ORDRE.map(id => P(id)).filter(p => p && p.page).map(p => `<a href="${esc(p.page)}">${esc(NOMS[p.id] || p.nom)}</a>`).join("") + `<a href="photographe-evenementiel-guadeloupe/">Événementiel</a>`;
+  $("#ddm").innerHTML = ORDRE.map(id => P(id)).filter(p => p && p.page).map(p => `<a href="${esc(p.page)}">${esc(NOMS[p.id] || p.nom)}</a>`).join("") + `<a href="photographe-evenementiel-guadeloupe/">Événementiel</a><a href="photographe-immobilier-guadeloupe/">Immobilier</a>`;
   const dd = $("#dd"), ddb = dd.querySelector("button"), setDD = o => { dd.classList.toggle("open", o); ddb.setAttribute("aria-expanded", String(o)); };
   ddb.addEventListener("click", e => { e.stopPropagation(); setDD(!dd.classList.contains("open")); });
   document.addEventListener("click", e => { if (!e.target.closest("#dd")) setDD(false); });
