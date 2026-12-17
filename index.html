@@ -571,7 +571,7 @@ $("#tiles").innerHTML = PRESTATIONS.map(p => `<button type="button" class="tile 
   ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" style="object-position:${p.pos||"50% 40%"}">` : `<span class="mark" aria-hidden="true">${esc(p.nom[0])}</span>`}
   <span class="go" aria-hidden="true">+</span>
   <span class="t"><h3>${esc(p.nom)}</h3><span class="p">${p.formules.some(f=>f[2]) || p.formules.length > 1 ? "dès " : ""}<b>${eur(minP(p))}</b></span></span></button>`).join("");
-$("#tiles").children[0].insertAdjacentHTML("afterend", `<button type="button" class="tile" data-open="immo" data-cat="immo"><img src="images/immo-villa.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="go" aria-hidden="true">+</span><span class="t"><h3>Immobilier</h3><span class="p">dès <b>170 €</b> · sur devis</span></span></button>`);
+$("#tiles").children[0].insertAdjacentHTML("afterend", `<button type="button" class="tile" data-open="immo" data-cat="immo"><img src="images/immo-villa.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="go" aria-hidden="true">+</span><span class="t"><h3>Immobilier</h3><span class="p"><b>Sur devis</b></span></span></button>`);
 $("#optPrix").innerHTML = OPTIONS.map(([l,v]) => `<div class="row"><span>${esc(l)}</span><b>+${eur(v)}</b></div>`).join("");
 $("#optDevis").innerHTML = SUR_DEVIS.map(s => `<span>${esc(s)}</span>`).join("");
 if (AVIS.length){ $("#avis").hidden = false; const R = AVIS.slice(0,3); const cut = t => t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 110)) + "…" : t;
@@ -880,7 +880,7 @@ function popPick(){
   <div class="picks">${PRESTATIONS.map(p => `<button type="button" data-pick="${p.id}" style="background-image:url('${p.photo}');background-position:${p.pos||"50% 50%"}"><span><b>${esc(p.nom)}</b><small>${esc(dès(p))}</small></span></button>`).join("")}
   <button type="button" class="txt" data-pick="cadeau"><span><b>Offrir une séance</b><small>Carte cadeau</small></span></button>
   <button type="button" class="txt" data-pick="pro"><span><b>Événement pro</b><small>Sur devis</small></span></button>
-  <button type="button" class="txt" data-pick="immo" style="grid-column:1/-1"><span><b>Immobilier</b><small>Dès 170 €, sur devis</small></span></button></div>
+  <button type="button" class="txt" data-pick="immo" style="grid-column:1/-1"><span><b>Immobilier</b><small>Sur devis</small></span></button></div>
   <button type="button" class="pno" data-q="help">Je ne sais pas, aide-moi à choisir</button>`;
 }
 document.addEventListener("click", e => {
