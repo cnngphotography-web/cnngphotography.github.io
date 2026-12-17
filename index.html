@@ -1163,7 +1163,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
   const pid = () => ({ moi: "portrait", duo: "couple" })[P.occ] || P.occ;   // « Pour moi » = portrait ; « À deux » = même tarif que le couple
   const formule = () => {
     switch (P.occ) {
-      case "moi": return P.tenues === "Trois ou plus" ? 1 : 0;
+      case "moi": return P.tenues && P.tenues !== "Une seule" ? 1 : 0;
       case "grossesse": return P.lieu === "En studio" ? 1 : 0;
       case "demande": return /^Pas encore/.test(P.det || "") ? 1 : 0;
       case "mariage": return (P.moments || []).every(m => m === "La mairie" || m === "L'église") ? 0 : 1;
@@ -1304,7 +1304,7 @@ body.onhero .cb-btn,body:has(.pop.on) .cb-btn,body:has(.cb.on) .cb-btn{opacity:0
     resa:     { q: "Comment réserver ?", r: ["Un acompte de 30 % bloque ta date. Remplis le formulaire de réservation, on te répond sous 48 h et on s'occupe du reste."] },
     duree:    { q: "Combien de temps ?", r: ["Portrait : 1 h ou 2 h. Couple : environ 1 h à 1 h 30. Famille et grossesse : environ 1 h."] },
     photos:   { q: "Combien de photos ?", r: ["Tu reçois une sélection retouchée dans une galerie en ligne sécurisée, avec 2 à 3 photos en avant-première sous 24 à 48 h."] },
-    tenues:   { q: "Les tenues", r: ["Oui, tu peux te changer pendant la séance : on conseille 2 tenues maximum pour 1 h. On t'aide à les choisir avant la séance."] },
+    tenues:   { q: "Les tenues", r: ["Oui, tu peux te changer pendant la séance : compte 1 tenue par heure. Pour 2 tenues, choisis la formule 2 h. On t'aide à les choisir avant la séance."] },
     enfants:  { q: "Enfants et animaux", r: ["Les enfants sont les bienvenus, c'est tout le principe de la séance famille. Les animaux aussi, préviens-nous juste à l'avance."] },
     pluie:    { q: "Et s'il pleut ?", r: ["On surveille la météo ensemble. S'il pleut, on te propose un plan B ou un report sans frais. Aucun risque pour toi."] },
     photogen: { q: "Je ne suis pas photogénique", r: ["C'est justement notre spécialité : pas besoin de savoir poser, on te guide du début à la fin."] },
