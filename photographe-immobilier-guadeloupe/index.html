@@ -219,6 +219,7 @@ footer a{color:var(--muted)}
 .time{font:400 14px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
 .voice .soon{color:var(--muted);font-size:15px;margin:14px 0 0}
 @media(max-width:860px){.voice{grid-template-columns:minmax(0,1fr);gap:26px}.voice figure{aspect-ratio:16/11}}
+.savoir{margin-top:30px;border:1px solid var(--line);border-radius:20px;padding:26px 24px;background:var(--bg2)}.savoir .chiffres{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 10px}.savoir .chiffres b{display:block;font:500 52px/1 var(--title);color:var(--gold2)}.savoir .chiffres span{font-size:15px;color:var(--muted)}.savoir p{margin:10px 0 0;color:var(--soft)}.savoir .src{font-size:13px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="../resa.css">
 <link rel="stylesheet" href="../menu.css">
@@ -237,6 +238,19 @@ footer a{color:var(--muted)}
   </div>
   <span class="scroll" aria-hidden="true"></span>
 </section>
+<section id="nous">
+  <div class="wrap narrow">
+    <div class="kick rv">Qui sommes-nous</div>
+    <h2 class="rv">De belles images ne font pas que décorer votre annonce. Elles rapportent.</h2>
+    <p class="lead rv">Nous sommes CNNG Photography, studio photo et vidéo basé en Guadeloupe. Nous aidons les hôtes à valoriser leur logement grâce à des images impactantes, pensées pour convertir.</p>
+    <div class="savoir rv">
+      <div class="kick">Le saviez-vous&nbsp;?</div>
+      <div class="chiffres"><div><b>+19&nbsp;%</b><span>de réservations</span></div><div><b>+21&nbsp;%</b><span>de revenus</span></div></div>
+      <p>Selon Airbnb, les logements qui ont fait appel à un photographe professionnel enregistrent en moyenne 19&nbsp;% de réservations et 21&nbsp;% de revenus en plus que les autres.</p>
+      <p class="src">Source : <a href="https://www.airbnb.fr/professional_photography" target="_blank" rel="noopener">Airbnb, programme de photographie professionnelle</a> (données 2024-2025). Les résultats varient selon chaque logement.</p>
+    </div>
+  </div>
+</section>
 <section id="formules">
   <div class="wrap">
     <div class="kick rv">Nos prestations</div>
@@ -253,7 +267,6 @@ footer a{color:var(--muted)}
     <div class="kick rv" style="margin-top:40px">Les options</div>
     <div class="pills rv">
       <span>Photos des extérieurs</span>
-      <span>Création de contenu</span>
       <span>Vidéaste</span>
     </div>
     <p class="note rv">Nombre de photos et délai de livraison précisés dans votre devis.</p>
