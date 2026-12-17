@@ -384,6 +384,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 .tile.hl{outline:2px solid var(--gold);outline-offset:3px;animation:hl 1.2s ease 2}
 @keyframes hl{50%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.jlien{display:inline-flex;align-items:center;gap:8px}.jlien[hidden]{display:none}.jpill{font:600 10px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:#17120A;padding:5px 8px 4px;border-radius:20px;white-space:nowrap}body.jeu .burger::after,body.jeu .sburger::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg)}body.jeu .burger,body.jeu .sburger{position:relative}
 </style>
 
 <!-- STATISTIQUES GoatCounter (sans cookies) : remplace TONCODE par ton code -->
@@ -408,6 +409,8 @@ body.onhero .help{opacity:0;pointer-events:none}
   if (d >= "2026-12-14" && d <= "2026-12-25") {
     p.href = "jeu.html"; p.innerHTML = "<span><b>Souriez, c'est cadeau</b> : tente ta chance chaque jour jusqu'au 25 décembre</span>";
     p.setAttribute("data-goatcounter-click", "bandeau-jeu"); p.hidden = false;
+    document.body.classList.add("jeu");
+    addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-jeu]").forEach(a => a.hidden = false));
   } else if (d >= "2026-12-26" && d <= "2027-01-01") {
     p.href = "https://www.instagram.com/cnng_photography"; p.target = "_blank"; p.rel = "noopener";
     p.innerHTML = "<span><b>Merci d'avoir joué !</b> Découvre le grand gagnant sur nos réseaux</span>";
@@ -419,7 +422,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#" aria-label="CNNG Photography, haut de page">CNNG</a>
   <nav class="mnav" id="mnav" aria-label="Menu">
-    <div class="dd" id="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Séances</button><div class="ddm" id="ddm"></div></div><a href="#tarifs">Tarifs</a><a href="#cadeau">Carte cadeau</a><a href="#pro">Événementiel</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#faq">FAQ</a>
+    <div class="dd" id="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Séances</button><div class="ddm" id="ddm"></div></div><a href="jeu.html" class="jlien" data-jeu hidden data-goatcounter-click="menu-jeu">Jeu de Noël <span class="jpill">À gagner</span></a><a href="#tarifs">Tarifs</a><a href="#cadeau">Carte cadeau</a><a href="#pro">Événementiel</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#faq">FAQ</a>
     <div class="soc msoc">
     <a href="https://www.instagram.com/cnng_photography" target="_blank" rel="noopener" aria-label="Instagram @cnng_photography" data-goatcounter-click="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="igp" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-2.3.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.3s0 3.1.1 4.3c.1 2.2 1.1 3.3 3.4 3.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.3s0-3.1-.1-4.3c-.1-2.2-1.1-3.3-3.4-3.4-1.2-.1-1.6-.1-4.7-.1zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5.1-3.3a1.1 1.1 0 1 1 0 2.3 1.1 1.1 0 0 1 0-2.3z"/></svg></a>
     <a href="https://www.tiktok.com/@cnngphotography" target="_blank" rel="noopener" aria-label="TikTok @cnngphotography" data-goatcounter-click="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ttp" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg></a>

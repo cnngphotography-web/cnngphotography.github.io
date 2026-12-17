@@ -14,10 +14,14 @@
   const book = document.querySelector("[data-devis]");
   const label = book ? book.textContent.trim() : "Réserver";
   const back = top.querySelector("a.back"); if (back) back.remove();
+  const jd = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  const jeu = jd >= "2026-12-14" && jd <= "2026-12-25";
+  const jeuLien = jeu ? `<a href="../jeu.html" class="jlien" data-goatcounter-click="menu-jeu">Jeu de Noël <span class="jpill">À gagner</span></a>` : "";
+  if (jeu) document.body.classList.add("jeu");
   top.insertAdjacentHTML("beforeend", `
     <nav class="snav" aria-label="Menu">
       <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Séances</button><div class="ddm">${links}</div></div>
-      <a href="../#cadeau">Carte cadeau</a>
+      ${jeuLien}<a href="../#cadeau">Carte cadeau</a>
       ${book ? `<button type="button" class="btn sres" data-menu-book>${esc(label)}</button>` : ""}
     </nav>
     <button type="button" class="sburger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>`);
@@ -25,7 +29,7 @@
     <div class="spanel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="ph"><a class="logo" href="../">CNNG</a><button type="button" data-menu-close aria-label="Fermer le menu">×</button></div>
       <p class="k">Nos séances</p><div class="list">${links}</div>
-      <p class="k">Et aussi</p><div class="list"><a href="../#cadeau">Carte cadeau</a><a href="../">Accueil</a></div>
+      <p class="k">Et aussi</p><div class="list">${jeuLien}<a href="../#cadeau">Carte cadeau</a><a href="../">Accueil</a></div>
       ${book ? `<button type="button" class="btn" data-menu-book>${esc(label)}</button>` : ""}
     </div>`);
   const dd = top.querySelector(".dd"), ddb = dd.querySelector("button"), panel = document.querySelector(".spanel"), burger = top.querySelector(".sburger");
