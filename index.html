@@ -393,15 +393,16 @@ body.onhero .help{opacity:0;pointer-events:none}
 /* Bandeau du jeu de fin d'année (s'affiche et disparaît tout seul) */
 .promo{position:absolute;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:6;width:min(92vw,620px);display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(21,19,17,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--gold);color:var(--text);text-decoration:none;font:400 14px/1.35 var(--body);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .promo b{color:var(--gold2);font-weight:500}
-.promo:hover{border-color:var(--gold2)}
+.promo:hover{border-color:var(--gold2)}.promo[hidden]{display:none}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://cnngphotography.fr/#entreprise", "name": "CNNG Photography", "description": "Photographe en Guadeloupe : portrait, couple, grossesse, famille, demande en mariage, mariage, cérémonie religieuse, événementiel et immobilier.", "url": "https://cnngphotography.fr/", "image": "https://cnngphotography.fr/images/hero.jpg", "logo": "https://cnngphotography.fr/favicon-512.png", "telephone": "+590691260476", "email": "cnngphotography@gmail.com", "priceRange": "€€", "address": {"@type": "PostalAddress", "addressLocality": "Le Gosier", "postalCode": "97190", "addressRegion": "Guadeloupe", "addressCountry": "FR"}, "areaServed": {"@type": "AdministrativeArea", "name": "Guadeloupe"}, "sameAs": ["https://www.instagram.com/cnng_photography", "https://www.tiktok.com/@cnngphotography"]}, {"@type": "WebSite", "@id": "https://cnngphotography.fr/#site", "url": "https://cnngphotography.fr/", "name": "CNNG Photography", "inLanguage": "fr-FR", "publisher": {"@id": "https://cnngphotography.fr/#entreprise"}}]}</script>
 </head>
 <body>
 <a class="promo" id="promo" hidden></a>
 <script>
 (() => {
   // Interrupteur : passer à true quand le jeu est validé
-  const JEU_ACTIF = true;
+  const JEU_ACTIF = false;
   if (!JEU_ACTIF) return;
   // 14–25 déc. : le jeu · 26 déc.–1er janv. : merci · dès le 2 janv. : rien (heure de Guadeloupe)
   const d = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
@@ -456,7 +457,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 
 <section id="cadeau" style="padding-top:0"><div class="wrap">
   <div class="gift">
-    <img src="images/ecrin.jpg" alt="" loading="lazy">
+    <img src="images/ecrin.jpg" alt="Mains d'un homme ouvrant un écrin de bague de fiançailles sur la plage" loading="lazy">
     <div class="in">
       <h2>Offrez la prestation de votre choix</h2>
       <p>Un souvenir qui dure bien plus longtemps qu’un cadeau. La personne choisit sa date quand elle le souhaite.</p>
@@ -485,7 +486,7 @@ body.onhero .help{opacity:0;pointer-events:none}
 </div></section>
 
 <section class="immo" id="immobilier"><div class="wrap">
-  <div class="head"><div><h2>Des photos qui font réserver</h2><p><b style="color:var(--gold2);font-weight:500">Immobilier & locations saisonnières.</b> Sur Airbnb ou Booking, ce sont vos photos qui font la première impression. Selon Airbnb, les logements photographiés par un professionnel enregistrent en moyenne 19&nbsp;% de réservations en plus.</p></div></div>
+  <div class="head"><div><h2>Des photos qui font réserver</h2><p><b style="color:var(--gold2);font-weight:500">Immobilier & locations saisonnières.</b> Sur Airbnb ou Booking, ce sont vos photos qui font la première impression. Selon <a href="https://www.airbnb.com/info/photography" target="_blank" rel="noopener">Airbnb</a>, les logements photographiés par un professionnel enregistrent en moyenne 19&nbsp;% de réservations en plus.</p></div></div>
   <div class="strip">
     <figure><img src="images/immo/chambre-rouge.jpg" alt="Chambre aux draps rouges d'une location saisonnière en Guadeloupe" loading="lazy"><figcaption>Locations saisonnières</figcaption></figure>
     <figure><img src="images/immo/jardin-allee-piscine.jpg" alt="Allée d'un jardin tropical menant à une piscine" loading="lazy"><figcaption>Villas & extérieurs</figcaption></figure>
@@ -591,7 +592,7 @@ $("#tiles").innerHTML = PRESTATIONS.map(p => `<button type="button" class="tile 
   ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" style="object-position:${p.pos||"50% 40%"}">` : `<span class="mark" aria-hidden="true">${esc(p.nom[0])}</span>`}
   <span class="go" aria-hidden="true">+</span>
   <span class="t"><h3>${esc(p.nom)}</h3><span class="p">${p.formules.some(f=>f[2]) || p.formules.length > 1 ? "dès " : ""}<b>${eur(minP(p))}</b></span></span></button>`).join("");
-$("#tiles").children[0].insertAdjacentHTML("afterend", `<button type="button" class="tile" data-open="immo" data-cat="immo"><img src="images/immo-villa.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="go" aria-hidden="true">+</span><span class="t"><h3>Immobilier</h3><span class="p"><b>Sur devis</b></span></span></button>`);
+$("#tiles").children[0].insertAdjacentHTML("afterend", `<button type="button" class="tile" data-open="immo" data-cat="immo"><img src="images/immo-villa.jpg" alt="Villa avec piscine et pergola en Guadeloupe, photo immobilière" loading="lazy" style="object-position:70% 50%"><span class="go" aria-hidden="true">+</span><span class="t"><h3>Immobilier</h3><span class="p"><b>Sur devis</b></span></span></button>`);
 $("#optPrix").innerHTML = OPTIONS.map(([l,v]) => `<div class="row"><span>${esc(l)}</span><b>+${eur(v)}</b></div>`).join("");
 $("#optDevis").innerHTML = SUR_DEVIS.map(s => `<span>${esc(s)}</span>`).join("");
 if (AVIS.length){ $("#avis").hidden = false; const R = AVIS.slice(0,3); const cut = t => t.length > 110 ? t.slice(0, t.lastIndexOf(" ", 110)) + "…" : t;
@@ -993,7 +994,7 @@ document.addEventListener("click", e => { if (e.target.closest(".mres")) setMenu
 <div class="jp-scrim" id="jpScrim"></div>
 <div class="jp-flash" id="jpFlash"></div>
 <div class="jp" id="jp" role="dialog" aria-modal="true" aria-label="Jeu Souriez, c'est cadeau">
-  <div class="jp-print"><div class="jp-pic"><img src="images/portrait.jpg" alt=""></div><div class="jp-strip">Souriez, c'est cadeau</div></div>
+  <div class="jp-print"><div class="jp-pic"><img src="images/portrait.jpg" alt="Portrait d'une femme souriante en robe orange, en terrasse le soir"></div><div class="jp-strip">Souriez, c'est cadeau</div></div>
   <div class="jp-after">
     <p>Bons d'achat, remises… et un shooting duo à gagner. Tente ta chance chaque jour jusqu'au 25 décembre.</p>
     <a class="jp-go" href="jeu.html" data-goatcounter-click="popup-jeu">Je tente ma chance</a>
