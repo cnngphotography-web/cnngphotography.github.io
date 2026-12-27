@@ -649,7 +649,8 @@ const calOpen = o => { $("#cal").hidden = !o; $("#pick").setAttribute("aria-expa
 const pickLabel = () => { const b = $("#pick"); if (!b) return; b.classList.toggle("set", !!slot.d);
   b.textContent = slot.d === "autre" ? "Autre date (précise-la plus bas)" : slot.d ? new Date(slot.d + "T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"") + (slot.h ? " à " + slot.h : " · choisis l’heure") : "Choisir un jour et une heure"; };
 const contact = (datePh) => `<div class="two"><div class="f"><label for="cPre">Ton prénom *</label><input id="cPre" autocomplete="given-name" placeholder="Prénom"></div>
-  <div class="f"><label for="cTel">Ton numéro *</label><input id="cTel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div></div>
+  <div class="f"><label for="cTel">Ton numéro</label><input id="cTel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div></div>
+  <div class="f"><label for="cMail">Ton e-mail</label><input id="cMail" type="email" autocomplete="email" placeholder="prenom@exemple.fr"></div>
   ${datePh ? `<div class="f"><label for="cDat">${datePh}</label><input id="cDat" type="date"></div>` : ""}
   <div class="f"><label for="cPrec">Une précision ?</label><textarea id="cPrec" placeholder="Lieu, ambiance, nombre de personnes, une question…"></textarea></div>`;
 // Pour un devis : identité, adresse et moyen de réception du devis (tous obligatoires)
@@ -674,7 +675,7 @@ function wire(subject, lines, tag, label){
     if ($("#dNom")) {
       L.push(`• Nom : ${val("dNom")} ${val("cPre")}`, `• Adresse : ${val("dAdr")}, ${val("dCP")}`);
       L.push(val("dVia") === "wa" ? `• Recevoir le devis par WhatsApp : ${val("cTel")}` : `• Recevoir le devis par e-mail : ${val("cMail")}`);
-    } else if (val("cTel")) L.push(`• Mon numéro : ${val("cTel")}`);
+    } else { if (val("cTel")) L.push(`• Mon numéro : ${val("cTel")}`); if (val("cMail")) L.push(`• Mon e-mail : ${val("cMail")}`); }
     const text = `Bonjour CNNG Photography !\n\n${L.join("\n")}\n\nMerci !`;
     lastText = text;
   };
@@ -694,7 +695,9 @@ function wire(subject, lines, tag, label){
       if (val("dVia") !== "wa" && !/^\S+@\S+\.\S+$/.test(val("cMail"))) return manque("cMail", "Indique ton e-mail pour recevoir ton devis.");
     } else {
       if (!val("cPre")) return manque("cPre", "Indique ton prénom pour que l’on sache à qui répondre.");
-      if (val("cTel").replace(/\D/g, "").length < 9) return manque("cTel", "Indique ton numéro pour que l’on puisse te recontacter.");
+      const telOk = val("cTel").replace(/\D/g, "").length >= 9, mailOk = /^\S+@\S+\.\S+$/.test(val("cMail"));
+      if (val("cMail") && !mailOk) return manque("cMail", "Ton e-mail semble incomplet.");
+      if (!telOk && !mailOk) return manque("cTel", "Indique ton numéro ou ton e-mail pour que l’on puisse te recontacter.");
     }
     $("#cErr").textContent = ""; build(); track("demande-" + tag, label);
     envoyerDemande({ message: lastText, sujet: subject(), prenom: ($("#dNom") ? val("cPre") + " " + val("dNom") : val("cPre")), tel: val("cTel") || val("cMail"), box: $("#sentBox"), bouton: b, classeWa: "btn wa",

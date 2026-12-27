@@ -356,6 +356,7 @@ footer a{color:var(--muted)}
           <input type="checkbox" name="opt" id="opt3" value="Tirages et album"><label for="opt3">Tirages et album</label>
         </div></div>
       <div class="f"><label for="tel">Votre téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div>
+      <div class="f"><label for="mail">Votre e-mail</label><input id="mail" type="email" autocomplete="email" placeholder="prenom@exemple.fr"></div>
       <div class="f"><label for="msg">Un mot sur la journée <small>(facultatif)</small></label><textarea id="msg" placeholder="Le programme, les personnes importantes…"></textarea></div>
       <p class="err" id="err" role="alert"></p>
       <div class="send" style="grid-template-columns:minmax(0,1fr)">
@@ -409,7 +410,9 @@ footer a{color:var(--muted)}
     if (need("noms", "Indiquez votre prénom.")) return;
     if (need("date", "Indiquez la date de la cérémonie.")) return;
     if (need("lieu", "Indiquez le lieu de la cérémonie.")) return;
-    if (v("tel").replace(/\D/g, "").length < 9) { err.textContent = "Indiquez votre numéro de téléphone."; $("tel").focus(); return; }
+    const telOk = v("tel").replace(/\D/g, "").length >= 9, mailOk = /^\S+@\S+\.\S+$/.test(v("mail"));
+    if (v("mail") && !mailOk) { err.textContent = "Votre e-mail semble incomplet."; $("mail").focus(); return; }
+    if (!telOk && !mailOk) { err.textContent = "Indiquez votre téléphone ou votre e-mail pour que l’on puisse vous répondre."; $("tel").focus(); return; }
     const lines = [
       "Bonjour CNNG Photography,", "", "J'aimerais un devis pour une cérémonie religieuse :", "",
       "• Prénom : " + v("noms"),
@@ -418,7 +421,8 @@ footer a{color:var(--muted)}
       "• Date : " + fmt(v("date")),
       "• Lieu : " + v("lieu"),
       "• Options sur devis : " + opts(),
-      "• Téléphone : " + v("tel")
+      "• Téléphone : " + (v("tel") || "Non indiqué"),
+      "• E-mail : " + (v("mail") || "Non indiqué")
     ];
     if (v("msg")) lines.push("", v("msg"));
     const text = lines.join("\n");
@@ -427,7 +431,7 @@ footer a{color:var(--muted)}
       : `mailto:${EMAIL}?subject=${encodeURIComponent("Cérémonie religieuse – demande de devis")}&body=${encodeURIComponent(text)}`;
     track(KEY + "-devis-envoye-formulaire", "Devis envoyé : " + KEY);
     const btn = form.querySelector("[data-via]"), prenom = (form.querySelector("input:not([type=radio]):not([type=checkbox]):not([type=tel])") || {}).value || "";
-    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
+    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel") || v("mail"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
   });
 })();
 </script>

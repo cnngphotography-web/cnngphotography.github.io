@@ -385,6 +385,7 @@ footer a{color:var(--muted)}
         </div>
         <small id="prestaInfo" hidden>Prestataires : décoration, fleurs, musicien, pique-nique… On les choisit avec vous et on s'occupe de tout avec eux. Leur coût s'ajoute au prix de la formule et est précisé dans votre devis.</small></div>
       <div class="f"><label for="tel">Votre téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="0690 00 00 00"></div>
+      <div class="f"><label for="mail">Votre e-mail</label><input id="mail" type="email" autocomplete="email" placeholder="prenom@exemple.fr"></div>
       <div class="f"><label for="msg">Votre idée <small>(facultatif)</small></label><textarea id="msg" placeholder="Votre histoire, ce qu'elle aime, l'ambiance que vous imaginez…"></textarea></div>
       <p class="err" id="err" role="alert"></p>
       <div class="send" style="grid-template-columns:minmax(0,1fr)">
@@ -469,7 +470,9 @@ footer a{color:var(--muted)}
     e.preventDefault(); err.textContent = "";
     const v = id => $(id).value.trim();
     if (!v("noms")) { err.textContent = "Indiquez votre prénom."; $("noms").focus(); return; }
-    if (v("tel").replace(/\D/g, "").length < 9) { err.textContent = "Indiquez votre numéro de téléphone."; $("tel").focus(); return; }
+    const telOk = v("tel").replace(/\D/g, "").length >= 9, mailOk = /^\S+@\S+\.\S+$/.test(v("mail"));
+    if (v("mail") && !mailOk) { err.textContent = "Votre e-mail semble incomplet."; $("mail").focus(); return; }
+    if (!telOk && !mailOk) { err.textContent = "Indiquez votre téléphone ou votre e-mail pour que l’on puisse vous répondre."; $("tel").focus(); return; }
     const pick = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "Je ne sais pas encore";
     const formule = pick("formule"), facon = pick("facon");
     const d = v("date") ? new Date(v("date") + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "Pas encore fixée";
@@ -481,7 +484,8 @@ footer a{color:var(--muted)}
       "• Façon de faire : " + facon,
       ...(window.RESA ? RESA.lines() : []),
       "• Options sur devis : " + ([...form.querySelectorAll('input[name="opt"]:checked')].map(x => x.value).join(", ") || "Aucune"),
-      "• Téléphone : " + v("tel")
+      "• Téléphone : " + (v("tel") || "Non indiqué"),
+      "• E-mail : " + (v("mail") || "Non indiqué")
     ];
     if (v("msg")) lines.push("", v("msg"));
     const text = lines.join("\n");
@@ -490,7 +494,7 @@ footer a{color:var(--muted)}
       : `mailto:${EMAIL}?subject=${encodeURIComponent("Demande en mariage – devis")}&body=${encodeURIComponent(text)}`;
     track("demande-devis-envoye-formulaire", "Devis demande envoyé");
     const btn = form.querySelector("[data-via]"), prenom = (form.querySelector("input:not([type=radio]):not([type=checkbox]):not([type=tel])") || {}).value || "";
-    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
+    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel") || v("mail"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
   });
 })();
 </script>
