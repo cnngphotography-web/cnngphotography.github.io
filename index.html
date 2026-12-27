@@ -700,7 +700,7 @@ function wire(subject, lines, tag, label){
       if (!telOk && !mailOk) return manque("cTel", "Indique ton numéro ou ton e-mail pour que l’on puisse te recontacter.");
     }
     $("#cErr").textContent = ""; build(); track("demande-" + tag, label);
-    envoyerDemande({ message: lastText, sujet: subject(), prenom: ($("#dNom") ? val("cPre") + " " + val("dNom") : val("cPre")), tel: val("cTel") || val("cMail"), box: $("#sentBox"), bouton: b, classeWa: "btn wa",
+    envoyerDemande({ message: lastText, sujet: subject(), prenom: ($("#dNom") ? val("cPre") + " " + val("dNom") : val("cPre")), tel: val("cTel") || val("cMail"), email: val("cMail"), box: $("#sentBox"), bouton: b, classeWa: "btn wa",
       avant: () => { const sb = sheet.querySelector(".sh-b"), box = $("#sentBox"); if (!sb) return; sb.appendChild(box); [...sb.children].forEach(c => { if (c !== box) c.remove(); }); sheet.scrollTop = 0; } });
   };
 }

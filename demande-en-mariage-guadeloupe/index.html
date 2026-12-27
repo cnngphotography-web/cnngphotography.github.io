@@ -494,7 +494,7 @@ footer a{color:var(--muted)}
       : `mailto:${EMAIL}?subject=${encodeURIComponent("Demande en mariage – devis")}&body=${encodeURIComponent(text)}`;
     track("demande-devis-envoye-formulaire", "Devis demande envoyé");
     const btn = form.querySelector("[data-via]"), prenom = (form.querySelector("input:not([type=radio]):not([type=checkbox]):not([type=tel])") || {}).value || "";
-    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel") || v("mail"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
+    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel") || v("mail"), email: v("mail"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
   });
 })();
 </script>

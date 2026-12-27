@@ -42,7 +42,7 @@ async function envoyerDemande(o){
   let ok = false;
   try {
     const r = await fetch(SUIVI_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ type: "demande", ref, canal: "Formulaire", sujet: o.sujet || document.title, prenom: o.prenom || "", tel: o.tel || "", message: String(o.message || "").slice(0, 3000), conv: window.CNNG_CONV || "", page: location.pathname }) });
+      body: JSON.stringify({ type: "demande", ref, canal: "Formulaire", sujet: o.sujet || document.title, prenom: o.prenom || "", tel: o.tel || "", email: o.email || "", message: String(o.message || "").slice(0, 3000), conv: window.CNNG_CONV || "", page: location.pathname }) });
     const j = await r.json(); ok = !!(j && j.ok);
   } catch(err) { ok = false; }
   if (o.bouton) { o.bouton.disabled = false; o.bouton.textContent = o.bouton.dataset.txt; }

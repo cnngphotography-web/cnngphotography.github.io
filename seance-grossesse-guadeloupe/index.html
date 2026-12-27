@@ -429,7 +429,7 @@ footer a{color:var(--muted)}
       : `mailto:${EMAIL}?subject=${encodeURIComponent("Séance grossesse – demande de réservation")}&body=${encodeURIComponent(text)}`;
     track("grossesse-devis-envoye-formulaire", "Devis grossesse envoyé");
     const btn = form.querySelector("[data-via]"), prenom = (form.querySelector("input:not([type=radio]):not([type=checkbox]):not([type=tel])") || {}).value || "";
-    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel") || v("mail"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
+    envoyerDemande({ message: text, sujet: document.title.split("|")[0].trim(), prenom: prenom.trim(), tel: v("tel") || v("mail"), email: v("mail"), box: $("sent"), erreur: err, bouton: btn, avant: () => { form.style.display = "none"; } });
   });
 })();
 </script>
