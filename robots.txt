@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /signature.html
+Disallow: /guides/
 
 Sitemap: https://cnngphotography.fr/sitemap.xml
