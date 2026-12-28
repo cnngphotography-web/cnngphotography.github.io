@@ -22,6 +22,15 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://cnngphotography.fr/blog/#blog","name":"Blog / Podcast de CNNG Photography","url":"https://cnngphotography.fr/blog/","inLanguage":"fr-FR","publisher":{"@type":"Organization","@id":"https://cnngphotography.fr/#entreprise","name":"CNNG Photography"},"blogPost":[{"@type":"BlogPosting","headline":"« Je ne sais pas quoi faire de mes mains » : récit de mon tout premier shooting portrait au Gosier","url":"https://cnngphotography.fr/blog/premier-shooting-portrait-gosier/","datePublished":"2026-12-15"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cnngphotography.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://cnngphotography.fr/blog/"}]}]}
 </script>
 <link rel="stylesheet" href="blog.css">
+<style>
+.liste{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:1fr;align-items:stretch}
+.liste .carte{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;height:100%}
+.liste .carte img{height:auto;aspect-ratio:3/2}
+.liste .carte div{padding:18px 22px 24px}
+.liste .carte h2{font-size:23px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.6em}
+.liste .carte .kick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liste .carte p{font-size:15px;line-height:1.5;min-height:4.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="../">CNNG</a><a class="back" href="../#tarifs">Nos séances</a></div></header>
@@ -49,7 +58,7 @@
     </a>
     <a class="carte" href="premier-shooting-portrait-gosier/">
       <img src="../images/feed/89d2fbe6.jpg" alt="Portrait en robe rouge au bord de la mer au Gosier" loading="lazy">
-      <div><div class="kick">Séance portrait · Le Gosier</div><h2>« Je ne sais pas quoi faire de mes mains » : mon premier shooting portrait</h2><p>Du stress devant le miroir au plaisir de créer des souvenirs : récit d'un premier shooting au Gosier.</p></div>
+      <div><div class="kick">Portrait · Le Gosier</div><h2>« Je ne sais pas quoi faire de mes mains » : mon premier shooting portrait</h2><p>Du stress devant le miroir au plaisir de créer des souvenirs : récit d'un premier shooting au Gosier.</p></div>
     </a>
   </div>
 </main>
