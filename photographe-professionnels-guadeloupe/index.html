@@ -269,7 +269,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <div class="ctl">
           <div class="row"><label for="st">Dont en studio</label><output id="stOut" for="st">2</output></div>
           <input type="range" id="st" min="0" max="5" step="1" value="2" aria-describedby="stHelp">
-          <small id="stHelp">Le studio est loué à un partenaire : <span id="stPrix">70 €</span> par séance, sans remise.</small>
+          <small id="stHelp">Le studio est loué à un partenaire : <span id="stPrix">55 €</span> par séance, sans remise.</small>
         </div>
         <div class="ctl">
           <div class="row"><span class="lbl">Votre remise</span></div>
@@ -298,10 +298,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <p class="gift" id="gift">Soit 1 séance offerte</p>
         <ul class="lines">
           <li><span id="lPhoto">5 séances photo</span><span id="vPhoto">480 €</span></li>
-          <li><span id="lStudio">2 locations de studio</span><span id="vStudio">140 €</span></li>
-          <li class="tot"><span>Votre pack, dès</span><span><s id="vUnit">740 €</s>&nbsp; <b id="vPack">620 €</b></span></li>
+          <li><span id="lStudio">2 locations de studio</span><span id="vStudio">110 €</span></li>
+          <li class="tot"><span>Votre pack, dès</span><span><s id="vUnit">710 €</s>&nbsp; <b id="vPack">590 €</b></span></li>
         </ul>
-        <p class="x3" id="x3">ou 3 × 206,67 € par mois</p>
+        <p class="x3" id="x3">Payable en 3 fois : 3 × 196,67 €</p>
         <button type="button" class="btn" data-devis="simulateur">Recevoir ce pack en devis</button>
         <p class="fine">Estimation sur la base d'une séance pro d'1 heure, dès <span id="basePrix">120 €</span>. Les séances sont à utiliser dans les 12 mois. Les shootings collection, les options et les éventuels frais de déplacement sont précisés dans votre devis.</p>
       </div>
@@ -351,7 +351,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </section>
 </main>
 
-<div class="mbar" id="mbar"><span>Votre pack, dès<b id="mPack">620 €</b></span><button type="button" class="btn" data-devis="barre">Recevoir en devis</button></div>
+<div class="mbar" id="mbar"><span>Votre pack, dès<b id="mPack">590 €</b></span><button type="button" class="btn" data-devis="barre">Recevoir en devis</button></div>
 
 <footer><div class="wrap">CNNG Photography · Photographe en Guadeloupe · <a href="../">Accueil</a> · <a href="../blog/">Blog / Podcast</a> · <a href="../cgv.html">Conditions générales de vente</a></div></footer>
 
@@ -391,7 +391,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 (() => {
   "use strict";
   /* Réglages du pack : à modifier ici si les prix changent */
-  const SEANCE = 120, STUDIO = 70, PALIERS = [{ des: 5, remise: .20 }, { des: 3, remise: .10 }];
+  const SEANCE = 120, STUDIO = 55, PALIERS = [{ des: 5, remise: .20 }, { des: 3, remise: .10 }];
   const KEY = "pro";
   const $ = id => document.getElementById(id);
   const eur = n => Math.round(n).toLocaleString("fr-FR") + "\u00a0€";
