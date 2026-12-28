@@ -21,7 +21,7 @@
   top.insertAdjacentHTML("beforeend", `
     <nav class="snav" aria-label="Menu">
       <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Séances</button><div class="ddm">${links}</div></div>
-      ${jeuLien}<a href="../#cadeau">Carte cadeau</a>
+      ${jeuLien}<a href="../#cadeau">Carte cadeau</a><a href="../blog/">Blog</a>
       ${book ? `<button type="button" class="btn sres" data-menu-book>${esc(label)}</button>` : ""}
     </nav>
     <button type="button" class="sburger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>`);
@@ -29,7 +29,7 @@
     <div class="spanel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="ph"><a class="logo" href="../">CNNG</a><button type="button" data-menu-close aria-label="Fermer le menu">×</button></div>
       <p class="k">Nos séances</p><div class="list">${links}</div>
-      <p class="k">Et aussi</p><div class="list">${jeuLien}<a href="../#cadeau">Carte cadeau</a><a href="../">Accueil</a></div>
+      <p class="k">Et aussi</p><div class="list">${jeuLien}<a href="../#cadeau">Carte cadeau</a><a href="../blog/">Blog</a><a href="../">Accueil</a></div>
       ${book ? `<button type="button" class="btn" data-menu-book>${esc(label)}</button>` : ""}
     </div>`);
   const dd = top.querySelector(".dd"), ddb = dd.querySelector("button"), panel = document.querySelector(".spanel"), burger = top.querySelector(".sburger");
