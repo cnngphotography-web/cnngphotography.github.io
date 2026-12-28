@@ -217,6 +217,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .need b,.need small{text-shadow:0 1px 3px rgba(0,0,0,.8)}
 @media(max-width:560px){.tiers{grid-template-columns:minmax(0,1fr)}.tiers div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.tiers div b{display:inline}}
 @media(max-width:480px){.need::after{background:linear-gradient(180deg,rgba(10,9,8,.15),rgba(10,9,8,.7) 50%,rgba(10,9,8,.96))}}
+.x3{margin:-8px 0 20px;font-size:15px;color:var(--soft);text-align:right}.x3 b{color:var(--gold2);font-weight:500}
 </style>
 <link rel="stylesheet" href="../menu.css">
 </head>
@@ -300,6 +301,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
           <li><span id="lStudio">2 locations de studio</span><span id="vStudio">140 €</span></li>
           <li class="tot"><span>Votre pack, dès</span><span><s id="vUnit">740 €</s>&nbsp; <b id="vPack">620 €</b></span></li>
         </ul>
+        <p class="x3" id="x3">ou 3 × 206,67 € par mois</p>
         <button type="button" class="btn" data-devis="simulateur">Recevoir ce pack en devis</button>
         <p class="fine">Estimation sur la base d'une séance pro d'1 heure, dès <span id="basePrix">120 €</span>. Les séances sont à utiliser dans les 12 mois. Les shootings collection, les options et les éventuels frais de déplacement sont précisés dans votre devis.</p>
       </div>
@@ -327,6 +329,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <details><summary>Vous vous déplacez dans mon restaurant ou ma boutique&nbsp;?</summary><p>Oui, partout en Guadeloupe. D'éventuels frais de déplacement sont précisés dans le devis.</p></details>
     <details><summary>Et pour la collection de ma boutique&nbsp;?</summary><p>Un shooting collection demande plus de préparation (nombre de pièces, mannequin, mise en scène). Il fait l'objet d'un devis sur mesure.</p></details>
     <details><summary>Comment marche la remise du pack&nbsp;?</summary><p>Plus vous réservez de séances dans l'année, plus la remise sur la photo est forte : -10 % à partir de 3 séances, -20 % à partir de 5. La location du studio est facturée à son prix réel, sans remise.</p></details>
+    <details><summary>Je peux payer mon pack en plusieurs fois&nbsp;?</summary><p>Oui, à partir de 3 séances, le pack est payable en 3 fois. Les modalités sont précisées dans votre devis.</p></details>
     <details><summary>Combien de photos vais-je recevoir et dans quel délai&nbsp;?</summary><p>Le nombre de photos et le délai de livraison dépendent de la séance et des options choisies. Ils sont indiqués dans votre devis, avant que vous réserviez.</p></details>
   </div>
 </section>
@@ -392,6 +395,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   const KEY = "pro";
   const $ = id => document.getElementById(id);
   const eur = n => Math.round(n).toLocaleString("fr-FR") + "\u00a0€";
+  const eur2 = n => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0€";
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.documentElement.classList.add("js");
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title, event: true }); } catch(e) {} };
@@ -421,6 +425,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     $("lStudio").textContent = s ? `${s} location${s > 1 ? "s" : ""} de studio` : "Sans studio";
     $("vStudio").textContent = eur(studio);
     $("vUnit").textContent = eco > 0 ? eur(unit) : ""; $("vUnit").hidden = !(eco > 0);
+    $("x3").hidden = n < 3; $("x3").innerHTML = `Payable en 3 fois : <b>3 × ${eur2(Math.round(pack / 3 * 100) / 100)}</b>`;
     $("vPack").textContent = eur(pack); $("mPack").textContent = eur(pack);
     tiers.forEach((t, i) => t.classList.toggle("on", i === (r === .20 ? 2 : r ? 1 : 0)));
     fill(nb); fill(st);
@@ -464,7 +469,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       "• Prénom : " + v("noms"),
       "• Activité : " + (v("societe") || "Non précisée"),
       "• Profil : " + pick("profil")];
-    if (!recap.hidden) lines.push("• Simulation : " + etat.n + " séance(s), dont " + etat.s + " en studio", "• Pack estimé : dès " + eur(etat.pack) + (etat.eco > 0 ? " (économie " + eur(etat.eco) + ")" : ""));
+    if (!recap.hidden) lines.push("• Simulation : " + etat.n + " séance(s), dont " + etat.s + " en studio", "• Pack estimé : dès " + eur(etat.pack) + (etat.eco > 0 ? " (économie " + eur(etat.eco) + ")" : ""), ...(etat.n >= 3 ? ["• Paiement en 3 fois : à discuter"] : []));
     lines.push("• Usages : " + (u.join(", ") || "Non précisés"), "• Téléphone : " + (v("tel") || "Non indiqué"), "• E-mail : " + (v("mail") || "Non indiqué"));
     if (v("msg")) lines.push("", v("msg"));
     track(KEY + "-devis-envoye-" + depuis, "Devis envoyé : " + KEY);
