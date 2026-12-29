@@ -1,7 +1,21 @@
 /* Bouton WhatsApp flottant — CNNG Photography */
 (function () {
   var NUM = "590691260476"; // 0691 26 04 76
-  var MSG = "Bonjour CNNG, je viens du site et j'aimerais des infos sur une séance photo.";
+  var PAGES = {
+    "seance-couple-guadeloupe": "séance couple",
+    "seance-famille-guadeloupe": "séance famille",
+    "seance-grossesse-guadeloupe": "séance grossesse",
+    "seance-portrait-guadeloupe": "séance portrait",
+    "photographe-mariage-guadeloupe": "photos de mariage",
+    "demande-en-mariage-guadeloupe": "demande en mariage",
+    "photographe-bapteme-communion-guadeloupe": "baptême / communion",
+    "photographe-evenementiel-guadeloupe": "photos d'événement",
+    "photographe-immobilier-guadeloupe": "photos immobilier",
+    "photographe-professionnels-guadeloupe": "photos professionnelles"
+  };
+  var page = location.pathname.split("/").filter(Boolean)[0] || "";
+  var sujet = " " + (PAGES[page] || "");
+  var MSG = "Bonjour CNNG,\nMa demande :" + sujet + "\nDate (si vous en avez une) : \nLieu : \nNombre de personnes : ";
   if (document.getElementById("waFloat")) return;
   var css = document.createElement("style");
   css.textContent =
